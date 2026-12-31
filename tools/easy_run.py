@@ -18,7 +18,7 @@ from studio import ACCTS, _backoff, _fees, log, result, wait  # noqa: E402
 
 GEN = 10 ** 18
 CLEAN = ("9074729", "1234567", "5551238")        # a ship and two companies that are on neither list; the companies are invented, see right_digit
-ON_BOTH, ON_UK, LISTED_FIRM = "7303803", "9274434", "5342883"
+ON_BOTH, ON_UK, LISTED_FIRM, UK_FIRM = "7303803", "9274434", "0101799", "0427410"
 DAY = lambda n: (datetime.now(timezone.utc) + timedelta(days=n)).strftime("%Y-%m-%d")
 
 
@@ -75,7 +75,7 @@ def main():
                 out["cases"].append({"contract": kind, "by": role, "call": fn, "args": args, "value": str(value), "want": want, "ok": good, "failed_outside": broken, "tx": t, "at": studio.utc(), "seconds": round(time.time() - t0), **res})
                 save()
                 log(f"{'ok ' if good else 'OUTSIDE' if broken else 'BAD'} {kind} {fn} {str(args)[:80]} -> {res['status']} {text[:230]} {sorted((res.get('votes') or {}).values())} {round(time.time() - t0)} s")
-            if broken and left and fn in ("check", "pay", "agree"):
+            if broken and left and fn in ("check", "pay", "agree", "read_list"):
                 time.sleep(45)
                 return step(role, fn, args, want, value, left - 1)
             return got if isinstance(got, dict) and res["status"] == "ACCEPTED" else {}
@@ -89,6 +89,8 @@ def main():
 
     def real():
         step, deal = runner("real", addr)
+        step("referee", "read_list", ["US"], {"list": "US"})
+        step("referee", "read_list", ["UK"], {"list": "UK"})
         n = deal(CLEAN, [["loading", 2 * GEN], ["delivery", 3 * GEN]], DAY(20))
         step("owner", "check", [n], {"result": "CLEAR", "state": "ACCEPTED"})
         step("charterer", "lock", [n], {"ok": True, "state": "ACTIVE"}, 5 * GEN)
@@ -97,7 +99,7 @@ def main():
             step("charterer", "answer", [n, i, True], {"stage_state": "DONE"})
             step("referee", "pay", [n, i], {"result": "CLEAR", "stage_state": "PAID", "state": "ACTIVE" if i == 1 else "CLOSED"})
         step("owner", "withdraw", [], {"amount": str(5 * GEN)})
-        for numbers, hits in (((ON_BOTH, CLEAN[1], CLEAN[2]), None), ((ON_UK, CLEAN[1], CLEAN[2]), None), ((CLEAN[0], LISTED_FIRM, CLEAN[2]), None), ((CLEAN[0], CLEAN[1], LISTED_FIRM), None)):
+        for numbers, hits in (((ON_BOTH, CLEAN[1], CLEAN[2]), None), ((ON_UK, CLEAN[1], CLEAN[2]), None), ((CLEAN[0], LISTED_FIRM, CLEAN[2]), None), ((CLEAN[0], CLEAN[1], LISTED_FIRM), None), ((CLEAN[0], CLEAN[1], UK_FIRM), None)):
             n = deal(numbers, [["loading", GEN], ["delivery", GEN]], DAY(20))
             step("owner", "check", [n], {"result": "HIT", "state": "REFUSED"})
         step("charterer", "lock", [n], {"ok": False, "credited_back": str(2 * GEN)}, 2 * GEN)
@@ -107,6 +109,8 @@ def main():
     def trial():
         """Listed in the middle of the voyage: frozen, another ship, two clear checks, paid."""
         step, deal = runner("trial", addr2)
+        step("referee", "read_list", ["UK"], {"list": "UK"})
+        step("referee", "read_list", ["US"], {"list": "US"})
         other = "9176187"
         n = deal(CLEAN, [["loading", 2 * GEN], ["delivery", 3 * GEN]], DAY(20))
         step("owner", "check", [n], {"result": "CLEAR"})
@@ -114,12 +118,16 @@ def main():
         step("owner", "claim", [n, 1], {"stage_state": "CLAIMED"})
         step("charterer", "answer", [n, 1, True], {"stage_state": "DONE"})
         step("referee", "test_lists", [{"add": [["Vessel", "IMO " + CLEAN[0]]], "date": DAY(0)}, {}], {})
+        step("referee", "read_list", ["US"], {"list": "US", "date": DAY(0)})
         step("owner", "pay", [n, 1], {"result": "HIT", "state": "FROZEN", "stage_state": "DONE"})
         step("owner", "pay", [n, 1], "FROZEN")
         step("owner", "propose", [n, "SHIP", other], {"deal": n})
         step("charterer", "agree", [n, "SHIP", other], {"changed": True, "state": "FROZEN"})
         step("owner", "check", [n], {"result": "CLEAR", "counts_towards_reopening": True, "state": "FROZEN"})
         step("owner", "test_clock", [86400], {})
+        step("owner", "check", [n], "AGED")
+        step("referee", "read_list", ["US"], {"list": "US"})
+        step("referee", "read_list", ["UK"], {"list": "UK"})
         step("owner", "check", [n], {"result": "CLEAR", "state": "ACTIVE"})
         step("owner", "pay", [n, 1], {"result": "CLEAR", "stage_state": "PAID"})
         step("owner", "test_clock", [20 * 86400], {})

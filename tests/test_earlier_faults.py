@@ -29,9 +29,8 @@ def test_month_and_day_are_never_exchanged():
 
 def test_part_of_an_answer_is_not_accepted(desk):
     """Attribution Desk, MeterReader: validators accepted an answer that was only nearly the same. Here one other letter anywhere is a no."""
-    n = desk.active()
     desk.web(us=us_list(us_entry(900001, ids=[(VRI, "IMO " + SHIP)])))
-    desk.as_("stranger", "check", n)
+    desk.as_("stranger", "read_list", "US")
     desk.web(us=us_list(us_entry(900002, ids=[(VRI, "IMO " + SHIP)])))
     assert desk.vm.run_validator() is False
 

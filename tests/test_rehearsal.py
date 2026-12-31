@@ -23,17 +23,18 @@ def test_listed_in_the_middle_of_the_voyage(trial):
     r = trial.as_("stranger", "pay", n, 2)
     assert (r["state"], r["hits"][0]["entry"], r["dates"]["US"]) == ("FROZEN", "99000001", "2026-12-31")
     trial.as_("stranger", "test_lists", {}, {})
-    refused(lambda: trial.as_("stranger", "check", n), "OLD")
+    assert trial.as_("stranger", "check", n)["result"] == "HIT" and trial.why == {"US": "OLD"}                 # the older file is refused, the one the contract has still counts
     trial.as_("stranger", "test_lists", {"date": "2027-01-01"}, {})
     assert trial.as_("stranger", "check", n)["counts_towards_reopening"] is True
     trial.as_("stranger", "test_clock", 86400)
     assert trial.as_("stranger", "check", n)["state"] == "ACTIVE" and trial.as_("stranger", "pay", n, 2)["stage_state"] == "PAID"
     trial.as_("stranger", "test_lists", {}, {"add": [["Ship", "IMO" + SHIP]], "missing": True})
-    refused(lambda: trial.as_("stranger", "check", n), "FETCH")
+    assert trial.read() == {"US": "OLD", "UK": "FETCH"}
     trial.as_("stranger", "test_lists", {"date": "2027-01-01"}, {"half": True})
-    refused(lambda: trial.as_("stranger", "check", n), "LAYOUT")
+    assert trial.read() == {"UK": "LAYOUT"}
     trial.as_("stranger", "test_lists", {"date": "2027-01-01"}, {"published": "2026-12-31"})
-    refused(lambda: trial.as_("stranger", "check", n), "UK list: OLD")
+    assert trial.read() == {"UK": "OLD"}
+    refused(lambda: trial.as_("stranger", "check", n), "UK list: CHANGED")
     trial.as_("stranger", "test_clock", 50 * 86400)
     trial.as_("stranger", "test_lists", {"date": "2027-02-20", "published": "2027-02-19"}, {"date": "2027-02-20", "add": [["Ship", "IMO" + SHIP]]})
     assert trial.as_("stranger", "check", n)["state"] == "FROZEN"

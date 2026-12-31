@@ -1,5 +1,5 @@
 """A second program for the same rules. It was written from the text of spec/rules.md alone, by a separate helper that had not seen the contract.
-Its report on the text led to the last changes of the rules (number fields with the letters IMO, the least counts of numbers, 30 days for a freeze);
+Its report on the text led to the last changes of the rules (the gap of 1 to 3 signs, remarks of ships, IMONumber of a company, a list that is exactly 24 hours old);
 those few lines were then changed here as well, by the author of the contract. tests/test_second.py compares the two."""
 import json
 import re
@@ -12,8 +12,12 @@ US_INDEX = "https://sanctionslistservice.ofac.treas.gov/changes/history/%04d/%02
 UK_INDEX = "https://www.gov.uk/api/content/government/publications/the-uk-sanctions-list"
 UK_BASE = "/government/publications/the-uk-sanctions-list"
 
+# least counts, read at every call so that a test can lower them
+MIN_US, MIN_UK = 10000, 3000
+MIN_US_SHIPS, MIN_US_FIRMS = 800, 300
+MIN_UK_SHIPS, MIN_UK_FIRMS = 350, 5
+
 FIRST_STAGE = 1
-MIN_US, MIN_UK, MIN_US_SHIPS, MIN_US_FIRMS, MIN_UK_SHIPS = 10000, 3000, 800, 300, 350
 DAY = 86400
 ROLES = {"SHIP": "ship", "OWNER": "company", "MANAGER": "company"}
 
@@ -63,25 +67,34 @@ def _resolve(text):
 
 
 def _plain(text):
-    return unicodedata.normalize("NFKC", _resolve(text)).upper()
+    return unicodedata.normalize("NFKC", _resolve(text)).upper().strip()
 
 
 _ROW = re.compile(r"[0-9]+")
+_MARK = re.compile(r"(?<![A-Z])IMO")
+_FIELD = re.compile(r"<([A-Za-z_][\w:.\-]*)(?:\s[^>]*)?(?<!/)>((?:[^<]|<(?![A-Za-z_/]))*)</\1>")
 
 
-def _numbers(text):
-    rows = _ROW.findall(_plain(text))
-    return rows + ["".join(rows)] if len(rows) > 1 else rows
+def numbers_of(text):
+    """The numbers of a text, zeros at the front left out."""
+    text = _plain(text)
+    rows = list(_ROW.finditer(text))
+    out = {m.group() for m in rows if len(m.group()) >= 6}
+    for i, first in enumerate(rows):
+        digits, last = first.group(), first
+        for m in rows[i + 1:]:
+            gap = text[last.end():m.start()]
+            if len(digits) >= 7 or not 1 <= len(gap) <= 3 or re.search("[A-Z]", gap):
+                break
+            digits, last = digits + m.group(), m
+            if len(digits) == 7:
+                out.add(digits)
+    return {n.lstrip("0") for n in out} - {""}
 
 
-def after_imo(text):
-    """None without the letters IMO."""
-    return _numbers(text) if "IMO" in _plain(text) else None
-
-
-def _digits_only(text):
-    text = _plain(text).strip()
-    return [text] if _ROW.fullmatch(text) else []
+def marked(text):
+    """The numbers of a text if it is marked, else none."""
+    return numbers_of(text) if _MARK.search(_plain(text)) else set()
 
 
 def _loose(body, tag):
@@ -89,8 +102,12 @@ def _loose(body, tag):
     return re.findall(r"<%s(?:\s[^>]*)?(?<!/)>(.*?)</%s>" % (tag, tag), body, re.S)
 
 
-def _has_number(numbers):
-    return any(6 <= len(n.lstrip("0")) <= 8 for n in numbers)
+def _entries(text, tag):
+    """Every <tag>...</tag>; as many as are opened, also with attributes."""
+    found = re.findall("<%s>(.*?)</%s>" % (tag, tag), text, re.S)
+    if len(found) != len(re.findall(r"<%s(?=[\s/>])" % tag, text)):
+        raise _Layout("entries")
+    return found
 
 
 def _all(body, tag):
@@ -125,70 +142,73 @@ def _file_date(head, tag, day_first):
         raise _Layout("date")
 
 
-def _different(numbers, kind):
-    return len({n.lstrip("0") for _, k, n in numbers if k == kind and n.strip("0")})
-
-
 def _read_us(text):
-    """-> date, [(name, kind 'ship'/'company', number)], count without number"""
+    """-> date, {"ship": {number: names}, "company": ...}, count of vessels without number"""
     if not text.rstrip().endswith("</sdnList>"):
         raise _Layout("end")
     head = text[:5000]
-    if head.count("<Publish_Date>") != 1 or head.count("<Record_Count>") != 1:
-        raise _Layout("head")
-    day = _file_date(head, "Publish_Date", False)
-    count = _one(head, "Record_Count")
-    entries = _all(text, "sdnEntry")
-    if not re.fullmatch(r"[0-9]+", count) or int(count) != len(entries) or len(entries) < MIN_US:
+    day, count = _file_date(head, "Publish_Date", False), _one(head, "Record_Count")
+    entries = _entries(text, "sdnEntry")
+    if not _ROW.fullmatch(count) or int(count) != len(entries) or len(entries) < MIN_US:
         raise _Layout("count")
-    numbers, without = [], 0
+    book, without = {"ship": {}, "company": {}}, 0
     for e in entries:
         name = re.search(r"<uid>(.*?)</uid>", e, re.S)
         if not name or not _ROW.fullmatch(name.group(1)):
             raise _Layout("uid")
-        name, kind = name.group(1), _one(e, "sdnType")
+        kind, mine = _one(e, "sdnType"), set()
         if kind not in ("Individual", "Entity", "Vessel", "Aircraft"):
             raise _Layout("kind")
-        mine = []
-        for i in _loose(e, "id") if kind != "Aircraft" else ():
-            vri = "Vessel Registration Identification" in map(_resolve, _loose(i, "idType"))
-            for t in _loose(i, "idNumber"):
-                found = after_imo(t)
-                if found is None:
-                    found = _digits_only(t) if kind == "Vessel" and vri else []
-                mine += found
-        if kind == "Vessel" and not _has_number(mine):
+        if kind == "Aircraft":
+            continue
+        for i in _loose(e, "id"):
+            for id_type in _loose(i, "idType") or [""]:
+                for t in _loose(i, "idNumber"):
+                    if kind == "Vessel" and _resolve(id_type) == "Vessel Registration Identification":
+                        mine |= numbers_of(t)
+                    else:
+                        mine |= marked(id_type + ":" + t)
+        for t in _loose(e, "remarks"):
+            mine |= marked(t)
+        if kind == "Vessel" and not mine:
             without += 1
-        numbers += [(name, "ship" if kind == "Vessel" else "company", n) for n in mine]
-    if _different(numbers, "ship") < MIN_US_SHIPS or _different(numbers, "company") < MIN_US_FIRMS:
+        for n in mine:
+            book["ship" if kind == "Vessel" else "company"].setdefault(n, set()).add(name.group(1))
+    if without > 0.05 * sum("<sdnType>Vessel</sdnType>" in e for e in entries) or len(book["ship"]) < MIN_US_SHIPS or len(book["company"]) < MIN_US_FIRMS:
         raise _Layout("numbers")
-    return day, numbers, without
+    return day, book, without
 
 
 def _read_uk(text):
     if not text.rstrip().endswith("</Designations>"):
         raise _Layout("end")
-    head = text[:5000]
-    if head.count("<DateGenerated>") != 1:
-        raise _Layout("head")
-    day = _file_date(head, "DateGenerated", True)
-    entries = _all(text, "Designation")
+    day = _file_date(text[:5000], "DateGenerated", True)
+    entries = _entries(text, "Designation")
     if len(entries) < MIN_UK:
         raise _Layout("count")
-    numbers, without = [], 0
+    book, without = {"ship": {}, "company": {}}, 0
     for e in entries:
         name, kind = _one(e, "UniqueID"), _one(e, "IndividualEntityShip")
         if not name or kind not in ("Individual", "Entity", "Ship"):
             raise _Layout("kind")
-        mine = []
+        ships, others = set(), set()
         for t in _loose(e, "IMONumber"):
-            mine += _numbers(t)
-        if kind == "Ship" and not _has_number(mine):
-            without += 1
-        numbers += [(name, "ship", n) for n in mine]
-    if _different(numbers, "ship") < MIN_UK_SHIPS:
+            ships |= numbers_of(t)
+        for tag, t in _FIELD.findall(e):
+            if tag not in ("IMONumber", "UKStatementofReasons"):
+                others |= marked(t)
+        firms = set()
+        if kind == "Ship":
+            ships |= others
+            without += not ships
+        else:
+            firms = others | ships
+        for where, found in (("ship", ships), ("company", firms)):
+            for n in found:
+                book[where].setdefault(n, set()).add(name)
+    if without > 0.05 * sum("<IndividualEntityShip>Ship</IndividualEntityShip>" in e for e in entries) or len(book["ship"]) < MIN_UK_SHIPS or len(book["company"]) < MIN_UK_FIRMS:
         raise _Layout("numbers")
-    return day, numbers, without
+    return day, book, without
 
 
 def _get(load, url):
@@ -209,9 +229,9 @@ def _json(load, url):
         return None
 
 
-def _day_in(value):
-    """The day a time stamp begins with, as written (no change of time zone)."""
-    return _real_day(value[:10]) if isinstance(value, str) else None
+def _stamp(value):
+    """A text of the last publication: begins with a real day."""
+    return value if isinstance(value, str) and _real_day(value[:10]) else None
 
 
 def _index_us(load, today):
@@ -221,8 +241,8 @@ def _index_us(load, today):
         if not isinstance(records, list):
             return None
         if records:
-            days = [_day_in(r.get("datePublished")) if isinstance(r, dict) else None for r in records]
-            return None if None in days else max(days)
+            texts = [_stamp(r.get("datePublished")) if isinstance(r, dict) else None for r in records]
+            return None if None in texts else max(texts)
         y, m = (y, m - 1) if m > 1 else (y - 1, 12)
     return None
 
@@ -231,38 +251,55 @@ def _index_uk(load, today):
     page = _json(load, UK_INDEX)
     if not isinstance(page, dict) or page.get("base_path") != UK_BASE or page.get("withdrawn_notice"):
         return None
-    return _day_in(page.get("public_updated_at"))
+    return _stamp(page.get("public_updated_at"))
 
 
-_LISTS = (("US", US_FILE, _read_us, _index_us), ("UK", UK_FILE, _read_uk, _index_uk))
+_LISTS = {"US": (US_FILE, _read_us, _index_us), "UK": (UK_FILE, _read_uk, _index_uk)}
 
 
-def look(load, wanted, now, newest):
+def last_publication(load, name, now):
+    """The text of the last publication, "" if it can not be read."""
+    text = _LISTS[name][2](load, _time(now).date())
+    return text if text and len(text) <= 40 else ""
+
+
+def read_whole(load, name, now, before):
     today = _time(now).date()
+    url, read, _ = _LISTS[name]
+    text = _get(load, url)
+    if text is None:
+        return {"why": "FETCH"}
+    try:
+        day, book, without = read(text)
+    except _Layout:
+        return {"why": "LAYOUT"}
+    published = last_publication(load, name, now)
+    if not published:
+        return {"why": "INDEX"}
+    if day < _real_day(published[:10]) or (before and day < _real_day(before)):
+        return {"why": "OLD"}
+    if day > today + timedelta(days=1):
+        return {"why": "FUTURE"}
+    return {"date": day.isoformat(), "published": published, "without": without, **book}
+
+
+def judge(wanted, lists, published, now):
     hits, dates, reasons, without = set(), {}, {}, {}
-    for name, url, read, index in _LISTS:
-        text = _get(load, url)
-        if text is None:
-            reasons[name] = "FETCH"
-            continue
-        try:
-            day, numbers, empty = read(text)
-        except _Layout:
-            reasons[name] = "LAYOUT"
-            continue
-        last = index(load, today)
-        if last is None:
+    for name in _LISTS:
+        one = lists.get(name)
+        if not one:
+            reasons[name] = "MISSING"
+        elif _time(now) - _time(one["read_at"]) >= timedelta(seconds=DAY):
+            reasons[name] = "AGED"
+        elif not published.get(name):
             reasons[name] = "INDEX"
-        elif day < last or (newest.get(name) and day < _real_day(newest[name])):
-            reasons[name] = "OLD"
-        elif day > today + timedelta(days=1):
-            reasons[name] = "FUTURE"
+        elif published[name] != one["published"]:
+            reasons[name] = "CHANGED"
         else:
-            dates[name], without[name] = day.isoformat(), empty
+            dates[name], without[name] = one["date"], one["without"]
             for role, kind, number in wanted:
-                for entry, k, n in numbers:
-                    if k == kind and n.lstrip("0") == number.lstrip("0"):
-                        hits.add((role, number, name, entry))
+                for entry in one[kind].get(number.lstrip("0"), ()):
+                    hits.add((role, number, name, entry))
     result = "HIT" if hits else "NOT_READ" if reasons else "CLEAR"
     return {"result": result, "hits": hits, "dates": dates, "reasons": reasons, "without": without}
 
@@ -287,7 +324,7 @@ class _Deal:
 
 class Book:
     def __init__(self):
-        self.deals, self.newest, self.checks = {}, {}, []
+        self.deals, self.lists, self.checks = {}, {}, []
         self.credits, self.received, self.withdrawn = {}, 0, 0
 
     # -- helpers
@@ -316,11 +353,11 @@ class Book:
 
     def _store(self, deal, now, got):
         self.checks.append((deal, now, got))
-        self.newest.update(got["dates"])
 
     def _read(self, load, d, now, extra=()):
         self._today(now)
-        return look(load, self._wanted(d) + list(extra), now, dict(self.newest))
+        published = {name: last_publication(load, name, now) for name in _LISTS}
+        return judge(self._wanted(d) + list(extra), self.lists, published, now)
 
     @staticmethod
     def _freeze(d, now, hits, dates):
@@ -417,6 +454,14 @@ class Book:
         return fits
 
     # -- reading
+    def read_list(self, who, now, load, name):
+        self._today(now)
+        _need(isinstance(name, str) and name in _LISTS, "US or UK")
+        got = read_whole(load, name, now, self.lists.get(name, {}).get("date", ""))
+        _need("why" not in got, got.get("why"))
+        self.lists[name] = dict(got, read_at=now)
+        return True
+
     def check(self, who, now, load, deal):
         d = self._deal(deal, "ACCEPTED", "ACTIVE", "FROZEN")
         got = self._read(load, d, now)

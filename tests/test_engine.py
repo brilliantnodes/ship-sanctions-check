@@ -111,5 +111,27 @@ def test_digits_in_groups():
 
 def test_a_list_whose_number_field_has_a_new_name_is_never_clear():
     """All entries are there, but no number can be read: that is not a clear list."""
-    assert look(site(us=US0.replace("idNumber>", "number>")))["why"] == {"US": "LAYOUT"} and look(site(uk=UK0.replace("IMONumber>", "ShipNumber>")))["why"] == {"UK": "LAYOUT"}
+    assert look(site(us=US0.replace("idNumber>", "number>")))["why"] == {"US": "LAYOUT"} and look(site(uk=uk_list(firms=4)))["why"] == {"UK": "LAYOUT"}
+    some = lambda k: uk_list(*(uk_entry(f"NON{i}") for i in range(k)))
+    assert look(site(uk=some(18)))["why"] == {} and look(site(uk=some(19)))["why"] == {"UK": "LAYOUT"}                          # more than 1 ship in 20 without a number (350 have one)
     assert look(site(us=us_list(firms=299)))["why"] == {"US": "LAYOUT"} and look(site(us=us_list(ships=799)))["why"] == {"US": "LAYOUT"} and look(site(uk=uk_list(ships=349)))["why"] == {"UK": "LAYOUT"}
+
+
+def test_company_numbers_of_the_uk_list():
+    """The first live attack: a manager whose number stands only in the UK list was paid. These are the forms in which that list prints such numbers."""
+    for tag, v in (("BusinessRegistrationNumber", "{n} (IMO COMPANY NUMBER)"), ("OtherInformation", "Listed in 2018. IMO NUMBER: {n}. Flag unknown."), ("OtherInformation", "(IMO) NUMBER: {n}."), ("IMONumber", "{n}")):
+        r = look(site(uk=uk_list(uk_entry("RUS3703", kind="Entity", other=[(tag, v.format(n=MANAGER))]))))
+        assert [(h["role"], h["list"], h["entry"]) for h in r["hits"]] == [("MANAGER", "UK", "RUS3703")], v
+    for kind, tag, v in (("Entity", "PhoneNumber", MANAGER), ("Entity", "UKStatementofReasons", "IMO " + MANAGER), ("Ship", "OtherInformation", "IMO " + MANAGER), ("Entity", "OtherInformation", "MAXIMO " + MANAGER)):
+        assert look(site(uk=uk_list(uk_entry("RUS3703", [SHIP2] if kind == "Ship" else [], kind, [(tag, v)]))))["state"] == "CLEAR", (kind, tag)
+
+
+@pytest.mark.parametrize("form", ["IMO {a} {b} / 9176187", "9176187; {n}", "{a} {b} (2)", "IMO {a}  {b}", "IMO {a}\u2013{b}", "2 {a}.{b}"])
+def test_forms_of_the_first_live_attack(form):
+    v = form.format(n=SHIP, a=SHIP[:3], b=SHIP[3:])
+    assert look(site(us=us_list(us_entry(1, ids=[(VRI, v)]))))["state"] == "HIT" and look(site(uk=uk_list(uk_entry("R1", [v]))))["state"] == "HIT"
+
+
+def test_the_type_of_a_number_can_say_imo_and_a_web_address_is_no_number():
+    assert look(site(us=us_list(us_entry(1, "Entity", [("IMO Company Number", OWNER)]))))["state"] == "HIT"
+    assert look(site(us=us_list(us_entry(1, "Entity", [("Website", "www.imo-lines1.example")]), us_entry(2, "Individual", [("Tax ID", "AIMO" + OWNER)]))))["state"] == "CLEAR"

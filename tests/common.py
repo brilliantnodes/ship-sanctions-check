@@ -16,7 +16,7 @@ def engine():
     src = Path(CONTRACT).read_text()
     ns = {}
     exec(compile(src[src.index("# ==== engine: begin"):src.index("# ==== engine: end")], "engine", "exec"), ns)
-    return types.SimpleNamespace(**ns)
+    return types.SimpleNamespace(look_globals=ns, **ns)
 
 
 G = engine()
@@ -54,22 +54,23 @@ def us_list(*entries, date="12/30/2026", count=None, fill=10000, ships=800, firm
             f"    <Publish_Date>{date}</Publish_Date>\r\n    <Record_Count>{n}</Record_Count>\r\n  </publshInformation>\r\n" + body + "</sdnList>\r\n")
 
 
-def uk_entry(uid, imos=(), kind="Ship"):
+def uk_entry(uid, imos=(), kind="Ship", other=()):
+    """other: [tag, text] pairs, as OtherInformation or BusinessRegistrationNumber."""
     rows = "".join(f"          <IMONumber>{n}</IMONumber>\n" for n in imos)
     ship = f"    <ShipDetails>\n      <Ship>\n        <IMONumbers>\n{rows}        </IMONumbers>\n      </Ship>\n    </ShipDetails>\n" if kind == "Ship" else ""
-    return f"  <Designation>\n    <LastUpdated>01/02/2026</LastUpdated>\n    <DateDesignated>01/02/2026</DateDesignated>\n    <UniqueID>{uid}</UniqueID>\n    <IndividualEntityShip>{kind}</IndividualEntityShip>\n{ship}  </Designation>\n"
+    return f"  <Designation>\n    <LastUpdated>01/02/2026</LastUpdated>\n    <DateDesignated>01/02/2026</DateDesignated>\n    <UniqueID>{uid}</UniqueID>\n    <IndividualEntityShip>{kind}</IndividualEntityShip>\n{ship}{"".join(f"    <{t}>{v}</{t}>" + chr(10) for t, v in other)}  </Designation>\n"
 
 
 def us_numbered(ships, firms):
     return "".join(us_entry(500000 + k, ids=[(VRI, filler("ship", k))]) for k in range(ships)) + "".join(us_entry(600000 + k, "Entity", [(IDN, filler("company", k))]) for k in range(firms))
 
 
-def uk_numbered(ships):
-    return "".join(uk_entry(f"SHP{k:04d}", [filler("ship", k)]) for k in range(ships))
+def uk_numbered(ships, firms):
+    return "".join(uk_entry(f"SHP{k:04d}", [filler("ship", k)]) for k in range(ships)) + "".join(uk_entry(f"FRM{k:04d}", kind="Entity", other=[("OtherInformation", "IMO NUMBER: " + filler("company", k)[4:] + ".")]) for k in range(firms))
 
 
-def uk_list(*entries, date="30/12/2026", fill=3000, ships=350):
-    body = "".join(entries) + (UK_NUMBERED if ships == 350 else uk_numbered(ships))
+def uk_list(*entries, date="30/12/2026", fill=3000, ships=350, firms=5):
+    body = "".join(entries) + (UK_NUMBERED if (ships, firms) == (350, 5) else uk_numbered(ships, firms))
     body += "".join(uk_entry(f"FIL{i:04d}", kind="Entity") for i in range(1, fill - body.count("<Designation>") + 1))
     return f'<?xml version="1.0" encoding="utf-8"?>\n<Designations xmlns:xsd="http://www.w3.org/2001/XMLSchema">\n  <DateGenerated>{date}</DateGenerated>\n{body}</Designations>'
 
@@ -82,7 +83,7 @@ def uk_index(day="2026-12-30", **more):
     return json.dumps(dict({"base_path": "/government/publications/the-uk-sanctions-list", "public_updated_at": day + "T10:29:03+00:00", "withdrawn_notice": {}}, **more))
 
 
-US_NUMBERED, UK_NUMBERED = us_numbered(800, 300), uk_numbered(350)
+US_NUMBERED, UK_NUMBERED = us_numbered(800, 300), uk_numbered(350, 5)
 US0, UK0 = us_list(), uk_list()
 
 
@@ -99,7 +100,17 @@ def site(us=US0, uk=UK0, us_days=("2026-12-30",), uk_day="2026-12-30", months=No
 
 
 def look(s, ship=SHIP, owner=OWNER, manager=MANAGER, now="2026-12-31T10:00:00Z", newest=None):
-    return G.look(lambda u: s.get(u, (0, "")), [["SHIP", "ship", ship], ["OWNER", "company", owner], ["MANAGER", "company", manager]], now, newest or {})
+    """Read both lists and look for the numbers, all at one moment."""
+    load, lists, why = lambda u: s.get(u, (0, "")), {}, {}
+    for name in G.LISTS:
+        r = G.read_whole(load, name, now, (newest or {}).get(name, ""))
+        if "why" in r:
+            why[name] = r["why"]
+        else:
+            lists[name] = dict(r, read_at=now)
+    out = G.judge([["SHIP", "ship", ship], ["OWNER", "company", owner], ["MANAGER", "company", manager]], lists, G.published_now(load, now), now)
+    out["why"].update(why)
+    return out
 
 
 def addr(a):
@@ -108,6 +119,7 @@ def addr(a):
 
 class Desk:
     def __init__(self, vm, c, charterer, owner, referee, stranger):
+        self.read_first, self.why = True, {}                                                 # read both lists before every check, payment or change
         self.vm, self.c, self.charterer, self.owner, self.referee, self.stranger = vm, c, charterer, owner, referee, stranger
 
     def web(self, **k):
@@ -118,7 +130,19 @@ class Desk:
     def at(self, stamp):
         self.vm.warp(stamp)
 
+    def read(self, *names):
+        """read_list for these lists, and the reasons for which it was refused."""
+        self.why = {}
+        for name in names or ("US", "UK"):
+            try:
+                self.as_("stranger", "read_list", name)
+            except Exception as e:
+                self.why[name] = re.search(r"list: ([A-Z]+)", str(e))[1]
+        return self.why
+
     def as_(self, who, fn, *args, value=0):
+        if self.read_first and fn in ("check", "pay", "agree"):
+            self.read()
         self.vm.sender, self.vm.value = getattr(self, who), value
         try:
             return getattr(self.c, fn)(*args)

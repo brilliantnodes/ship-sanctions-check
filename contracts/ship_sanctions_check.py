@@ -4,10 +4,11 @@
 
 Brilliant Nodes, December 2026. Research only: not legal advice and not a full sanctions check. Test GEN only.
 
-A charterer locks the price of a voyage in 2 to 6 stages. Before every payment each validator loads the whole sanctions list of the US Treasury and
-the whole sanctions list of the United Kingdom itself, and code looks for three official numbers: the ship's IMO number and the IMO company numbers of
-the owner and the manager. Checking and paying are one step. One number on one list freezes everything that is not paid yet. No model is asked and
-no name is compared. The rules are in get_rules().
+A charterer locks the price of a voyage in 2 to 6 stages. Once a day somebody asks the contract to read the two lists: every validator loads the whole
+sanctions list of the US Treasury or of the United Kingdom itself, and the official ship and company numbers on it are stored. Before every payment
+each validator asks both governments whether these are still their latest lists, and code looks for three numbers in them: the ship's IMO number and
+the IMO company numbers of the owner and the manager. Checking and paying are one step. One number on one list freezes everything that is not paid
+yet. No model is asked and no name is compared. The exact rules are in spec/rules.md, the short ones in get_rules().
 """
 
 from genlayer import *
@@ -25,7 +26,8 @@ UK_LIST = "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
 UK_INDEX = "https://www.gov.uk/api/content/government/publications/the-uk-sanctions-list"
 US_LEAST = 10000            # a US list with fewer entries is not taken for the whole list (19,635 on 18 December 2026)
 UK_LEAST = 3000             # the same for the UK list (6,478 on 30 December 2026)
-US_SHIPS, US_FIRMS, UK_SHIPS = 800, 300, 350       # at least this many ships and companies must have a number that can be read (1,541, 594 and 693 in December 2026)
+US_SHIPS, US_FIRMS, UK_SHIPS, UK_FIRMS = 800, 300, 350, 5    # so many different ship and company numbers must be found at least (1,541, 594, 693 and 16 in December 2026)
+DAY = 86400                 # a list that was read this long ago must be read again before it can decide anything
 WAIT = 86400                # seconds between the two clear checks that end a freeze
 FRESH = 86400               # how old the clear check may be when the money is locked
 SILENCE = 604800            # after this many seconds without an answer of the charterer the referee can decide
@@ -40,14 +42,18 @@ SHIP_WEIGHTS = (7, 6, 5, 4, 3, 2)
 COMPANY_WEIGHTS = (8, 6, 4, 2, 9, 7)
 KINDS = {"SHIP": "ship", "OWNER": "company", "MANAGER": "company"}
 SHIP_ID = "Vessel Registration Identification"
+REASONS = "UKStatementofReasons"      # a story, often with the numbers of other ships
 US_TYPES = ("Individual", "Entity", "Vessel", "Aircraft")
 UK_TYPES = ("Individual", "Entity", "Ship")
 WHY_NOT = {
     "FETCH": "the file could not be loaded just now",
     "LAYOUT": "the file does not have the form that this contract knows, or it is not complete",
     "INDEX": "the government's own page that says when the list was last published could not be read",
-    "OLD": "the file is older than the last publication, or older than a list that this contract has already seen",
-    "FUTURE": "the file has a date that is not yet"}
+    "OLD": "the file is older than the last publication, or older than the list that this contract has",
+    "FUTURE": "the file has a date that is not yet",
+    "MISSING": "nobody has asked the contract to read this list yet",
+    "AGED": "the contract read this list 24 hours ago or earlier",
+    "CHANGED": "the government has published again since the contract read this list"}
 
 
 # ---- official numbers
@@ -69,19 +75,42 @@ def bare(digits: str) -> str:
     return digits.lstrip("0")
 
 
-def runs(text: str) -> list:
-    """Every unbroken row of digits, and all digits of the text joined (for 900 0001), without leading zeros."""
-    rows = re.findall(r"[0-9]+", text)
-    return [bare(d) for d in rows + (["".join(rows)] if len(rows) > 1 else [])]
+def numbers_in(text: str) -> list:
+    """The numbers of a text in its plain form: every row of 6 or more digits, and neighbouring rows with 1 to 3 signs between them, none of them a
+    letter A-Z, that have 7 digits together (907 4729). Without leading zeros."""
+    rows = [(m.start(), m.end(), m[0]) for m in re.finditer(r"[0-9]+", text)]
+    out = [d for _a, _b, d in rows if len(d) >= 6]
+    for i in range(len(rows)):
+        joined, end = rows[i][2], rows[i][1]
+        for a, b, d in rows[i + 1:i + 7]:
+            if a - end > 3 or re.search(r"[A-Z]", text[end:a]) or len(joined + d) > 7:
+                break
+            joined, end = joined + d, b
+            if len(joined) == 7:
+                out.append(joined)
+    return [bare(d) for d in out if bare(d)]
 
 
-def imo_numbers(text: str) -> list:
-    """The numbers of a text that has the letters IMO in it."""
-    return runs(plain(text)) if "IMO" in plain(text) else []
+def says_imo(text: str) -> bool:
+    """The letters IMO with no letter directly before them, in a text in its plain form."""
+    return re.search(r"(?<![A-Z])IMO", text) is not None
+
+
+def marked(text: str) -> list:
+    """The numbers of a field, if the field says that it is about IMO numbers."""
+    if "MO" not in text.upper() and "&" not in text and text.isascii():
+        return []
+    t = plain(text)
+    return numbers_in(t) if says_imo(t) else []
 
 
 def inside(tag: str, text: str) -> list:
     return re.findall(rf"<{tag}(?:\s[^>]*)?(?<!/)>(.*?)</{tag}>", text, re.S)
+
+
+def fields(text: str) -> list:
+    """[tag, text] of everything in an entry that has no other tag inside."""
+    return re.findall(r"<([A-Za-z_][\w:.-]*)(?:\s[^>]*)?(?<!/)>((?:[^<]|<(?![A-Za-z_/]))*)</\1>", text)
 
 
 # ---- time
@@ -152,44 +181,47 @@ def read_us(text: str):
     date, blocks = f"{day[3]}-{day[1]}-{day[2]}", re.findall(r"<sdnEntry>(.*?)</sdnEntry>", text, re.S)
     if day_of(date) < 0 or not len(blocks) == int(count) == text.count("<sdnEntry") >= US_LEAST:
         return None
-    book, without = {"ship": {}, "company": {}}, 0
+    book, without, ships = {"ship": {}, "company": {}}, 0, 0
     for b in blocks:
-        uid, kind = re.search(r"<uid>([0-9]+)</uid>", b), only(r"<sdnType>([^<]*)</sdnType>", b)
-        if not uid or kind not in US_TYPES:
+        uid, kind = re.search(r"<uid>([^<]*)</uid>", b), only(r"<sdnType>([^<]*)</sdnType>", b)
+        if not uid or not re.fullmatch(r"[0-9]+", uid[1]) or kind not in US_TYPES:
             return None
-        ids = [(inside("idType", x), v) for x in inside("id", b) for v in inside("idNumber", x)]
+        ids = [(" ".join(inside("idType", x)), v) for x in inside("id", b) for v in inside("idNumber", x)]
         if kind == "Vessel":
-            numbers = [n for t, v in ids for n in (imo_numbers(v) or ([bare(plain(v))] if SHIP_ID in t and re.fullmatch(r"[0-9]+", plain(v)) else []))]
+            numbers = [n for t, v in ids for n in (numbers_in(plain(v)) if t == SHIP_ID else marked(t + ":" + v))] + [n for v in inside("remarks", b) for n in marked(v)]
             put(book, "ship", numbers, uid[1])
-            without += not any(6 <= len(n) <= 8 for n in numbers)
+            without, ships = without + (not numbers), ships + 1
         elif kind != "Aircraft":
-            for _t, v in ids:
-                numbers = imo_numbers(v) if "MO" in v.upper() or "&" in v or not v.isascii() else []
-                put(book, "company", numbers, uid[1])
-    return (date, book, without) if len(book["ship"]) >= US_SHIPS and len(book["company"]) >= US_FIRMS else None
+            put(book, "company", [n for v in [t + ":" + v for t, v in ids] + inside("remarks", b) for n in marked(v)], uid[1])
+    return (date, book, without) if without * 20 <= ships and len(book["ship"]) >= US_SHIPS and len(book["company"]) >= US_FIRMS else None
 
 
 def read_uk(text: str):
-    """UK-Sanctions-List.xml. Its date is printed day first. It prints numbers for ships only."""
+    """UK-Sanctions-List.xml. Its date is printed day first. It has a field for ship numbers; company numbers stand in other fields, after or before the letters IMO."""
     day = re.fullmatch(r"([0-9]{2})/([0-9]{2})/([0-9]{4})", only(r"<DateGenerated>([^<]*)</DateGenerated>", text[:5000]))
     if not day or not text.rstrip().endswith("</Designations>"):
         return None
     date, blocks = f"{day[3]}-{day[2]}-{day[1]}", re.findall(r"<Designation>(.*?)</Designation>", text, re.S)
     if day_of(date) < 0 or not len(blocks) == len(re.findall(r"<Designation[\s>]", text)) >= UK_LEAST:
         return None
-    book, without = {"ship": {}, "company": {}}, 0
+    book, without, ships = {"ship": {}, "company": {}}, 0, 0
     for b in blocks:
         uid, kind = only(r"<UniqueID>([^<]*)</UniqueID>", b), only(r"<IndividualEntityShip>([^<]*)</IndividualEntityShip>", b)
         if not uid or kind not in UK_TYPES:
             return None
-        numbers = [n for v in inside("IMONumber", b) for n in runs(plain(v))]
-        put(book, "ship", numbers, plain(uid))
-        without += kind == "Ship" and not any(6 <= len(n) <= 8 for n in numbers)
-    return (date, book, without) if len(book["ship"]) >= UK_SHIPS else None
+        texts = [v for tag, v in fields(b) if tag not in ("IMONumber", REASONS)]
+        own, more = [n for v in inside("IMONumber", b) for n in numbers_in(plain(v))], [n for v in texts for n in marked(v)]
+        if kind == "Ship":
+            put(book, "ship", own + more, plain(uid))
+            without, ships = without + (not own + more), ships + 1
+        else:
+            put(book, "ship", own, plain(uid))
+            put(book, "company", own + more, plain(uid))
+    return (date, book, without) if without * 20 <= ships and len(book["ship"]) >= UK_SHIPS and len(book["company"]) >= UK_FIRMS else None
 
 
 def last_us(load, today: str) -> str:
-    """The day of the newest publication in the Treasury's own index, or ''."""
+    """The time of the newest publication in the Treasury's own index, as it is printed there, or ''."""
     for month in months_until(today):
         status, text = load(US_INDEX + month)
         try:
@@ -198,16 +230,16 @@ def last_us(load, today: str) -> str:
             rows = None
         if not isinstance(rows, list):
             return ""
-        days = [str(r.get("datePublished", ""))[:10] if isinstance(r, dict) else "" for r in rows]
-        if any(day_of(d) < 0 for d in days):
+        stamps = [str(r.get("datePublished", "")) if isinstance(r, dict) else "" for r in rows]
+        if any(day_of(t[:10]) < 0 or len(t) > 40 for t in stamps):
             return ""
-        if days:
-            return max(days)
+        if stamps:
+            return max(stamps)
     return ""
 
 
 def last_uk(load, today: str) -> str:
-    """The day on which GOV.UK last published the list, or ''."""
+    """The time at which GOV.UK last published the list, as it is printed there, or ''."""
     status, text = load(UK_INDEX)
     try:
         page = json.loads(text) if status == 200 else None
@@ -215,31 +247,48 @@ def last_uk(load, today: str) -> str:
         page = None
     if not isinstance(page, dict) or page.get("base_path") != "/government/publications/the-uk-sanctions-list" or page.get("withdrawn_notice"):
         return ""
-    day = str(page.get("public_updated_at", ""))[:10]
-    return day if day_of(day) >= 0 else ""
+    stamp = str(page.get("public_updated_at", ""))
+    return stamp if day_of(stamp[:10]) >= 0 and len(stamp) <= 40 else ""
 
 
-def look(load, wanted: list, now: str, newest: dict) -> dict:
-    """Look for the wanted numbers in both lists. wanted: [role, kind, number]. newest: the newest date of each list that the contract has seen.
-    HIT: a number is on a list that is whole and current, whatever the other list does. CLEAR: both lists are whole and current and have none. Else NOT_READ."""
+LISTS = {"US": (US_LIST, read_us, last_us), "UK": (UK_LIST, read_uk, last_uk)}
+
+
+def read_whole(load, name: str, now: str, before: str) -> dict:
+    """Load one whole list. before: the date of the list that the contract has. The result is {"why": reason} or the list: its date, the time of the last
+    publication, how many ships had no number, and the entries of every ship and company number."""
+    address, reader, last = LISTS[name]
+    status, text = load(address)
+    got = reader(text) if status == 200 else None
+    if not got:
+        return {"why": "FETCH" if status != 200 else "LAYOUT"}
+    published = last(load, now[:10])
+    if not published:
+        return {"why": "INDEX"}
+    if got[0] < published[:10] or got[0] < before:
+        return {"why": "OLD"}
+    if day_of(got[0]) > day_of(now[:10]) + 1:
+        return {"why": "FUTURE"}
+    return {"date": got[0], "published": published, "without_number": got[2], "ship": got[1]["ship"], "company": got[1]["company"]}
+
+
+def published_now(load, now: str) -> dict:
+    """What each government's own page says about its last publication, now."""
+    return {name: LISTS[name][2](load, now[:10]) for name in ("US", "UK")}
+
+
+def judge(wanted: list, lists: dict, published: dict, now: str) -> dict:
+    """Look for the wanted numbers, [role, kind, number], in the lists that the contract has read, if they are still the latest ones.
+    HIT: a number is on a list that counts, whatever the other list does. CLEAR: both lists count and have none of the numbers. Else NOT_READ."""
     out = {"state": "", "hits": [], "why": {}, "dates": {}, "without_number": {}}
-    for name, address, reader, last in (("US", US_LIST, read_us, last_us), ("UK", UK_LIST, read_uk, last_uk)):
-        status, text = load(address)
-        got = reader(text) if status == 200 else None
-        if not got:
-            out["why"][name] = "FETCH" if status != 200 else "LAYOUT"
+    for name in ("US", "UK"):
+        b = lists.get(name)
+        why = ("MISSING" if not b else "AGED" if seconds_of(now) - seconds_of(b["read_at"]) >= DAY else "INDEX" if not published[name] else "CHANGED" if published[name] != b["published"] else "")
+        if why:
+            out["why"][name] = why
             continue
-        date, book, without = got
-        published = last(load, now[:10])
-        if not published:
-            out["why"][name] = "INDEX"
-        elif date < published or date < newest.get(name, ""):
-            out["why"][name] = "OLD"
-        elif day_of(date) > day_of(now[:10]) + 1:
-            out["why"][name] = "FUTURE"
-        else:
-            out["dates"][name], out["without_number"][name] = date, without
-            out["hits"] += [{"role": role, "number": number, "list": name, "entry": e} for role, kind, number in wanted for e in sorted(book[kind].get(bare(number), []))]
+        out["dates"][name], out["without_number"][name] = b["date"], b["without_number"]
+        out["hits"] += [{"role": role, "number": number, "list": name, "entry": e} for role, kind, number in wanted for e in sorted(b[kind].get(bare(number), []))]
     out["state"] = "HIT" if out["hits"] else "NOT_READ" if out["why"] else "CLEAR"
     return out
 
@@ -291,7 +340,8 @@ class ShipSanctionsCheck(gl.Contract):
     deals: DynArray[str]
     checks: DynArray[str]
     credits: TreeMap[str, u256]
-    newest: TreeMap[str, str]
+    lists: TreeMap[str, str]
+    dates: TreeMap[str, str]
     paid_in: u256
     withdrawn: u256
     credited: u256
@@ -375,14 +425,32 @@ class ShipSanctionsCheck(gl.Contract):
     def _wanted(self, d: dict) -> list:
         return [[role, kind, d["numbers"][role]] for role, kind in KINDS.items()]
 
+    def _not_read(self, why: dict) -> None:
+        refuse("NOT_READ: " + "; ".join(f"{k} list: {w}, {WHY_NOT[w]}" for k, w in sorted(why.items())) + ". Nothing was stored. " +
+               ("Ask for read_list first." if set(why.values()) & {"MISSING", "AGED", "CHANGED"} else "Ask again."))
+
+    @gl.public.write
+    def read_list(self, name: str) -> dict:
+        """Load one whole list, US or UK, and keep the ship and company numbers on it. Anyone can ask; it serves every deal for less than 24 hours."""
+        if not isinstance(name, str) or name not in LISTS:
+            refuse("name is US or UK")
+        now, before = self._now(), self.dates.get(name) or ""
+        r = agreed(lambda: read_whole(load, name, now, before))
+        if "why" in r:
+            self._not_read({name: r["why"]})
+        r["read_at"] = now
+        text = json.dumps(r, sort_keys=True, separators=(",", ":"))
+        self.lists[name] = text + " " * (len(text) % 32 == 0)                              # Studio's engine can damage a long text of a multiple of 32 characters
+        self.dates[name] = r["date"]
+        return {"list": name, "date": r["date"], "published": r["published"], "read_at": now, "ship_numbers": len(r["ship"]), "company_numbers": len(r["company"]), "ships_without_number": r["without_number"]}
+
     def _look(self, d: dict, purpose: str, wanted: list) -> dict:
-        """One reading of both lists. When the lists do not allow an answer, nothing is stored."""
-        now, newest = self._now(), {k: self.newest[k] for k in ("US", "UK") if k in self.newest}
-        r = agreed(lambda: look(load, wanted, now, newest))
+        """Ask both governments if the lists are still the latest, then look for the numbers. When there is no answer, nothing is stored."""
+        now = self._now()
+        published = agreed(lambda: published_now(load, now))
+        r = judge(wanted, {k: json.loads(self.lists[k]) for k in LISTS if k in self.lists}, published, now)
         if r["state"] == "NOT_READ":
-            refuse("NOT_READ: " + "; ".join(f"{k} list: {w}, {WHY_NOT[w]}" for k, w in sorted(r["why"].items())) + ". Nothing was stored. Ask again.")
-        for k, date in r["dates"].items():
-            self.newest[k] = date
+            self._not_read(r["why"])
         r.update(id=len(self.checks) + 1, deal=d["id"], purpose=purpose, at=now, by=self._me(), numbers={w[0]: w[2] for w in wanted})
         self.checks.append(json.dumps(r, sort_keys=True))
         d["last_check"] = r["id"]
@@ -485,7 +553,7 @@ class ShipSanctionsCheck(gl.Contract):
 
     @gl.public.write
     def check(self, deal: int) -> dict:
-        """Read both lists now. Before the lock a hit ends the deal; after it a hit freezes the deal. Two clear checks end a freeze."""
+        """Look for the three numbers in both lists. Before the lock a hit ends the deal; after it a hit freezes the deal. Two clear checks end a freeze."""
         d = self._deal(deal)
         self._in(d, "ACCEPTED", "ACTIVE", "FROZEN")
         r, counts = self._look(d, "CHECK", self._wanted(d)), None
@@ -508,7 +576,7 @@ class ShipSanctionsCheck(gl.Contract):
 
     @gl.public.write
     def pay(self, deal: int, stage: int) -> dict:
-        """Read both lists now and, in the same step, pay a stage that is done. A hit pays nothing and freezes the deal."""
+        """Look for the three numbers in both lists and, in the same step, pay a stage that is done. A hit pays nothing and freezes the deal."""
         d = self._deal(deal)
         self._in(d, "ACTIVE")
         s = self._stage(d, stage)
@@ -618,7 +686,7 @@ class ShipSanctionsCheck(gl.Contract):
         new, present = [h for h in r["hits"] if h["role"] == "NEW"], [h for h in r["hits"] if h["role"] != "NEW"]
         frozen = d["state"] == "FROZEN"
         if not new and r["why"] and (frozen or not present):
-            refuse("NOT_READ: the new number was not on the list that could be read, but the other list could not be read. Nothing was stored. Ask again.")
+            self._not_read(r["why"])
         changed = not new and (frozen or not present)
         if changed:
             d["numbers"][what] = value
@@ -700,15 +768,20 @@ class ShipSanctionsCheck(gl.Contract):
         """paid_in = withdrawn + credited + held, always."""
         i, w, c, h = int(self.paid_in), int(self.withdrawn), int(self.credited), int(self.held)
         return {"deals": len(self.deals), "checks": len(self.checks), "paid_in": str(i), "withdrawn": str(w), "credited": str(c), "held": str(h), "adds_up": i == w + c + h,
-                "newest_lists": {k: self.newest[k] for k in ("US", "UK") if k in self.newest}}
+                "dates_of_lists": {k: self.dates[k] for k in LISTS if k in self.dates}}
+
+    @gl.public.view
+    def get_list(self, name: str) -> dict:
+        """The list as the contract has it: its date, when it was read, and every ship and company number with its entries. This is not a check: it does not ask if the list is still the latest."""
+        return json.loads(self.lists[name]) if isinstance(name, str) and name in LISTS and name in self.lists else refuse("the contract has not read a list with this name; the names are US and UK")
 
     @gl.public.view
     def get_rules(self) -> dict:
         return {
             "lists": {"US": US_LIST, "UK": UK_LIST}, "last_published": {"US": US_INDEX + "<year>/<month>", "UK": UK_INDEX},
-            "clear": "both lists are whole and current, and none of the three numbers is on either. It does not say that the ship is allowed.",
-            "hit": "a number is on a list that is whole and current, even if the other list could not be read",
-            "current": "the date of the list is not before the day of the last publication in the government's own index, not before a list that this contract has seen, and at most one day after today",
-            "numbers": "exactly the same IMO number, wherever it stands in a number field that has the letters IMO; leading zeros do not count. A ship number is looked for among the ships. A company number is looked for among the companies and persons of the US list; the UK list prints no company numbers.",
-            "not_covered": "ships that are listed without a number, companies that belong to a listed party without being listed, other lists, and whether these companies really own or manage the ship",
-            "why_not": WHY_NOT, "seconds": {"between_two_clear_checks": WAIT, "clear_check_before_lock": FRESH, "charterer_silent": SILENCE, "undecided_after_end": AFTER_END, "freeze_before_close": GRACE, "unpaid_after_end": LAST}}
+            "clear": "both lists count, and none of the three numbers is on either. It does not say that the ship is allowed.",
+            "hit": "a number is on a list that counts, whatever the other list does",
+            "counts": "the contract has read the whole list less than 24 hours ago, and the government's own page still gives the same time of the last publication",
+            "numbers": "exactly the same IMO number; leading zeros do not count. Ship numbers are looked for in the number fields of the listed ships. Company numbers are looked for in the entries of companies and persons on both lists, in fields that have the letters IMO. The exact rules are in spec/rules.md.",
+            "not_covered": "ships and companies that are listed without a number, companies that belong to a listed party without being listed, other lists, and whether these companies really own or manage the ship",
+            "why_not": WHY_NOT, "seconds": {"list_can_be_used": DAY, "between_two_clear_checks": WAIT, "clear_check_before_lock": FRESH, "charterer_silent": SILENCE, "undecided_after_end": AFTER_END, "freeze_before_close": GRACE, "unpaid_after_end": LAST}}

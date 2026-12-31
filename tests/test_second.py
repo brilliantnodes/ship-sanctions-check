@@ -16,44 +16,67 @@ ROUNDS = int(os.environ.get("ROUNDS", 12))
 SMALL = 40
 
 
-def mine(s, wanted, now, newest):
-    r = G.look(lambda u: s.get(u, (0, "")), wanted, now, newest)
-    return r["state"], {(h["role"], h["number"], h["list"], h["entry"]) for h in r["hits"]}, r["dates"], r["why"], r["without_number"]
+def sets(r):
+    return r if "why" in r else {"date": r["date"], "published": r["published"], "without": r.get("without", r.get("without_number")), **{k: {n: set(e) for n, e in r[k].items()} for k in ("ship", "company")}}
 
 
-def other(s, wanted, now, newest):
-    r = second.look(lambda u: s.get(u, (0, "")), wanted, now, newest)
-    return r["result"], r["hits"], r["dates"], r["reasons"], r["without"]
+def both_programs(s, wanted, now, before):
+    """Read each list with both programs, then look for the numbers with both."""
+    load, a, b = lambda u: s.get(u, (0, "")), {}, {}
+    for name in ("US", "UK"):
+        x, y = G.read_whole(load, name, now, before.get(name, "")), second.read_whole(load, name, now, before.get(name, ""))
+        assert sets(x) == sets(y), (name, sets(x), sets(y))
+        if "why" not in x:
+            a[name], b[name] = dict(x, read_at=now), dict(y, read_at=now)
+    p = G.published_now(load, now)
+    x, y = G.judge(wanted, a, p, now), second.judge(wanted, b, p, now)
+    x, y = (x["state"], {(h["role"], h["number"], h["list"], h["entry"]) for h in x["hits"]}, x["dates"], x["why"], x["without_number"]), (y["result"], y["hits"], y["dates"], y["reasons"], y["without"])
+    assert x == y, (x, y)
+    return x[0]
+
+
+def lower(monkeypatch):
+    """Small lists, so that many can be tried."""
+    for name, least in dict(MIN_US=SMALL, MIN_UK=SMALL, MIN_US_SHIPS=2, MIN_US_FIRMS=2, MIN_UK_SHIPS=2, MIN_UK_FIRMS=2).items():
+        monkeypatch.setattr(second, name, least)
+    for name, least in dict(US_LEAST=SMALL, UK_LEAST=SMALL, US_SHIPS=2, US_FIRMS=2, UK_SHIPS=2, UK_FIRMS=2).items():
+        monkeypatch.setitem(G.look_globals, name, least)
 
 
 FORMS = ["IMO {n}", "IMO{n}", "{n}", " {n} ", "{n} ", "imo no. {n}", "IMO 9000001 / {n}", "IMO No. 2: {n}", "IMO {n}A", "IMO {n}0", "IMO 1{n}", "XIMO {n}", "IMOS {n}", "IMO" + " " * 30 + "{n}", "ＩＭＯ　{n}", "&#73;MO {n}", "&amp;#73;MO {n}",
-         "IMO&nbsp;{n}", "ımo {n}", "ІМО {n}", "{n} IMO", "MMSI {n}", "unknown", "", "IMO", "IMO {a} {b}", "IMO: {n}; IMO: 9000001", "<![CDATA[{n}]]>", "<![CDATA[IMO {n}]]>", "IMO\n{n}", "X1IMO {n}", "IMO-{n}", "IMO {n}.0", "N/A {n}"]
+         "IMO&nbsp;{n}", "ımo {n}", "ІМО {n}", "{n} IMO", "MMSI {n}", "unknown", "", "IMO", "IMO {a} {b}", "IMO: {n}; IMO: 9000001", "<![CDATA[{n}]]>", "<![CDATA[IMO {n}]]>", "IMO\n{n}", "X1IMO {n}", "IMO-{n}", "IMO {n}.0", "N/A {n}", "{a}  {b}", "IMO {a} - {b}", "IMO {a}    {b}",
+         "IMO 1 {a} {b}", "IMO {a}x{b}", "IMO {a}/{b}", "IMO {a}\u2013{b}", "2017. IMO NUMBER: {n}.", "{n} (IMO COMPANY NUMBER)", "MAXIMO {n}", "INN 77123456, IMO: {n}", "IMO {n}<br/>", "a<b IMO {n}", "0{n} IMO", "IMO 00{n}", "IMO 0000000", "IMO \u0669{n}"]
 
 
-def test_readings():
+def test_readings(monkeypatch):
+    lower(monkeypatch)
     rnd, n = random.Random(int(os.environ.get("SEED", 1))), 0
     states = {}
-    for i in range(ROUNDS * 3):
+    for i in range(ROUNDS * 25):
         num = lambda: rnd.choice([SHIP, OWNER, MANAGER, SHIP2, "0" + SHIP, SHIP[:6], "0000000"])
 
         def text():
             v = num()
             return rnd.choice(FORMS).format(n=v, a=v[:3], b=v[3:])
-        types = [VRI, IDN, "Company Number", "MMSI", VRI + " ", ""]
+        types = [VRI, VRI, IDN, "Company Number", "MMSI", VRI + " ", "", "IMO Company Number", "TIMOR ID"]
         us = [us_entry(900000 + k, rnd.choice(["Vessel", "Entity", "Individual", "Aircraft", "Vessel"]), [(rnd.choice(types), text()) for _ in range(rnd.randrange(3))]) for k in range(rnd.randrange(3))]
-        uk = [uk_entry(f"RUS{k}", [text() for _ in range(rnd.randrange(3))], rnd.choice(["Ship", "Ship", "Entity"])) for k in range(rnd.randrange(3))]
+        uk = [uk_entry(f"RUS{k}", [text() for _ in range(rnd.randrange(3))], rnd.choice(["Ship", "Ship", "Entity", "Individual"]), [(rnd.choice(["OtherInformation", "BusinessRegistrationNumber", "UKStatementofReasons", "PhoneNumber"]), text()) for _ in range(rnd.randrange(3))]) for k in range(rnd.randrange(3))]
+        if us and rnd.random() < .3:
+            us[0] = us[0].replace("    <programList>", f"    <remarks>{text()}</remarks>\r\n    <programList>", 1)
+        if rnd.random() < .3:                                                          # tags with attributes, empty or missing tags
+            us, uk = ([x.replace(*rnd.choice([("<idNumber>", '<idNumber x="1">'), ("<idType>", "<idType/><idType>"), ("</idNumber>", ""), ("<id>", '<id a="b">')]), 1) for x in l] for l in (us, [y.replace(*rnd.choice([("<IMONumber>", '<IMONumber n="IMO 1">'), ("<IMONumber>", "<IMONumber/><IMONumber>"), ("</OtherInformation>", "")]), 1) for y in uk]))
         days = ["2026-12-18", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03", "2026-10-31"]
         d1, d2 = rnd.choice(days), rnd.choice(days)
         good = rnd.random() < .7                                                       # mostly current lists, so that the numbers decide
         if good:
             days, d1, d2 = ["2026-12-31"], "2026-12-31", "2026-12-31"
-        a, b = us_list(*us, date=f"{d1[5:7]}/{d1[8:]}/{d1[:4]}"), uk_list(*uk, date=f"{d2[8:]}/{d2[5:7]}/{d2[:4]}")
+        a, b = us_list(*us, date=f"{d1[5:7]}/{d1[8:]}/{d1[:4]}", fill=SMALL, ships=rnd.choice([1, 30, 30, 30]), firms=2), uk_list(*uk, date=f"{d2[8:]}/{d2[5:7]}/{d2[:4]}", fill=SMALL, ships=rnd.choice([1, 30, 30, 30]), firms=2)
         hurt = rnd.randrange(12) if not good else 9
         if hurt == 0:
-            a = rnd.choice([a[:-20], a + "\t\n", a + "<!-- x -->", a.replace("<Record_Count>1", "<Record_Count>2", 1), a.replace("<sdnType>Entity<", "<sdnType>Other<", 1), "", "blocked", a.replace("Publish_Date", "publish_date"), a.replace("  <sdnEntry>", "  <sdnEntry><sdnEntry>", 1),
-                            us_list(*us, fill=9999), us_list(date="02/29/2027"), us_list(date="1/2/2027")])
+            a = rnd.choice([a[:-20], a + "\t\n", a + "<!-- x -->", a.replace("<Record_Count>", "<Record_Count>1", 1), a.replace("<sdnType>Entity<", "<sdnType>Other<", 1), "", "blocked", a.replace("Publish_Date", "publish_date"), a.replace("  <sdnEntry>", "  <sdnEntry><sdnEntry>", 1),
+                            us_list(*us, fill=SMALL - 1, ships=20, firms=2), us_list(date="02/29/2027"), us_list(date="1/2/2027")])
         if hurt == 1:
-            b = rnd.choice([b[:-20], b + "\n ", b + "x", b.replace("</Designation>", "", 1), b.replace("Entity<", "Other<", 1), "", uk_list(*uk, fill=2999), uk_list(date="31/11/2026"), b.replace("<UniqueID>", "<UniqueID></UniqueID><UniqueID>", 1)])
+            b = rnd.choice([b[:-20], b + "\n ", b + "x", b.replace("</Designation>", "", 1), b.replace("Entity<", "Other<", 1), "", uk_list(*uk, fill=SMALL - 1, ships=20), uk_list(date="31/11/2026"), b.replace("<UniqueID>", "<UniqueID></UniqueID><UniqueID>", 1)])
         s = site(us=a, uk=b, us_days=days if good else rnd.sample(days, rnd.choice([0, 1, 1, 2])), uk_day=rnd.choice(days))
         if hurt == 2:
             s[G.US_LIST if rnd.random() < .5 else G.UK_LIST] = (rnd.choice([0, 404, 429, 500]), a)
@@ -64,19 +87,21 @@ def test_readings():
         wanted = [["SHIP", "ship", rnd.choice([SHIP, SHIP2])], ["OWNER", "company", OWNER], ["MANAGER", "company", rnd.choice([MANAGER, OWNER])]]
         now = rnd.choice(["2026-12-31T23:59:59Z", "2027-01-01T00:00:00Z", "2027-01-02T10:00:00Z", "2026-12-30T00:00:00Z"][:3 if good else 4])
         newest = {} if good else rnd.choice([{}, {}, {"US": "2026-12-30"}, {"UK": "2027-01-01"}])
-        x, y = mine(s, wanted, now, newest), other(s, wanted, now, newest)
-        assert x == y, (us, uk, hurt, now, newest, d1, d2, x, y)
+        try:
+            got = both_programs(s, wanted, now, newest)
+        except AssertionError:
+            print("DIFFERENT", us, uk, hurt, now, newest, d1, d2)
+            raise
         n += 1
-        states[x[0]] = states.get(x[0], 0) + 1
+        states[got] = states.get(got, 0) + 1
     print(n, "readings the same", states)
 
 
 def test_deals(direct_vm, direct_deploy, direct_owner, direct_alice, direct_bob, direct_charlie, monkeypatch):
     """The lists are given as small lists here (the least numbers of entries are lowered in both programs), so that many voyages can be tried."""
     total, seen = 0, {}
-    for name, least in dict(MIN_US=SMALL, MIN_UK=SMALL, MIN_US_SHIPS=2, MIN_US_FIRMS=2, MIN_UK_SHIPS=2).items():
-        monkeypatch.setattr(second, name, least)
-    src = Path(CONTRACT).read_text().replace("US_LEAST = 10000 ", f"US_LEAST = {SMALL} ").replace("UK_LEAST = 3000 ", f"UK_LEAST = {SMALL} ").replace("US_SHIPS, US_FIRMS, UK_SHIPS = 800, 300, 350 ", "US_SHIPS, US_FIRMS, UK_SHIPS = 2, 2, 2 ")
+    lower(monkeypatch)
+    src = Path(CONTRACT).read_text().replace("US_LEAST = 10000 ", f"US_LEAST = {SMALL} ").replace("UK_LEAST = 3000 ", f"UK_LEAST = {SMALL} ").replace("= 800, 300, 350, 5 ", "= 2, 2, 2, 2 ")
     path = Path(f"/tmp/ssc_small_{os.getpid()}.py")
     path.write_text(src)
     parties = {"charterer": direct_owner, "owner": direct_alice, "referee": direct_bob, "stranger": direct_charlie}
@@ -94,6 +119,9 @@ def test_deals(direct_vm, direct_deploy, direct_owner, direct_alice, direct_bob,
 
         def both(who, fn, *args, reads=False, value=None):
             nonlocal total
+            if fn in ("check", "pay", "agree") and rnd.random() < .85:                    # mostly with lists of today
+                both("stranger", "read_list", "US", reads=True)
+                both("stranger", "read_list", "UK", reads=True)
             stamp = clock.strftime("%Y-%m-%dT%H:%M:%SZ")
             d = clock
             # the lists of this moment: usually of today, sometimes yesterday's file or no file at all
@@ -101,7 +129,7 @@ def test_deals(direct_vm, direct_deploy, direct_owner, direct_alice, direct_bob,
             day = d - timedelta(days=age)
             us = [us_entry(900 + i, "Vessel" if k == "ship" else "Entity", [(VRI, "IMO " + v)]) for i, (l, k, v) in enumerate(sorted(listed)) if l == "US"]
             uk = [uk_entry(f"RUS{i}", ["IMO" + v]) for i, (l, k, v) in enumerate(sorted(listed)) if l == "UK" and k == "ship"]
-            published = (day - timedelta(days=rnd.choice([0, 1, 3]))).strftime("%Y-%m-%d")
+            published = (day - timedelta(days=day.toordinal() % 3)).strftime("%Y-%m-%d")
             s = {G.US_LIST: (200, us_list(*us, date=day.strftime("%m/%d/%Y"), fill=SMALL, ships=2, firms=2)), G.UK_LIST: (200, uk_list(*uk, date=day.strftime("%d/%m/%Y"), fill=SMALL, ships=2)), G.UK_INDEX: (200, uk_index(published))}
             for m in G.months_until(stamp[:10]):
                 s[G.US_INDEX + m] = (200, us_index(published) if published[:7].replace("-", "/") == m else "[]")
@@ -126,7 +154,7 @@ def test_deals(direct_vm, direct_deploy, direct_owner, direct_alice, direct_bob,
             try:
                 f = getattr(book, fn)
                 b = f(names[who], stamp, *([load] if reads else []), *args, *([value] if value is not None else []))
-                b = True if b is None or fn in ("offer", "withdraw") else b
+                b = True if b is None or fn in ("offer", "withdraw", "read_list") else b
             except second.Refused:
                 b = "refused"
             total += 1
@@ -143,6 +171,8 @@ def test_deals(direct_vm, direct_deploy, direct_owner, direct_alice, direct_bob,
                 if x["state"] == "CLOSED":
                     got, want = got[:4], want[:4]
                 assert got == want, (round_, fn, who, args, stamp, got, want)
+            if fn == "read_list" and a is True:
+                assert sets({k: v for k, v in c.get_list(args[0]).items()}) == sets(book.lists[args[0]]), args
             t, m = c.totals(), book.money()
             assert t["adds_up"] and (t["paid_in"], t["withdrawn"], t["credited"], t["held"]) == tuple(str(m[k]) for k in ("received", "withdrawn", "credited", "held")), (t, m)
             for p in names.values():
@@ -191,5 +221,5 @@ def test_deals(direct_vm, direct_deploy, direct_owner, direct_alice, direct_bob,
                 lambda: both(who, "pay", n, one("DONE"), reads=True), lambda: both(who, "check", n, reads=True), lambda: both(rnd.choice(["owner", "charterer"]), "propose", n, what, v),
                 lambda: p and both(side, "agree", n, p["what"], p["value"], reads=True), lambda: both(who, "close", n), lambda: both(who, "withdraw"), lambda: both("owner", "give_back", n),
                 lambda: both(who, "lock", n, value=rnd.randrange(0, 5)), lambda: both(who, rnd.choice(["decline", "give_back"] if who != "owner" else ["decline"]), n),
-                lambda: both(who, "claim", n, one("WAITING")), lambda: both(who, "decide", n, one("DISPUTED"), True)], [4, 4, 2, 5, 5, 3, 3, 1.5, 1, .1, .3, .3, .5, .3])[0]()
+                lambda: both(who, "claim", n, one("WAITING")), lambda: both(who, "read_list", rnd.choice(["US", "UK", "EU"]), reads=True), lambda: both(who, "decide", n, one("DISPUTED"), True)], [4, 4, 2, 5, 5, 3, 3, 1.5, 1, .1, .3, .3, .5, 1, .3])[0]()
     print(total, "calls the same;", sorted(seen.items(), key=str))

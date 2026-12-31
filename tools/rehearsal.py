@@ -74,7 +74,8 @@ def build() -> str:
                      ("    held: u256\n\n", "    held: u256\n    test_shift: u256\n    test_switch: str\n\n"),
                      ("        self.held = u256(0)\n\n", "        self.held = u256(0)\n        self.test_shift = u256(0)\n        self.test_switch = \"\"\n\n"),
                      ('        return clean_stamp(gl.message_raw["datetime"])', '        return shifted(clean_stamp(gl.message_raw["datetime"]), int(self.test_shift))'),
-                     ("        r = agreed(lambda: look(load, wanted, now, newest))", "        switch = json.loads(self.test_switch or \"{}\")\n        r = agreed(lambda: look(with_switch(switch), wanted, now, newest))"),
+                     ("        r = agreed(lambda: read_whole(load, name, now, before))", "        switch = json.loads(self.test_switch or \"{}\")\n        r = agreed(lambda: read_whole(with_switch(switch), name, now, before))"),
+                     ("        published = agreed(lambda: published_now(load, now))", "        switch = json.loads(self.test_switch or \"{}\")\n        published = agreed(lambda: published_now(with_switch(switch), now))"),
                      ("\n    # ---- the deal\n", METHODS)):
         assert s.count(old) == 1, old
         s = s.replace(old, new)

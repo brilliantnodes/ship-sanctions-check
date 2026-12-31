@@ -1,0 +1,159 @@
+{
+ "at": "2026-12-31 20:47:22",
+ "what": "read-only, after all lanes",
+ "lanes": {
+  "extra": {
+   "balance": "9000000000000000000",
+   "owes": "9000000000000000000",
+   "totals": {
+    "adds_up": true,
+    "checks": 8,
+    "credited": "1000000000000000000",
+    "dates_of_lists": {
+     "UK": "2026-12-30",
+     "US": "2026-12-21"
+    },
+    "deals": 5,
+    "held": "8000000000000000000",
+    "paid_in": "9000000000000000000",
+    "withdrawn": "0"
+   }
+  },
+  "forms": {
+   "balance": "9000000000000000000",
+   "owes": "9000000000000000000",
+   "totals": {
+    "adds_up": true,
+    "checks": 8,
+    "credited": "3000000000000000000",
+    "dates_of_lists": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deals": 5,
+    "held": "6000000000000000000",
+    "paid_in": "9000000000000000000",
+    "withdrawn": "0"
+   }
+  },
+  "time": {
+   "balance": "5000000000000000000",
+   "owes": "5000000000000000000",
+   "totals": {
+    "adds_up": true,
+    "checks": 9,
+    "credited": "0",
+    "dates_of_lists": {
+     "UK": "2027-02-09",
+     "US": "2028-01-05"
+    },
+    "deals": 6,
+    "held": "5000000000000000000",
+    "paid_in": "28000000000000000000",
+    "withdrawn": "23000000000000000000"
+   }
+  },
+  "voyage": {
+   "balance": "0",
+   "owes": "0",
+   "totals": {
+    "adds_up": true,
+    "checks": 4,
+    "credited": "0",
+    "dates_of_lists": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deals": 1,
+    "held": "0",
+    "paid_in": "12000000000000000000",
+    "withdrawn": "12000000000000000000"
+   }
+  },
+  "real": {
+   "balance": "0",
+   "owes": "0",
+   "totals": {
+    "adds_up": true,
+    "checks": 13,
+    "credited": "0",
+    "dates_of_lists": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deals": 7,
+    "held": "0",
+    "paid_in": "6000000000000000000",
+    "withdrawn": "6000000000000000000"
+   }
+  },
+  "money": {
+   "balance": "2000000000000000000",
+   "owes": "2000000000000000000",
+   "totals": {
+    "adds_up": true,
+    "checks": 3,
+    "credited": "0",
+    "dates_of_lists": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deals": 2,
+    "held": "2000000000000000000",
+    "paid_in": "21000000000000000042",
+    "withdrawn": "19000000000000000042"
+   }
+  },
+  "dates": {
+   "balance": "0",
+   "owes": "0",
+   "totals": {
+    "adds_up": true,
+    "checks": 10,
+    "credited": "0",
+    "dates_of_lists": {
+     "UK": "2026-12-30",
+     "US": "2027-03-01"
+    },
+    "deals": 2,
+    "held": "0",
+    "paid_in": "6000000000000000000",
+    "withdrawn": "6000000000000000000"
+   }
+  },
+  "freeze": {
+   "balance": "0",
+   "owes": "0",
+   "totals": {
+    "adds_up": true,
+    "checks": 35,
+    "credited": "0",
+    "dates_of_lists": {
+     "UK": "2026-12-30",
+     "US": "2026-12-23"
+    },
+    "deals": 4,
+    "held": "0",
+    "paid_in": "12000000000000000000",
+    "withdrawn": "12000000000000000000"
+   }
+  },
+  "extra2": {
+   "balance": "0",
+   "owes": "0",
+   "totals": {
+    "adds_up": true,
+    "checks": 2,
+    "credited": "0",
+    "dates_of_lists": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deals": 2,
+    "held": "0",
+    "paid_in": "3000000000000000000",
+    "withdrawn": "3000000000000000000"
+   }
+  }
+ }
+}

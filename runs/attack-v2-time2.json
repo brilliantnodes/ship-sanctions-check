@@ -1,0 +1,111 @@
+{
+ "lane": "time2",
+ "build": "rehearsal",
+ "address": "0x28592f79F53c377f1c83505baC547634eD37d0b4",
+ "deploy_tx": "0x7262c8258c8009d48f88c9ad1162e1f2e9e1dc8c01deed0aec34a89627ed24ed",
+ "steps": [
+  {
+   "case": "T25",
+   "by": "S",
+   "call": "close",
+   "args": [
+    1
+   ],
+   "value": "0",
+   "want": {
+    "state": "CLOSED",
+    "returned": "2000000000000000000"
+   },
+   "verdict": "OK",
+   "tx": "0xffa46ff8fea8a1750178a089d9904735936ca21ae00793b4246f2e8b1adc224b",
+   "created_at": "2026-12-31T20:47:40.074867+00:00",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "returned": "2000000000000000000",
+    "state": "CLOSED"
+   },
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "idle",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "idle",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   }
+  },
+  {
+   "case": "T26",
+   "by": "S",
+   "call": "close",
+   "args": [
+    5
+   ],
+   "value": "0",
+   "want": {
+    "state": "CLOSED",
+    "returned": "3000000000000000000"
+   },
+   "verdict": "OK",
+   "tx": "0x64bdd1d09597cc617d95b69f5391e0971de469b88c7e03d99bd3fb47d7d525fa",
+   "created_at": "2026-12-31T20:47:53.351358+00:00",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 5,
+    "returned": "3000000000000000000",
+    "state": "CLOSED"
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "idle",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   }
+  },
+  {
+   "case": "T27",
+   "by": "C",
+   "call": "withdraw",
+   "args": [],
+   "value": "0",
+   "want": {
+    "amount": "5000000000000000000"
+   },
+   "verdict": "OK",
+   "tx": "0xae359c6477c46173bdd1651e508bddcfb85c9e460b4efb70bbdf84d331a3b9cd",
+   "created_at": "2026-12-31T20:48:05.503741+00:00",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "5000000000000000000"
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "idle",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "idle",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "agree"
+   },
+   "after": {
+    "contract": "0",
+    "totals": {
+     "adds_up": true,
+     "checks": 9,
+     "credited": "0",
+     "dates_of_lists": {
+      "UK": "2027-02-09",
+      "US": "2028-01-05"
+     },
+     "deals": 6,
+     "held": "0",
+     "paid_in": "28000000000000000000",
+     "withdrawn": "28000000000000000000"
+    },
+    "account_before": "293998143879999979894",
+    "account_after": "298998017575999979071"
+   }
+  }
+ ]
+}

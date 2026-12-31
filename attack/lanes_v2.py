@@ -488,7 +488,42 @@ def lane_money(b, p):
     t.same("M17", n)
 
 
-LANES = {"voyage": lane_voyage, "real": lane_real, "money": lane_money, "forms": lane_forms, "dates": lane_dates, "freeze": lane_freeze, "time": lane_time}
+def lane_extra(b, p):
+    """Added during the run: a hit while the other list was never read, the lock after the list was read again, a second publication on one day, a change with both ships listed, the number 0000001 of attack 1."""
+    t = b.lane("extra", "rehearsal", "COFS", p)
+    a, ah = us(("ship", A), date="2026-12-19")
+    t.lists(a, {}, "E01", ah)
+    t.read("E01", "US")
+    n = t.deal("E01", CLEAN, TWO, "2027-01-20", upto="ACCEPTED")
+    t.send("E01", "S", "check", n, note="listed on the US list, the UK list was never read")
+    t.same("E01", n)
+    t.lists({"date": "2026-12-20"}, {}, "E02")
+    t.read("E02", "US", "UK")
+    n = t.deal("E02", CLEAN, TWO, "2027-01-20", upto="CLEAR")
+    m = t.deal("E03", CLEAN, TWO, "2027-01-20", upto="CLEAR")
+    k = t.deal("E04", (B, O, M), TWO, "2027-01-20")
+    t.done("E04", k, 1)
+    z = t.deal("E05", (C, "0000001", M), TWO, "2027-01-20", upto="ACCEPTED")
+    t.send("E05", "S", "check", z, note="attack 1, R22: a web address made this number a hit")
+    l, h = us(("ship", A), ("ship", X), date="2026-12-21")
+    t.lists(l, {}, "E02", h)
+    t.read("E02", "US")
+    t.send("E02", "C", "lock", n, value=3 * GEN, note="the list that the contract has now shows the ship; the clear check was made before")
+    t.send("E03", "C", "lock", m, value=3 * GEN)
+    t.done("E02", n, 1)
+    t.send("E02", "O", "pay", n, 1)
+    t.same("E02", n)
+    t.send("E03", "O", "propose", m, "SHIP", X)
+    t.send("E03", "C", "agree", m, "SHIP", X, note="the present ship and the new one are both listed")
+    t.same("E03", m)
+    l = {"date": "2026-12-21", "published": "2026-12-21T15:30:00 "}
+    t.lists(l, {}, "E04")
+    t.read("E04", "US", note="a second publication on 21 December: the page shows it, the server still gives the first file of that day")
+    t.send("E04", "S", "pay", k, 1, note="S: suppose that the second publication lists ship B: the page and the day fit, so the older file counts as the latest for up to 24 hours")
+    t.same("E04", k)
+
+
+LANES = {"voyage": lane_voyage, "real": lane_real, "money": lane_money, "forms": lane_forms, "dates": lane_dates, "freeze": lane_freeze, "time": lane_time, "extra": lane_extra}
 
 
 def table(plan):

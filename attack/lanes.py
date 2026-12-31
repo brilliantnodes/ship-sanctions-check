@@ -431,6 +431,16 @@ def lane_lock2(b, p):
     lane_lock(b, p, "lock2", "L11", "L12", "L13")
 
 
+def lane_lock3(b, p):
+    """Added: L11 again. There the contract's own times show that exactly 24 hours had passed, not a few seconds more; this time the call is sent 40 seconds later."""
+    t = b.lane("lock3", "rehearsal", "COFS", p)
+    n = t.deal("L14", CLEAN, [["a", GEN], ["b", 2 * GEN]], "2027-01-20", upto="CLEAR")
+    x = t.m.deals[n - 1]["clear_at"] + 86400
+    t.clock(x, "L14")
+    t.send("L14", "C", "lock", n, value=3 * GEN, at=x + 40, note="40 seconds more than 24 hours")
+    t.same("L14", n)
+
+
 def lane_money(b, p):
     """Wrong sums, strangers, two deals, two calls at once, withdrawals."""
     t = b.lane("money", "real", "COFS", p)
@@ -572,7 +582,7 @@ def lane_offers(b, p):
     t.same("Y07", 1)
 
 
-LANES = {"voyage": lane_voyage, "ukfirm": lane_ukfirm, "reala": lane_reala, "reala2": lane_reala2, "realb": lane_realb, "forms": lane_forms, "dates": lane_dates, "freeze": lane_freeze, "freeze2": lane_freeze2, "swap": lane_swap, "swap2": lane_swap2, "change": lane_change, "time": lane_time, "lock": lane_lock, "lock2": lane_lock2, "money": lane_money, "stray": lane_stray, "race": lane_race, "roles": lane_roles, "offers": lane_offers}
+LANES = {"voyage": lane_voyage, "ukfirm": lane_ukfirm, "reala": lane_reala, "reala2": lane_reala2, "realb": lane_realb, "forms": lane_forms, "dates": lane_dates, "freeze": lane_freeze, "freeze2": lane_freeze2, "swap": lane_swap, "swap2": lane_swap2, "change": lane_change, "time": lane_time, "lock": lane_lock, "lock2": lane_lock2, "lock3": lane_lock3, "money": lane_money, "stray": lane_stray, "race": lane_race, "roles": lane_roles, "offers": lane_offers}
 
 
 def table(plan):

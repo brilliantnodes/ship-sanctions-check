@@ -1582,6 +1582,148 @@
    "repeat": 0,
    "verdict": "OK",
    "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 6,
+    "dates": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deal": 1,
+    "hits": [],
+    "result": "CLEAR",
+    "stage": 1,
+    "stage_state": "PAID",
+    "state": "ACTIVE"
+   },
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "idle",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "idle",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0x830bb38b95724708d4ebccb31a72c0b0a2234a4a5e0e590d07ef8a3f310d59cf",
+   "at": "2026-12-31T16:20:00Z",
+   "seconds": 48,
+   "case": "B23",
+   "by": "O",
+   "call": "pay",
+   "args": [
+    1,
+    1
+   ],
+   "value": "0",
+   "want": {
+    "state": "ACTIVE",
+    "result": "CLEAR",
+    "hits": [],
+    "dates": {
+     "US": "2026-12-18",
+     "UK": "2026-12-30"
+    },
+    "stage_state": "PAID"
+   },
+   "want_why": "",
+   "note": "",
+   "contract_time": "2027-01-01T16:16:59Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "case": "B23",
+   "call": "VIEW get_deal, totals",
+   "args": [
+    1
+   ],
+   "verdict": "OK",
+   "difference": "",
+   "result": {
+    "deal": {
+     "charterer": "0xcc7399922b468b0e7fecc03635967a354878a921",
+     "clear_at": "2026-12-31T15:27:15Z",
+     "closed_how": "",
+     "end_date": "2027-03-01",
+     "freeze": null,
+     "id": 1,
+     "last_check": 6,
+     "locked_at": "2026-12-31T15:28:40Z",
+     "numbers": {
+      "MANAGER": "1234565",
+      "OWNER": "1234565",
+      "SHIP": "9321483"
+     },
+     "offered_at": "2026-12-31T15:22:30Z",
+     "owner": "0x18f9ea5393b6bae0eef521a22af0ef361fc8c5c0",
+     "owner_accepted": "2026-12-31T15:23:18Z",
+     "past_freezes": 1,
+     "proposal": null,
+     "referee": "0x5b614c257134deb7d797e4605fdb71fcb3abfbad",
+     "referee_accepted": "2026-12-31T15:24:02Z",
+     "stages": [
+      {
+       "amount": "1000000000000000000",
+       "claimed_at": "2026-12-31T15:30:36Z",
+       "decided_by": "charterer",
+       "ended_at": "2027-01-01T16:16:58Z",
+       "name": "a",
+       "state": "PAID"
+      },
+      {
+       "amount": "2000000000000000000",
+       "claimed_at": "",
+       "decided_by": "",
+       "ended_at": "",
+       "name": "b",
+       "state": "WAITING"
+      }
+     ],
+     "state": "ACTIVE",
+     "total": "3000000000000000000"
+    },
+    "totals": {
+     "adds_up": true,
+     "checks": 6,
+     "credited": "1000000000000000000",
+     "deals": 1,
+     "held": "2000000000000000000",
+     "newest_lists": {
+      "UK": "2026-12-30",
+      "US": "2026-12-18"
+     },
+     "paid_in": "3000000000000000000",
+     "withdrawn": "0"
+    }
+   },
+   "at": "2026-12-31T16:20:54Z",
+   "tx": null,
+   "status": "VIEW"
   }
  ]
 }

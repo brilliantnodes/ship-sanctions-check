@@ -1,0 +1,316 @@
+{
+ "lane": "stray",
+ "build": "real",
+ "address": "0x5Cf73E27AD8d8ED5d4b103A987C73bb86E1c654d",
+ "deploy_tx": "0x4b4ee49abe47aebed5e84653cad1d5487a17417274586b93d32c0abc31ce9648",
+ "accounts": {
+  "C": "0x28bd631804ffe4aee4e5b95635b75a352394b54b",
+  "O": "0x4b23bc82f57edd84f1129b83e9a4f591bdb0c7f7",
+  "F": "0x20b906547b108eee178731f59a8bbae36dee0daf",
+  "S": "0x84d13542678ac0b9a13b4bb2fdb31e4bb66ac3aa"
+ },
+ "steps": [
+  {
+   "case": "S00",
+   "call": "BALANCE",
+   "args": [],
+   "status": "VIEW",
+   "tx": null,
+   "verdict": "OK",
+   "difference": "",
+   "result": {
+    "contract": "0",
+    "owes": "0",
+    "paid_in": "0",
+    "withdrawn": "0",
+    "accounts_in_GEN_rounded": {
+     "C": 299.999921,
+     "O": 300.0,
+     "F": 300.0,
+     "S": 300.0
+    }
+   }
+  },
+  {
+   "case": "S01",
+   "by": "S",
+   "call": "lock",
+   "args": [],
+   "value": "1000000000000000000",
+   "tx": "0x5d943966bb6532d701d1ae884709b3e5fc3dc4681ca65c3e599d47799d8fc91a",
+   "at": "2026-12-31T13:22:13.170247+00:00",
+   "verdict": "RECORDED",
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "result": "exit_code 1",
+   "votes": {
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "idle",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "agree",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   }
+  },
+  {
+   "case": "S01",
+   "call": "BALANCE",
+   "args": [],
+   "status": "VIEW",
+   "tx": null,
+   "verdict": "OK",
+   "difference": "",
+   "result": {
+    "contract": "0",
+    "owes": "0",
+    "paid_in": "0",
+    "withdrawn": "0",
+    "accounts_in_GEN_rounded": {
+     "C": 299.999921,
+     "O": 300.0,
+     "F": 300.0,
+     "S": 299.999921
+    }
+   }
+  },
+  {
+   "case": "S02",
+   "by": "S",
+   "call": "lock",
+   "args": [
+    1,
+    2
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x3b92a634536421e87864ea163da23e8e4356f9a858d34130cfd33610f5fee86f",
+   "at": "2026-12-31T13:30:18.967012+00:00",
+   "verdict": "RECORDED",
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "result": "exit_code 1",
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "idle"
+   }
+  },
+  {
+   "case": "S02",
+   "call": "BALANCE",
+   "args": [],
+   "status": "VIEW",
+   "tx": null,
+   "verdict": "OK",
+   "difference": "",
+   "result": {
+    "contract": "0",
+    "owes": "0",
+    "paid_in": "0",
+    "withdrawn": "0",
+    "accounts_in_GEN_rounded": {
+     "C": 299.999921,
+     "O": 300.0,
+     "F": 300.0,
+     "S": 299.999843
+    }
+   }
+  },
+  {
+   "case": "S03",
+   "by": "S",
+   "call": "withdraw",
+   "args": [],
+   "value": "1000000000000000000",
+   "tx": "0x7ac9bbafe689a95167de464f927a5e25bf1719f8a61792e20cd2c87b6dddad87",
+   "at": "2026-12-31T13:34:54.013262+00:00",
+   "verdict": "RECORDED",
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "result": "exit_code 1",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "idle",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle"
+   }
+  },
+  {
+   "case": "S03",
+   "call": "BALANCE",
+   "args": [],
+   "status": "VIEW",
+   "tx": null,
+   "verdict": "OK",
+   "difference": "",
+   "result": {
+    "contract": "0",
+    "owes": "0",
+    "paid_in": "0",
+    "withdrawn": "0",
+    "accounts_in_GEN_rounded": {
+     "C": 299.999921,
+     "O": 300.0,
+     "F": 300.0,
+     "S": 299.999764
+    }
+   }
+  },
+  {
+   "case": "S04",
+   "by": "S",
+   "call": "decline",
+   "args": [
+    1
+   ],
+   "value": "1000000000000000000",
+   "tx": "0xf7037dcff364ec97c214517dc4702a1b49cd3754d748a16ef8655dfe9d2a186c",
+   "at": "2026-12-31T13:42:02.253672+00:00",
+   "verdict": "RECORDED",
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "result": "exit_code 1",
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   }
+  },
+  {
+   "case": "S04",
+   "call": "BALANCE",
+   "args": [],
+   "status": "VIEW",
+   "tx": null,
+   "verdict": "OK",
+   "difference": "",
+   "result": {
+    "contract": "0",
+    "owes": "0",
+    "paid_in": "0",
+    "withdrawn": "0",
+    "accounts_in_GEN_rounded": {
+     "C": 299.999921,
+     "O": 300.0,
+     "F": 300.0,
+     "S": 299.999685
+    }
+   }
+  },
+  {
+   "case": "S05",
+   "by": "S",
+   "call": "no_such_call",
+   "args": [],
+   "value": "1000000000000000000",
+   "tx": "0x7b378a0f208cd8523f13189e79ec1b9c453a40004a0e4f2a4d3c71cbae5950c4",
+   "at": "2026-12-31T13:44:39.632940+00:00",
+   "verdict": "RECORDED",
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "result": "exit_code 1",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "idle",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "agree"
+   }
+  },
+  {
+   "case": "S05",
+   "call": "BALANCE",
+   "args": [],
+   "status": "VIEW",
+   "tx": null,
+   "verdict": "OK",
+   "difference": "",
+   "result": {
+    "contract": "0",
+    "owes": "0",
+    "paid_in": "0",
+    "withdrawn": "0",
+    "accounts_in_GEN_rounded": {
+     "C": 299.999921,
+     "O": 300.0,
+     "F": 300.0,
+     "S": 299.999607
+    }
+   }
+  },
+  {
+   "case": "S06",
+   "by": "C",
+   "call": "lock",
+   "args": [
+    1
+   ],
+   "value": "1000000000000000000",
+   "tx": "0x582731ea9e101a0c41b5e71b2d001f2c867af78621f924e336481df64c0be286",
+   "at": "2026-12-31T13:52:04.945887+00:00",
+   "verdict": "OK",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_back": "1000000000000000000",
+    "deal": 1,
+    "ok": false,
+    "why": "there is no deal with this number"
+   },
+   "votes": {
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "idle",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   }
+  },
+  {
+   "case": "S06",
+   "by": "C",
+   "call": "withdraw",
+   "args": [],
+   "value": "0",
+   "tx": "0x5326204553a3321bd1a85e3935916ca477b89a3374af1bc8ddf4751054beea52",
+   "at": "2026-12-31T13:53:23.165677+00:00",
+   "verdict": "RECORDED",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "1000000000000000000"
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "idle",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle"
+   }
+  },
+  {
+   "case": "S06",
+   "call": "BALANCE",
+   "args": [],
+   "status": "VIEW",
+   "tx": null,
+   "verdict": "OK",
+   "difference": "",
+   "result": {
+    "contract": "0",
+    "owes": "0",
+    "paid_in": "1000000000000000000",
+    "withdrawn": "1000000000000000000",
+    "accounts_in_GEN_rounded": {
+     "C": 299.999716,
+     "O": 300.0,
+     "F": 300.0,
+     "S": 299.999607
+    }
+   }
+  }
+ ],
+ "remark": "An error in the attacker's runner emptied this record when the attack was interrupted and continued. It was written again from the log and from the transactions on Studio; the balances are the printed ones, rounded."
+}

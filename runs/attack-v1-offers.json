@@ -1,0 +1,3166 @@
+{
+ "lane": "offers",
+ "build": "real",
+ "address": "0x10e76bE9d6be55543a52C96bbAafAD52931CbFD7",
+ "deploy_tx": "0xabbc0eef5f25b49489a6c506794ac07e750232bd5916d3e3da45b2d5dc3eb26a",
+ "accounts": {
+  "C": "0x74804c2ae636faaf57bab3a819243aa6f894cb69",
+  "O": "0x98f042a1076482c5f234cda95a463db39579892e",
+  "F": "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+  "S": "0xf3357efcca6a528beccf8f94938295b005a1c9a8"
+ },
+ "steps": [
+  {
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "result": "the charterer, the owner and the referee must be three different accounts",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "idle",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0xb19531b879d78721e07489f35496be9a94d6b13aa216cf595de69b5e41d1e119",
+   "at": "2026-12-31T13:22:08Z",
+   "seconds": 55,
+   "case": "Y01",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "account",
+   "note": "",
+   "contract_time": "2026-12-31T13:22:10Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the charterer, the owner and the referee must be three different accounts",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "idle",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "idle",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0xaf603c4c80bfa836dcd8fefb18e49e841c8fa621a705878c6b588045caab1a42",
+   "at": "2026-12-31T13:28:10Z",
+   "seconds": 73,
+   "case": "Y01",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x74804c2ae636faaf57bab3a819243aa6f894cb69",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "account",
+   "note": "",
+   "contract_time": "2026-12-31T13:28:12Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the charterer, the owner and the referee must be three different accounts",
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "idle",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "idle",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x8873280150a8215e3df411ea245457f40bcb314e4a7bc723827f5caaec874508",
+   "at": "2026-12-31T13:30:07Z",
+   "seconds": 126,
+   "case": "Y01",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x74804C2AE636FAAF57BAB3A819243AA6F894CB69",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "account",
+   "note": "",
+   "contract_time": "2026-12-31T13:30:09Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "that is not a 0x address",
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0xa82d048836bf2f04894242115cccbb80786ec1a433c0c99bd7b5bcfb2588a31f",
+   "at": "2026-12-31T13:32:13Z",
+   "seconds": 138,
+   "case": "Y01",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x0000000000000000000000000000000000000000",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "account",
+   "note": "",
+   "contract_time": "2026-12-31T13:32:15Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "that is not a 0x address",
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "idle"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x25b24617059368119939da26306ed2d602469c8cd83d99e2f141f66e510f49b8",
+   "at": "2026-12-31T13:35:08Z",
+   "seconds": 61,
+   "case": "Y01",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "x",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "account",
+   "note": "",
+   "contract_time": "2026-12-31T13:35:10Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "result": "that is not a 0x address",
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "idle",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x5b67556b5468289a443f56a26b10f308fd84cb71d06cf4bfbb14d2aa2c8f154a",
+   "at": "2026-12-31T13:36:45Z",
+   "seconds": 69,
+   "case": "Y01",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    null,
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "account",
+   "note": "",
+   "contract_time": "2026-12-31T13:36:47Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "that is not a 0x address",
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "idle",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0xbe073bf2a5c8f5b77ce41209b4ba4bac9a1fb7c217240d86bda2a9c836380a2f",
+   "at": "2026-12-31T13:42:12Z",
+   "seconds": 120,
+   "case": "Y01",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "account",
+   "note": "",
+   "contract_time": "2026-12-31T13:42:14Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "this is not an IMO ship number: seven digits, as text, and the last one must be the right check digit",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "idle",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "idle",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x0c17b239b69be3c73be741f52016873d3ba13cf3d89bf97c5c22813c48c937e2",
+   "at": "2026-12-31T13:44:12Z",
+   "seconds": 61,
+   "case": "Y02",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074728",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "number",
+   "note": "",
+   "contract_time": "2026-12-31T13:44:14Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "result": "this is not an IMO ship number: seven digits, as text, and the last one must be the right check digit",
+   "votes": {
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "idle",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0xa5e297b583a3c6afc82d7f55fdb7197a4fbf849491a46bb32b0402a86398f613",
+   "at": "2026-12-31T13:45:17Z",
+   "seconds": 67,
+   "case": "Y02",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    9074729,
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "number",
+   "note": "",
+   "contract_time": "2026-12-31T13:45:19Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "result": "this is not an IMO ship number: seven digits, as text, and the last one must be the right check digit",
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "idle",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "idle"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0x34443a20f1c2b63374bbfb4857b3ae1c6aa9c3c97768ed5a2ff2c44a1cb30ec5",
+   "at": "2026-12-31T13:49:29Z",
+   "seconds": 65,
+   "case": "Y02",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "IMO 9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "number",
+   "note": "",
+   "contract_time": "2026-12-31T13:49:31Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "this is not an IMO ship number: seven digits, as text, and the last one must be the right check digit",
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "idle",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x8fae2f2e9c1c64e931616b80e9055d354148e83c9531cad75123963992c0b209",
+   "at": "2026-12-31T13:50:34Z",
+   "seconds": 63,
+   "case": "Y02",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "1234565",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "number",
+   "note": "",
+   "contract_time": "2026-12-31T13:50:36Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "result": "this is not an IMO ship number: seven digits, as text, and the last one must be the right check digit",
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "idle",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x67034598429bf63cbaab07a8e527f44847c15dadad456f6adce1d57a3c9838d2",
+   "at": "2026-12-31T13:51:37Z",
+   "seconds": 78,
+   "case": "Y02",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "0000000",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "number",
+   "note": "",
+   "contract_time": "2026-12-31T13:51:39Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "this is not an IMO ship number: seven digits, as text, and the last one must be the right check digit",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "idle",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "idle",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x298ca36ed75b670ffc041a4b3396376defa4005e9ca0fd6e2bcf88344e60c193",
+   "at": "2026-12-31T13:52:55Z",
+   "seconds": 65,
+   "case": "Y02",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "\uff19\uff10\uff17\uff14\uff17\uff12\uff19",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "number",
+   "note": "",
+   "contract_time": "2026-12-31T13:52:57Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "this is not an IMO ship number: seven digits, as text, and the last one must be the right check digit",
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "idle",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "idle"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0x296469105fe674b42f60e6672587abed15df22fa3324d07f4509a2decddbc00b",
+   "at": "2026-12-31T13:54:00Z",
+   "seconds": 57,
+   "case": "Y02",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729\n",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "number",
+   "note": "",
+   "contract_time": "2026-12-31T13:54:02Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "result": "this is not an IMO ship number: seven digits, as text, and the last one must be the right check digit",
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "idle",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "idle",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x008e7f9a1a8cbd813400c0f65473eade7290a616284a4ce076a101e8f41ef0b8",
+   "at": "2026-12-31T13:55:12Z",
+   "seconds": 66,
+   "case": "Y02",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "number",
+   "note": "",
+   "contract_time": "2026-12-31T13:55:14Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "this is not an IMO ship number: seven digits, as text, and the last one must be the right check digit",
+   "votes": {
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "idle",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "idle"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x7f7033a03e144054e7951e88e0a9d3fe0433c1558607c0dc8ebbf37aa54c5191",
+   "at": "2026-12-31T13:56:56Z",
+   "seconds": 72,
+   "case": "Y02",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    null,
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "number",
+   "note": "",
+   "contract_time": "2026-12-31T13:56:58Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "result": "this is not an IMO company number: seven digits, as text, and the last one must be the right check digit",
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x6fe66aa44564455b97ba98a3462626f9dca2a4cd3b7932ee3fe35f2f3ad427c5",
+   "at": "2026-12-31T13:58:08Z",
+   "seconds": 46,
+   "case": "Y03",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234560",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "number",
+   "note": "",
+   "contract_time": "2026-12-31T13:58:10Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "this is not an IMO company number: seven digits, as text, and the last one must be the right check digit",
+   "votes": {
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "idle",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "agree",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x9c84fd09e9ea6afbbfa1304052aa518a46496ffe3adb804d85f1684ecf386d9f",
+   "at": "2026-12-31T13:58:54Z",
+   "seconds": 42,
+   "case": "Y03",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "9074729",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "number",
+   "note": "",
+   "contract_time": "2026-12-31T13:58:56Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "this is not an IMO company number: seven digits, as text, and the last one must be the right check digit",
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0xe6a2a0dda4f181bd404a0a70745a4cf375832f4c96058757da306d5bf5648d58",
+   "at": "2026-12-31T13:59:36Z",
+   "seconds": 29,
+   "case": "Y03",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    1234565,
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "number",
+   "note": "",
+   "contract_time": "2026-12-31T13:59:38Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "this is not an IMO company number: seven digits, as text, and the last one must be the right check digit",
+   "votes": {
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "idle",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "idle",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x815d3aeb67ca939d601741487ab9c6a81c54d364d70ed64a75c4ecc1ef7c6eae",
+   "at": "2026-12-31T14:00:05Z",
+   "seconds": 67,
+   "case": "Y03",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    null,
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "number",
+   "note": "",
+   "contract_time": "2026-12-31T14:00:07Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "a deal has 2 to 6 stages",
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "idle",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0x12583c2ce9e15a2bbcb635b32cf05c9b6d928a36dee72e4d44ec9e0edb643f03",
+   "at": "2026-12-31T14:01:12Z",
+   "seconds": 57,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stages",
+   "note": "",
+   "contract_time": "2026-12-31T14:01:14Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "a deal has 2 to 6 stages",
+   "votes": {
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "idle",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x8eed5570621a8f605d2bcf7f7bd4e9ff2004817bdecf6c156ef46816754aab1a",
+   "at": "2026-12-31T14:02:09Z",
+   "seconds": 33,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "a",
+      1
+     ],
+     [
+      "a",
+      1
+     ],
+     [
+      "a",
+      1
+     ],
+     [
+      "a",
+      1
+     ],
+     [
+      "a",
+      1
+     ],
+     [
+      "a",
+      1
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stages",
+   "note": "",
+   "contract_time": "2026-12-31T14:02:11Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "each stage is a name and a whole amount above 0",
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "idle",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x78ca2d2a81c40e9bf8911f4009fce7fec02ab02351075f737a2ba1ecb4e27928",
+   "at": "2026-12-31T14:02:41Z",
+   "seconds": 176,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      0
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stage",
+   "note": "",
+   "contract_time": "2026-12-31T14:02:43Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "each stage is a name and a whole amount above 0",
+   "votes": {
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "idle"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0x1831c8039186b4bdd4ff5e10ff93f1c4633277fe198f5e37d38a9f4b024889c2",
+   "at": "2026-12-31T14:05:38Z",
+   "seconds": 70,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      -1
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stage",
+   "note": "",
+   "contract_time": "2026-12-31T14:05:40Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "result": "each stage is a name and a whole amount above 0",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "idle",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "idle"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x903e9452c1e75aaac55be1bdc2ab1579e6e72b7c1a870b7b6487a28dea145c94",
+   "at": "2026-12-31T14:06:48Z",
+   "seconds": 33,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      true
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stage",
+   "note": "",
+   "contract_time": "2026-12-31T14:06:50Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "each stage is a name and a whole amount above 0",
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "idle"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0xd2648d5b017d203f2a06b56a4a3d1f64af8c97d3edf3aa058cfb36529b091204",
+   "at": "2026-12-31T14:09:00Z",
+   "seconds": 78,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      "2"
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stage",
+   "note": "",
+   "contract_time": "2026-12-31T14:09:02Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "each stage is a name and a whole amount above 0",
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "idle",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0x7ebd89ab79a8f36b4af129ee7c7a9f0230be3582289264a713674723fe1438e6",
+   "at": "2026-12-31T14:10:18Z",
+   "seconds": 36,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      1000000000000000000000000001
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stage",
+   "note": "",
+   "contract_time": "2026-12-31T14:10:20Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "a stage name is 1 to 60 plain keyboard characters (ASCII), with no space at either end",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "idle",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x1d2f72b202060e2272ec6ad3b145ca31684c22351620681815541bdbc68590ef",
+   "at": "2026-12-31T14:10:54Z",
+   "seconds": 64,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b\n",
+      1
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stage",
+   "note": "",
+   "contract_time": "2026-12-31T14:10:56Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "a stage name is 1 to 60 plain keyboard characters (ASCII), with no space at either end",
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "idle",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0xdd215946f894ca5fc8825c83d6076f0b872bcf538dc3316cffa3c1da3a80843e",
+   "at": "2026-12-31T14:11:57Z",
+   "seconds": 44,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "\u202eb",
+      1
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stage",
+   "note": "",
+   "contract_time": "2026-12-31T14:11:59Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "a stage name is 1 to 60 plain keyboard characters (ASCII), with no space at either end",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "idle",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x5096ebe124680ba7e5dd1b2003bace1dae15c9bf15a165017403bd6bdd96cbe3",
+   "at": "2026-12-31T14:12:41Z",
+   "seconds": 115,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      " b",
+      1
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stage",
+   "note": "",
+   "contract_time": "2026-12-31T14:12:43Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "a stage name is 1 to 60 plain keyboard characters (ASCII), with no space at either end",
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "idle",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "idle"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0xe55e4d7adce959ec2b4bc716036f1f5fe387b7a91bceadf568baf31f7d2e0a4a",
+   "at": "2026-12-31T14:14:36Z",
+   "seconds": 48,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "",
+      1
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stage",
+   "note": "",
+   "contract_time": "2026-12-31T14:14:38Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "a stage name is 1 to 60 plain keyboard characters (ASCII), with no space at either end",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "idle",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0xb7db694010d4a8ce5c63d925d07a75f3e6bbe7a5da004baf17db85c43d29b181",
+   "at": "2026-12-31T14:15:24Z",
+   "seconds": 56,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      1
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stage",
+   "note": "",
+   "contract_time": "2026-12-31T14:15:26Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "a deal has 2 to 6 stages",
+   "votes": {
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "idle",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0xe2e7c40a4d7076d8609a8ad5449783a2a8a3f51746064d675c54c1db29ee387f",
+   "at": "2026-12-31T14:16:20Z",
+   "seconds": 29,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    {
+     "a": 1,
+     "b": 2
+    },
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stages",
+   "note": "",
+   "contract_time": "2026-12-31T14:16:22Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "a deal has 2 to 6 stages",
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "idle",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0xdf8aea2657dd3e423694c2b86f520dc8f1d3a02d59a33499fc9dff482483bf96",
+   "at": "2026-12-31T14:16:50Z",
+   "seconds": 31,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    null,
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stages",
+   "note": "",
+   "contract_time": "2026-12-31T14:16:52Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "a deal has 2 to 6 stages",
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "idle",
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "idle",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0xe6dfc5c72fc4032fd6f6cac112ba4992420cff4761513942673607e26549028f",
+   "at": "2026-12-31T14:17:20Z",
+   "seconds": 50,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    "ab",
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stages",
+   "note": "",
+   "contract_time": "2026-12-31T14:17:22Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "result": "each stage is a name and a whole amount above 0",
+   "votes": {
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "idle",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0xc0f8721807ced55ba7c150ea26d4e551fa59244e82085144a370d624d8023ece",
+   "at": "2026-12-31T14:18:11Z",
+   "seconds": 40,
+   "case": "Y04",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      1,
+      1
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "stage",
+   "note": "",
+   "contract_time": "2026-12-31T14:18:13Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the end date is a real date as YYYY-MM-DD, after today and at most 730 days away (universal time)",
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "idle",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "idle",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0x4ab5e3cd471322b0ad9c647131dfca500457cef2ca2c79f9a5e20d95a1ef06c4",
+   "at": "2026-12-31T14:18:51Z",
+   "seconds": 33,
+   "case": "Y05",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2026-12-31"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "end date",
+   "note": "",
+   "contract_time": "2026-12-31T14:18:53Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the end date is a real date as YYYY-MM-DD, after today and at most 730 days away (universal time)",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "idle",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x0a17ef099f7c693a1665210206c5ed8fb97dcb3dcce16f3b5cdb354c36716e27",
+   "at": "2026-12-31T14:19:24Z",
+   "seconds": 38,
+   "case": "Y05",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2029-01-01"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "end date",
+   "note": "",
+   "contract_time": "2026-12-31T14:19:26Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the end date is a real date as YYYY-MM-DD, after today and at most 730 days away (universal time)",
+   "votes": {
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "idle"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0xc9bd29a295756fb1005075716bc866c00bd390b7bfbf6093febaff6dc378fad7",
+   "at": "2026-12-31T14:20:01Z",
+   "seconds": 40,
+   "case": "Y05",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-02-29"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "end date",
+   "note": "",
+   "contract_time": "2026-12-31T14:20:03Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the end date is a real date as YYYY-MM-DD, after today and at most 730 days away (universal time)",
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "idle",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "idle",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x92aef08339207e47ebf50d66a15815a1d191c1fbf68b4415ff22e274b5382a75",
+   "at": "2026-12-31T14:20:41Z",
+   "seconds": 121,
+   "case": "Y05",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-1-20"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "end date",
+   "note": "",
+   "contract_time": "2026-12-31T14:20:43Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the end date is a real date as YYYY-MM-DD, after today and at most 730 days away (universal time)",
+   "votes": {
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "idle",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x590fa4926436c00116fbe7e5eceeb97e6cce7e4a6826ed44f2332ef0b830dac2",
+   "at": "2026-12-31T14:22:42Z",
+   "seconds": 34,
+   "case": "Y05",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "20/01/2027"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "end date",
+   "note": "",
+   "contract_time": "2026-12-31T14:22:44Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the end date is a real date as YYYY-MM-DD, after today and at most 730 days away (universal time)",
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "idle",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "idle",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0xddaa5a6bed8c8de5552e053c3a26dd5e040a464fc883b4e68eabbf02af645874",
+   "at": "2026-12-31T14:23:16Z",
+   "seconds": 44,
+   "case": "Y05",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    null
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "end date",
+   "note": "",
+   "contract_time": "2026-12-31T14:23:18Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "the end date is a real date as YYYY-MM-DD, after today and at most 730 days away (universal time)",
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "idle",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0x2028cb033a7b798e97d16cb1791d7a19809c25a6ef7265096accc0b8fada8ddc",
+   "at": "2026-12-31T14:24:00Z",
+   "seconds": 42,
+   "case": "Y05",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "a",
+      1
+     ],
+     [
+      "b",
+      2
+     ]
+    ],
+    "2027-01-20T00:00:00"
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "end date",
+   "note": "",
+   "contract_time": "2026-12-31T14:24:02Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "state": "OFFERED",
+    "total": "6000000000000000000000000000"
+   },
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "idle",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "idle",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0xa59c650ea592649774bdf677f214b8b557c411d2cbd820ec5d04c8278487f79e",
+   "at": "2026-12-31T14:24:42Z",
+   "seconds": 34,
+   "case": "Y06",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98F042A1076482C5F234CDA95A463DB39579892E",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "1234565",
+    [
+     [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      1000000000000000000000000000
+     ],
+     [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      1000000000000000000000000000
+     ],
+     [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      1000000000000000000000000000
+     ],
+     [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      1000000000000000000000000000
+     ],
+     [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      1000000000000000000000000000
+     ],
+     [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      1000000000000000000000000000
+     ]
+    ],
+    "2028-12-30"
+   ],
+   "value": "0",
+   "want": {
+    "deal": 1,
+    "state": "OFFERED",
+    "total": "6000000000000000000000000000"
+   },
+   "want_why": "",
+   "note": "the largest offer; the owner's account in capitals; owner and manager are one company",
+   "contract_time": "2026-12-31T14:24:44Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "state": "OFFERED"
+   },
+   "votes": {
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "idle",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    }
+   ],
+   "tx": "0xe6a9c3f508418659927c0091a267fcc9da7f1365b3b0be0bf5d697f84173bd71",
+   "at": "2026-12-31T14:27:03Z",
+   "seconds": 134,
+   "case": "Y06",
+   "by": "O",
+   "call": "accept",
+   "args": [
+    1,
+    "9074729",
+    "1234565",
+    "1234565"
+   ],
+   "value": "0",
+   "want": {
+    "state": "OFFERED"
+   },
+   "want_why": "",
+   "note": "",
+   "contract_time": "2026-12-31T14:27:05Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 2,
+    "state": "OFFERED",
+    "total": "2"
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "idle",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "idle",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x9874a60bd675240528afde063685b4b5d3e92b989db5be3efacafaf663e55052",
+   "at": "2026-12-31T14:28:57Z",
+   "seconds": 187,
+   "case": "Y07",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x98f042a1076482c5f234cda95a463db39579892e",
+    "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "\"'\\{}",
+      1
+     ],
+     [
+      "~ !",
+      1
+     ]
+    ],
+    "2027-01-01"
+   ],
+   "value": "0",
+   "want": {
+    "deal": 2,
+    "state": "OFFERED",
+    "total": "2"
+   },
+   "want_why": "",
+   "note": "the earliest end date",
+   "contract_time": "2026-12-31T14:28:59Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "case": "Y07",
+   "call": "VIEW get_deal, totals",
+   "args": [
+    1
+   ],
+   "verdict": "OK",
+   "difference": "",
+   "result": {
+    "deal": {
+     "charterer": "0x74804c2ae636faaf57bab3a819243aa6f894cb69",
+     "clear_at": "",
+     "closed_how": "",
+     "end_date": "2028-12-30",
+     "freeze": null,
+     "id": 1,
+     "last_check": 0,
+     "locked_at": "",
+     "numbers": {
+      "MANAGER": "1234565",
+      "OWNER": "1234565",
+      "SHIP": "9074729"
+     },
+     "offered_at": "2026-12-31T14:24:42Z",
+     "owner": "0x98f042a1076482c5f234cda95a463db39579892e",
+     "owner_accepted": "2026-12-31T14:27:06Z",
+     "past_freezes": 0,
+     "proposal": null,
+     "referee": "0xa4da526006a49f7f54fcaea6a5befe741a4d899d",
+     "referee_accepted": "",
+     "stages": [
+      {
+       "amount": "1000000000000000000000000000",
+       "claimed_at": "",
+       "decided_by": "",
+       "ended_at": "",
+       "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "state": "WAITING"
+      },
+      {
+       "amount": "1000000000000000000000000000",
+       "claimed_at": "",
+       "decided_by": "",
+       "ended_at": "",
+       "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "state": "WAITING"
+      },
+      {
+       "amount": "1000000000000000000000000000",
+       "claimed_at": "",
+       "decided_by": "",
+       "ended_at": "",
+       "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "state": "WAITING"
+      },
+      {
+       "amount": "1000000000000000000000000000",
+       "claimed_at": "",
+       "decided_by": "",
+       "ended_at": "",
+       "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "state": "WAITING"
+      },
+      {
+       "amount": "1000000000000000000000000000",
+       "claimed_at": "",
+       "decided_by": "",
+       "ended_at": "",
+       "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "state": "WAITING"
+      },
+      {
+       "amount": "1000000000000000000000000000",
+       "claimed_at": "",
+       "decided_by": "",
+       "ended_at": "",
+       "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+       "state": "WAITING"
+      }
+     ],
+     "state": "OFFERED",
+     "total": "6000000000000000000000000000"
+    },
+    "totals": {
+     "adds_up": true,
+     "checks": 0,
+     "credited": "0",
+     "deals": 2,
+     "held": "0",
+     "newest_lists": {},
+     "paid_in": "0",
+     "withdrawn": "0"
+    }
+   },
+   "at": "2026-12-31T14:32:10Z",
+   "tx": null,
+   "status": "VIEW"
+  }
+ ]
+}

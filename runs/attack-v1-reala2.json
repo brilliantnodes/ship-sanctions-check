@@ -1,0 +1,88 @@
+{
+ "lane": "reala2",
+ "build": "real",
+ "address": "0xD4C258DE3B46AFef51966b29101b1595ecf6E11D",
+ "deploy_tx": "0xd1fab53600f1fc1f4103ab7253a30372503d9cf8876b5ff2f3562f48c1b87d74",
+ "accounts": {
+  "C": "0x0b7e4b828dca75b38a08fc4459c0dc742684ef9e",
+  "O": "0x88c7e417eb49fccbb7918161ab14b4cdd5a7bd57",
+  "F": "0x733af932cf76013586c3fe3075c7c8a3e18cfee9",
+  "S": "0xfd01fd3bc77878fcf30f160bd714928f9300b574"
+ },
+ "steps": [
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "state": "OFFERED",
+    "total": "2000000000000000000"
+   },
+   "votes": {
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "idle",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "idle",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x222584a8c5ac048608af90524dc0027236ec8d2519abf435e93b02aaabb5e007",
+   "at": "2026-12-31T15:02:44Z",
+   "seconds": 42,
+   "case": "R26",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x88c7e417eb49fccbb7918161ab14b4cdd5a7bd57",
+    "0x733af932cf76013586c3fe3075c7c8a3e18cfee9",
+    "9074729",
+    "1234565",
+    "1790183",
+    [
+     [
+      "a",
+      1000000000000000000
+     ],
+     [
+      "b",
+      1000000000000000000
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": {
+    "deal": 1,
+    "state": "OFFERED",
+    "total": "2000000000000000000"
+   },
+   "want_why": "",
+   "note": "",
+   "contract_time": "2026-12-31T15:02:46Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  }
+ ]
+}

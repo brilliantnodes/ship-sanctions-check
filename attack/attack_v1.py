@@ -18,8 +18,31 @@ from model import Model, Refuse, secs, stamp  # noqa: E402
 
 GEN = 10 ** 18
 READS = ("check", "pay", "agree", "look_once")
-PAIR, READ_SEM, ALL_SEM, OUT_LOCK = threading.Lock(), threading.Semaphore(2), threading.Semaphore(int(os.environ.get("WIDE", 6))), threading.Lock()
+ALL_SEM, OUT_LOCK = threading.Semaphore(int(os.environ.get("WIDE", 6))), threading.Lock()
 SUMMARY = []
+
+
+class Slots:
+    """At most two readings of the lists at any moment, first come first served; a pair waits for both places together."""
+    def __init__(self, n):
+        self.free, self.line, self.c = n, [], threading.Condition()
+
+    def take(self, k=1):
+        me = object()
+        with self.c:
+            self.line.append(me)
+            self.c.wait_for(lambda: self.line[0] is me and self.free >= k)
+            self.line.pop(0)
+            self.free -= k
+            self.c.notify_all()
+
+    def give(self):
+        with self.c:
+            self.free += 1
+            self.c.notify_all()
+
+
+READ_SLOTS = Slots(2)
 
 
 class Dead(Exception):
@@ -42,16 +65,21 @@ def same_hits(want, got):
 class Lane:
     """One contract, some accounts, one model."""
     def __init__(self, backend, name, build, roles, listed=None, picks=None):
-        self.b, self.name, self.build, self.log, self.shift = backend, name, build, [], 0
+        self.b, self.name, self.build, self.log, self.shift, self.replay, self.asked = backend, name, build, [], 0, [], set()
         self.m = Model(listed)
         self.picks = picks or {}
-        self.a = backend.accounts(name, roles)
-        self.addr, self.deploy_tx = backend.deploy(name, build, roles[0])
+        old = backend.earlier(name)
+        if old:                                                            # the attack was interrupted: the recorded steps are read again, not sent again
+            self.a, self.addr, self.deploy_tx, self.replay = old["accounts"], old["address"], old["deploy_tx"], old["steps"]
+        else:
+            self.a = backend.accounts(name, roles)
+            self.addr, self.deploy_tx = backend.deploy(name, build, roles[0])
         self.lock = threading.Lock()
         self.save()
 
     def save(self):
-        self.b.save(self)
+        if not self.replay:                                                # never write a half-read record over the whole one
+            self.b.save(self)
 
     def now(self):
         return self.b.clock() + self.shift
@@ -65,6 +93,8 @@ class Lane:
     def clock(self, to, case="", room=40):
         """Move the clock so that the contract's time is about `room` seconds before `to` when the switch is through."""
         s = to - self.now() - room - self.b.slack
+        if self.replay:
+            s = self.replay[0]["args"][0] if self.replay[0]["call"] == "test_clock" else 0
         if s > 0:
             self.send(case, "S", "test_clock", int(s), quiet=True)
             self.shift += int(s)
@@ -72,8 +102,14 @@ class Lane:
     def send(self, case, who, fn, *args, value=0, quiet=False, note="", raw=False, fees=None, at=None):
         """at: the contract's time at which the call shall be sent. raw: the call can not be judged by the model (money sent to a wrong place); it is only recorded."""
         for repeat in range(3):
-            row = self.b.call(self, who, fn, list(args), value, fees, at - self.shift if at and not repeat else None)
-            now = int(row.pop("sent") + self.b.lag + self.shift)
+            if self.replay:
+                row = self.replay.pop(0)
+                if (row["case"], row["by"], row["call"], row["args"]) != (case, who, fn, json.loads(json.dumps(list(args)))):
+                    raise RuntimeError(f"the record does not fit: {row['case']} {row['call']} {row['args']} / {case} {fn} {args}")
+                now = secs(row["contract_time"])
+            else:
+                row = self.b.call(self, who, fn, list(args), value, fees, at - self.shift if at and not repeat else None)
+                now = int(row.pop("sent") + self.b.lag + self.shift)
             before = self.m.copy()
             exp, why = None, ""
             if not raw:
@@ -81,6 +117,15 @@ class Lane:
                     exp = getattr(self.m, fn)(self.a[who], now, *args, **({"value": value} if fn == "lock" else {}))
                 except Refuse as e:
                     exp, why = "refused", str(e)
+            got = row["result"]
+            if isinstance(exp, dict) and isinstance(got, dict) and got.get("result") == "HIT" and set(got.get("dates", {})) < set(exp.get("dates", {})):
+                # one real list could not be loaded, the other one has the number: section 4 still says HIT, with one date only
+                self.m = before.copy()
+                for name in set(exp["dates"]) - set(got["dates"]):
+                    self.m.lists[name] = dict(self.m.lists[name], missing=True)
+                    note += f" ({name} list not loaded, by itself)"
+                exp = getattr(self.m, fn)(self.a[who], now, *args)
+                self.m.lists = before.lists
             after, self.m = self.m, before
             row.update(case=case, by=who, call=fn, args=list(args), value=str(value), want=exp, want_why=why, note=note, contract_time=stamp(now), repeat=repeat)
             got, status = row["result"], row["status"]
@@ -99,8 +144,11 @@ class Lane:
                 row["verdict"], row["difference"] = ("WRONG" if bad else "OK"), bad
                 if not isinstance(got, str) or exp == "refused":
                     self.m = after if exp != "refused" else before
-            with self.lock:
-                self.log.append(row)
+            self.log.append(row)
+            if self.replay:
+                if row["verdict"] != "OUTSIDE":
+                    return row
+                continue
             self.save()
             self.b.tell(self, row)
             if row["verdict"] != "OUTSIDE":
@@ -128,6 +176,8 @@ class Lane:
 
     def same(self, case, n):
         """The whole stored deal and the money, against the model."""
+        if self.again():
+            return
         d, t = self.b.view(self, "get_deal", [n]), self.b.view(self, "totals", [])
         if d is None:
             return
@@ -142,6 +192,13 @@ class Lane:
         self.save()
         self.b.tell(self, row)
 
+    def again(self):
+        """A recorded look at the stored state (after an interruption)."""
+        if self.replay and self.replay[0]["status"] == "VIEW":
+            self.log.append(self.replay.pop(0))
+            self.save()
+            return True
+
     def at(self, text):
         return secs(text)
 
@@ -153,6 +210,8 @@ class Lane:
 
     def stored(self, case):
         """The newest stored check, for the count of ships without a number."""
+        if self.again():
+            return
         t = self.b.view(self, "totals", [])
         if t:
             c = self.b.view(self, "get_check", [t["checks"]])
@@ -161,7 +220,8 @@ class Lane:
 
     def money(self, case, row=None):
         """After the last transaction is final: the contract's balance must be what it owes (credited + held)."""
-        self.b.money(self, case, row)
+        if not self.again():
+            self.b.money(self, case, row)
 
     def deal_after_lists(self, case, *a, **k):
         self.lists({}, {}, case)
@@ -200,7 +260,11 @@ class Lane:
     def both(self, case, *calls):
         """Two calls of two accounts at the same time. The model tries both orders; one of them must fit."""
         now, m = self.now(), self.m.copy()
-        rows = self.b.together(self, [(self.a[w], w, fn, list(args), v) for w, fn, args, v in calls])
+        if self.replay:
+            rows, self.replay = self.replay[:2], self.replay[2:]
+            now = secs(rows[0]["contract_time"])
+        else:
+            rows = self.b.together(self, [(self.a[w], w, fn, list(args), v) for w, fn, args, v in calls])
         fits = None
         for order in ([0, 1], [1, 0]):
             t, ok = m.copy(), True
@@ -260,6 +324,9 @@ class Plan:
 
     def save(self, lane):
         pass
+
+    def earlier(self, name):
+        return None
 
     def note(self, s):
         pass
@@ -375,24 +442,43 @@ class Live:
         import studio
         self.s, self.tag = studio, tag
         self.gate, self.last = threading.Lock(), 0.0
-        self.fee = {}
+        self.fee, self.nonces, self.gas, self.count, self.fixed = {}, {}, None, {}, {}
         self.wrap()
 
     def wrap(self):
         """At most 30 reads a minute for all lanes together, and patience when Studio's gateway answers with an error page."""
+        import faulthandler
+        import signal
+
+        import requests
         from genlayer_py.provider.provider import GenLayerProvider
+        faulthandler.register(signal.SIGUSR1)
+        post = requests.post
+        requests.post = lambda *a, **k: post(*a, **dict({"timeout": 45}, **k))       # a connection that hangs must not hold a place for ever
         inner, me = GenLayerProvider.make_request, self
 
         def make(p, method, params):
+            if method == "eth_estimateGas" and me.gas:                       # asked once; the price of gas is 0 on Studio
+                return {"jsonrpc": "2.0", "id": 1, "result": me.gas}
+            if method == "eth_getTransactionCount" and str(params[0]).lower() in me.nonces:
+                return {"jsonrpc": "2.0", "id": 1, "result": hex(me.nonces[str(params[0]).lower()])}    # counted here: only this program sends from these accounts
+            if method == "sim_getConsensusContract" and str(params) in me.fixed:     # never changes
+                return me.fixed[str(params)]
+            me.count[method] = me.count.get(method, 0) + 1
             if method not in ("eth_sendRawTransaction", "sim_fundAccount"):
                 for i in range(8):
                     with me.gate:
-                        w = me.last + 2.0 - time.time()
+                        w = me.last + 2.1 - time.time()
                         if w > 0:
                             time.sleep(w)
                         me.last = time.time()
                     try:
-                        return inner(p, method, params)
+                        r = inner(p, method, params)
+                        if method == "sim_getConsensusContract":
+                            me.fixed[str(params)] = r
+                        if method == "eth_estimateGas":
+                            me.gas = hex(int(r["result"], 16) * 2)
+                        return r
                     except Exception:
                         if i == 7:
                             raise
@@ -461,13 +547,33 @@ class Live:
     def note(self, s):
         pass
 
+    def earlier(self, name):
+        f = ROOT / "runs" / f"attack-{self.tag}-{name}.json"
+        if not os.environ.get("RESUME") or not f.exists():
+            return None
+        d = json.loads(f.read_text())
+        for r in d["accounts"]:
+            self.s.load_account(f"ssc-attack-{self.tag}-{name}", f"{name}:{r}")
+        return d
+
+    def sent_before(self, lane, who, a):
+        """After an interruption: a transaction of this account that is on Studio but not in the record is taken as the answer of the next call, it is not sent again."""
+        if not os.environ.get("RESUME") or who in lane.asked:
+            return None
+        lane.asked.add(who)
+        c, _a = self.s.ACCTS[f"{lane.name}:{who}"]
+        r = c.provider.make_request(method="sim_getTransactionsForAddress", params=[a.address])["result"]
+        known = {x.get("tx") for x in lane.log}
+        r = sorted((t for t in r if str(t.get("from_address")).lower() == a.address.lower() and str(t.get("to_address")).lower() == lane.addr.lower() and t["hash"] not in known and t.get("type") == 2), key=lambda t: t["created_at"])
+        return (r[0]["hash"], secs(r[0]["created_at"])) if r else None
+
     def save(self, lane):
         with OUT_LOCK:
             (ROOT / "runs" / f"attack-{self.tag}-{lane.name}.json").write_text(json.dumps({"lane": lane.name, "build": lane.build if len(lane.build) < 99 else "probe", "address": lane.addr, "deploy_tx": lane.deploy_tx, "accounts": lane.a, "steps": lane.log}, indent=1, default=str))
 
-    def poll(self, c, tx, seconds=1500):
+    def poll(self, c, tx, fn, slot, seconds=900):
         t0 = time.time()
-        time.sleep(7)
+        time.sleep(25 if fn in READS else 22)
         while time.time() - t0 < seconds:
             try:
                 t = self.s._tx(c, tx)
@@ -475,7 +581,10 @@ class Live:
                     return t
             except Exception:
                 pass
-            time.sleep(9 if time.time() - t0 < 60 else 14)
+            if slot[0] and time.time() - t0 > 240:                         # Studio hangs with this one: no list is read any more, the place is given back
+                slot[0] = False
+                READ_SLOTS.give()
+            time.sleep(9 if fn in READS and time.time() - t0 < 240 else 18)
         raise RuntimeError("no receipt for " + tx)
 
     def lost(self, c, a, nonce):
@@ -487,11 +596,23 @@ class Live:
         r = [t for t in r if str(t.get("from_address")).lower() == a.address.lower()]
         return max(r, key=lambda t: t.get("nonce") or 0).get("hash")
 
-    def call(self, lane, who, fn, args, value, fees, at=None, held=False):
+    def reads(self, lane, who, fn, args):
+        """Does this call read the lists? A call that the rules refuse before the reading does not."""
+        if fn not in READS or lane.build not in ("real", "rehearsal"):
+            return fn in READS
+        try:
+            getattr(lane.m.copy(), fn)(lane.a[who], lane.now(), *args)
+        except Refuse as e:
+            return str(e).startswith("NOT_READ")
+        return True
+
+    def call(self, lane, who, fn, args, value, fees, at=None, held=None):
         if at:
             self.sleep(at - time.time() - 45)
-        if fn in READS and not held:
-            READ_SEM.acquire()
+        reads = self.reads(lane, who, fn, args) if held is None else held
+        if reads and held is None:
+            READ_SLOTS.take()
+        slot = [bool(reads)]
         ALL_SEM.acquire()
         if at:
             self.sleep(at - time.time() - 2)
@@ -499,15 +620,18 @@ class Live:
         try:
             c, a = self.s.ACCTS[f"{lane.name}:{who}"]
             f = self.fees(lane, who, "" if fees == "plain" else fn)
-            nonce = c.get_current_nonce(address=a.address)
-            sent = time.time()
+            nonce, sent = c.get_current_nonce(address=a.address), time.time()
+            tx, was = self.sent_before(lane, who, a) or (None, 0)
+            sent = was or sent
             try:
-                tx = self.s._backoff(lambda: c.write_contract(address=lane.addr, function_name=fn, args=args, value=value, fees=f, consensus_max_rotations=0), fn)
+                tx = tx or self.s._backoff(lambda: c.write_contract(address=lane.addr, function_name=fn, args=args, value=value, fees=f, consensus_max_rotations=0), fn)
+                self.nonces[a.address.lower()] = nonce + (0 if was else 1)
             except Exception:
+                self.nonces.pop(a.address.lower(), None)
                 tx = self.lost(c, a, nonce)
                 if not tx:
                     raise
-            r = self.poll(c, tx)
+            r = self.poll(c, tx, fn, slot)
             res = self.s.result(r)
             cd = r.get("consensus_data") or {}
             res["others"] = [{"vote": v.get("vote"), "execution": v.get("execution_result"), "stderr": str((v.get("genvm_result") or {}).get("stderr"))[:160]} for v in cd.get("validators") or []]
@@ -519,21 +643,20 @@ class Live:
             res, sent = {"status": "SEND_ERROR", "execution": None, "result": str(e)[:300], "votes": {}}, t0
         finally:
             ALL_SEM.release()
-            if fn in READS:
-                READ_SEM.release()
+            if slot[0]:
+                READ_SLOTS.give()
         return dict(res, tx=tx, at=stamp(sent), sent=sent, seconds=round(time.time() - t0))
 
     def together(self, lane, calls):
         out = [None] * len(calls)
 
-        with PAIR:                                                        # both places are taken before the first call goes out
-            for c in calls:
-                if c[2] in READS:
-                    READ_SEM.acquire()
+        k = [self.reads(lane, w, fn, args) for _a, w, fn, args, _v in calls]
+        if sum(k):
+            READ_SLOTS.take(sum(k))                                       # both places are taken before the first call goes out
 
         def one(i):
             _a, w, fn, args, v = calls[i]
-            out[i] = self.call(lane, w, fn, args, v, None, held=True)
+            out[i] = self.call(lane, w, fn, args, v, None, held=k[i])
         th = [threading.Thread(target=one, args=(i,)) for i in range(len(calls))]
         [t.start() for t in th]
         [t.join() for t in th]
@@ -581,7 +704,15 @@ if __name__ == "__main__":
         print(lanes.table(p))
     elif how == "live":
         be = Live(os.environ.get("TAG", "v1"))
-        th = [threading.Thread(target=run_lane, args=(be, n, picks)) for n in names]
+        def tick():
+            while True:
+                time.sleep(100)
+                print("requests so far", be.count, flush=True)
+        threading.Thread(target=tick, daemon=True).start()
+
+        def begin(n):
+            run_lane(be, n, picks)
+        th = [threading.Thread(target=begin, args=(n,)) for n in names]
         for t in th:
             t.start()
             time.sleep(3)

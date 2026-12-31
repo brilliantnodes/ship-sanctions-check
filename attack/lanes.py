@@ -80,6 +80,15 @@ def lane_reala(b, p):
     t.money("R02", w)
 
 
+def lane_reala2(b, p):
+    """Added: R06, R07 and R08 again with a new contract. Studio hung with the check of R06 (COMMITTING for more than 30 minutes) and holds back everything that is sent to that contract."""
+    t = b.lane("reala2", "real", "COFS", p)
+    for case, numbers in (("R26", (A, O, p["FIRM"])), ("R27", (p["BOTH"], p["FIRM"], p["FIRM"])), ("R28", (A, p["ZERO_FIRM"], M))):
+        n = t.deal(case, numbers, [["a", GEN], ["b", GEN]], "2027-01-20", upto="ACCEPTED")
+        t.send(case, "O", "check", n)
+        t.same(case, n)
+
+
 def lane_realb(b, p):
     """Numbers that are only nearly listed, and listed numbers that are proposed during the voyage."""
     t = b.lane("realb", "real", "COFS", p)
@@ -347,23 +356,28 @@ def lane_time(b, p):
     t.money("T23", w)
 
 
-def lane_lock(b, p):
+def lane_lock(b, p, name="lock", one="L01", two_="L02", three="L03"):
     """Locking exactly 24 hours after the clear check, and after the end date."""
-    t = b.lane("lock", "rehearsal", "COFS", p)
+    t = b.lane(name, "rehearsal", "COFS", p)
     two = [["a", GEN], ["b", 2 * GEN]]
-    n = t.deal("L01", CLEAN, two, "2027-01-20", upto="CLEAR")
-    m = t.deal("L02", CLEAN, two, "2027-01-20", upto="CLEAR")
+    n = t.deal(one, CLEAN, two, "2027-01-20", upto="CLEAR")
+    m = t.deal(two_, CLEAN, two, "2027-01-20", upto="CLEAR")
     x, y = t.m.deals[n - 1]["clear_at"] + 86400, t.m.deals[m - 1]["clear_at"] + 86400
-    t.clock(x, "L01")
-    t.send("L01", "C", "lock", n, value=3 * GEN, at=x + 2, note="a few seconds more than 24 hours")
-    t.clock(y, "L02")
-    t.send("L02", "C", "lock", m, value=3 * GEN, at=y - 12, note="a few seconds less than 24 hours")
-    t.same("L02", m)
+    t.clock(x, one)
+    t.send(one, "C", "lock", n, value=3 * GEN, at=x + 2, note="a few seconds more than 24 hours")
+    t.clock(y, two_)
+    t.send(two_, "C", "lock", m, value=3 * GEN, at=y - 12, note="a few seconds less than 24 hours")
+    t.same(two_, m)
     day = t.now() // 86400 * 86400
-    r = t.deal("L03", CLEAN, two, t.day(day + 86400), upto="CLEAR")
-    t.clock(day + 2 * 86400, "L03")
-    t.send("L03", "C", "lock", r, value=3 * GEN, at=day + 2 * 86400 + 2, note="the first seconds after the end date, a fresh clear check")
-    t.same("L03", r)
+    r = t.deal(three, CLEAN, two, t.day(day + 86400), upto="CLEAR")
+    t.clock(day + 2 * 86400, three)
+    t.send(three, "C", "lock", r, value=3 * GEN, at=day + 2 * 86400 + 2, note="the first seconds after the end date, a fresh clear check")
+    t.same(three, r)
+
+
+def lane_lock2(b, p):
+    """Added: the lane lock again with a new contract, because three checks before the lock were undecided there and its cases L01 to L03 never came to their calls."""
+    lane_lock(b, p, "lock2", "L11", "L12", "L13")
 
 
 def lane_money(b, p):
@@ -507,7 +521,7 @@ def lane_offers(b, p):
     t.same("Y07", 1)
 
 
-LANES = {"voyage": lane_voyage, "ukfirm": lane_ukfirm, "reala": lane_reala, "realb": lane_realb, "forms": lane_forms, "dates": lane_dates, "freeze": lane_freeze, "swap": lane_swap, "change": lane_change, "time": lane_time, "lock": lane_lock, "money": lane_money, "stray": lane_stray, "race": lane_race, "roles": lane_roles, "offers": lane_offers}
+LANES = {"voyage": lane_voyage, "ukfirm": lane_ukfirm, "reala": lane_reala, "reala2": lane_reala2, "realb": lane_realb, "forms": lane_forms, "dates": lane_dates, "freeze": lane_freeze, "swap": lane_swap, "change": lane_change, "time": lane_time, "lock": lane_lock, "lock2": lane_lock2, "money": lane_money, "stray": lane_stray, "race": lane_race, "roles": lane_roles, "offers": lane_offers}
 
 
 def table(plan):

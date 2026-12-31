@@ -682,7 +682,31 @@ def lane_extra(b, p):
     t.money("X09", w)
 
 
-LANES = {"voyage": lane_voyage, "real": lane_real, "year": lane_year, "money": lane_money, "forms": lane_forms, "dates": lane_dates, "lock": lane_lock, "freeze": lane_freeze, "time": lane_time, "extra": lane_extra}
+def lane_twice(b, p):
+    """Added during the run: attack 2's E04 again. The US publishes twice on one day and the server still gives the first file when the page already shows the second. Section 10 and the README state what follows."""
+    t = b.lane("twice", "rehearsal", "COFS", p)
+    t.read("E01", "US", "UK")
+    n = t.deal("E01", (E, O, M), [["a", GEN], ["b", GEN], ["c", GEN]], LATER)
+    for i in (1, 2, 3):
+        t.done("E01", n, i)
+    second = "2026-12-18"  # the switch makes 2026-12-18T10:00:00 of it, another text than the real one
+    t.lists({"published": second}, {}, "E02")
+    t.send("E02", "O", "pay", n, 1, note="the page shows a second publication of the same day")
+    t.read("E03", "US", note="the server still gives the first file; it has the date of that day")
+    t.send("E03", "O", "pay", n, 1, note="S, but section 10 and the README state it: the second publication lists the ship, and the contract has the first file")
+    a, ah = us(("ship", E), published=second)
+    t.lists(a, {}, "E04", ah)
+    t.send("E04", "S", "pay", n, 2, note="the server has the second file now, nobody has asked for it")
+    t.read("E05", "US", note="the same date as the list before: not OLD")
+    t.send("E05", "O", "pay", n, 3, note="now the ship is found")
+    t.same("E05", n)
+    t.send("E06", "O", "give_back", n)
+    t.send("E06", "O", "withdraw")
+    w = t.send("E06", "C", "withdraw")
+    t.money("E06", w)
+
+
+LANES = {"voyage": lane_voyage, "real": lane_real, "year": lane_year, "money": lane_money, "forms": lane_forms, "dates": lane_dates, "lock": lane_lock, "freeze": lane_freeze, "time": lane_time, "extra": lane_extra, "twice": lane_twice}
 
 
 def table(plan):

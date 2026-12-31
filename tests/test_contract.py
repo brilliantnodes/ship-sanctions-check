@@ -241,7 +241,9 @@ def test_still_frozen_at_the_end_gives_everything_back(desk):
     desk.web(us=HIT_OWNER)
     desk.as_("stranger", "pay", n, 2)
     refused(lambda: desk.as_("charterer", "close", n), "after that day")
-    desk.at("2027-01-05T00:00:00Z")
+    desk.at("2027-01-14T09:59:59Z")
+    refused(lambda: desk.as_("charterer", "close", n), "14 days")
+    desk.at("2027-01-14T10:00:00Z")
     r = desk.as_("charterer", "close", n)
     assert (r["state"], r["returned"], desk.stages(n)) == ("CLOSED", str(8 * WEI), ["PAID", "RETURNED", "RETURNED"])
     for fn, a in (("pay", (2,)), ("check", ()), ("claim", (3,)), ("give_back", ()), ("close", ()), ("propose", ("SHIP", SHIP2))):
@@ -302,7 +304,7 @@ def test_another_ship_in_a_freeze(desk):
     refused(lambda: desk.as_("charterer", "agree", n, "SHIP", SHIP2), "NOT_READ")
     desk.web(us=HIT_SHIP())
     r = desk.as_("charterer", "agree", n, "SHIP", SHIP2)
-    assert (r["changed"], r["state"], desk.c.get_deal(n)["freeze"]["seen"]) == (True, "FROZEN", {})
+    assert (r["changed"], r["state"], desk.c.get_deal(n)["freeze"]["seen"]) == (True, "FROZEN", {f"ship|{SHIP}|US": "2026-12-30"})
     assert desk.as_("stranger", "check", n)["counts_towards_reopening"] is True            # the old ship is still listed, the new one is not
     desk.at("2027-01-01T10:00:00Z")
     assert desk.as_("stranger", "check", n)["state"] == "ACTIVE"
@@ -315,7 +317,7 @@ def test_another_ship_does_not_wash_a_listed_owner(desk):
     desk.as_("stranger", "check", n)
     desk.as_("charterer", "propose", n, "SHIP", SHIP2)
     r = desk.as_("owner", "agree", n, "SHIP", SHIP2)
-    assert (r["changed"], r["state"], list(desk.c.get_deal(n)["freeze"]["seen"])) == (True, "FROZEN", ["OWNER|US"])
+    assert (r["changed"], r["state"], sorted(desk.c.get_deal(n)["freeze"]["seen"])) == (True, "FROZEN", [f"company|{OWNER}|US", f"ship|{SHIP}|US"])
     desk.web()
     assert desk.as_("stranger", "check", n)["counts_towards_reopening"] is False
 
@@ -327,7 +329,7 @@ def test_a_listed_new_ship_in_a_freeze_keeps_the_old_one(desk):
     desk.as_("owner", "propose", n, "SHIP", SHIP2)
     desk.web(us=us_list(us_entry(1, ids=[(VRI, "IMO " + SHIP)]), us_entry(2, ids=[(VRI, "IMO " + SHIP2)]), date="12/31/2026"))
     r = desk.as_("charterer", "agree", n, "SHIP", SHIP2)
-    assert (r["changed"], desk.c.get_deal(n)["numbers"]["SHIP"], desk.c.get_deal(n)["freeze"]["seen"]) == (False, SHIP, {"SHIP|US": "2026-12-31"})
+    assert (r["changed"], desk.c.get_deal(n)["numbers"]["SHIP"], desk.c.get_deal(n)["freeze"]["seen"]) == (False, SHIP, {f"ship|{SHIP}|US": "2026-12-31"})
 
 
 def test_a_later_end_date(desk):
@@ -343,3 +345,26 @@ def test_views_refuse_unknown_numbers(desk):
         refused(lambda: desk.c.get_deal(x), "no deal")
         refused(lambda: desk.c.get_check(x), "no check")
     assert set(desk.c.get_rules()["why_not"]) == {"FETCH", "LAYOUT", "INDEX", "OLD", "FUTURE"}
+
+
+def test_a_ship_that_comes_back_in_a_freeze_is_still_remembered(desk):
+    """The listed ship is replaced and then put back. A list of the same date without it does not count for it."""
+    n = desk.active()
+    desk.web(us=HIT_SHIP())
+    desk.as_("stranger", "check", n)
+    desk.web()
+    for ship in (SHIP2, SHIP):
+        desk.as_("owner", "propose", n, "SHIP", ship)
+        assert desk.as_("charterer", "agree", n, "SHIP", ship)["changed"] is True
+    assert desk.as_("stranger", "check", n)["counts_towards_reopening"] is False
+
+
+def test_money_never_stays_for_good(desk):
+    """A stage is done, but the lists can not be read any more: one year after the end date the money goes back."""
+    n = desk.active(end="2027-01-04")
+    desk.done(n, 1)
+    desk.at("2028-01-04T23:59:59Z")
+    desk.as_("stranger", "close", n)
+    refused(lambda: desk.as_("stranger", "close", n), "nothing can go back")
+    desk.at("2028-01-05T00:00:00Z")
+    assert desk.as_("stranger", "close", n) == {"deal": n, "state": "CLOSED", "returned": str(2 * WEI)}

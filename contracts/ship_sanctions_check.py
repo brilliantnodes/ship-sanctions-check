@@ -28,6 +28,8 @@ UK_LEAST = 3000             # the same for the UK list (6,478 on 30 December 202
 WAIT = 86400                # seconds between the two clear checks that end a freeze
 FRESH = 86400               # how old the clear check may be when the money is locked
 SILENCE = 604800            # after this many seconds without an answer of the charterer the referee can decide
+GRACE = 1209600             # a frozen deal can be closed at the earliest this many seconds after the freeze began
+LAST = 31536000             # this many seconds after the end date everything that is not paid goes back
 AFTER_END = 2592000         # a claim that nobody has decided this many seconds after the end date counts as not done
 MAX_DAYS = 730              # the end date is at most this many days away
 MIN_STAGES, MAX_STAGES = 2, 6
@@ -52,7 +54,7 @@ WHY_NOT = {
 
 def check_digit_ok(number, kind: str) -> bool:
     """Seven plain digits whose last one is the check digit of an IMO ship number, or of an IMO company number."""
-    if not isinstance(number, str) or not re.fullmatch(r"[0-9]{7}", number):
+    if not isinstance(number, str) or not re.fullmatch(r"[0-9]{7}", number) or number == "0000000":
         return False
     total = sum(int(d) * w for d, w in zip(number, SHIP_WEIGHTS if kind == "ship" else COMPANY_WEIGHTS))
     return int(number[6]) == (total % 10 if kind == "ship" else (11 - total % 11) % 10)
@@ -66,9 +68,19 @@ def bare(digits: str) -> str:
     return digits.lstrip("0")
 
 
+def runs(text: str) -> list:
+    """Every unbroken row of digits, without leading zeros."""
+    return [bare(d) for d in re.findall(r"[0-9]+", text)]
+
+
 def printed_imo(text: str) -> list:
-    """The numbers that stand after the word IMO (at most 20 other signs between them), without leading zeros."""
-    return [bare(d) for d in re.findall(r"(?<![A-Z0-9])IMO(?![A-Z])[^0-9]{0,20}([0-9]+)(?![A-Z0-9])", plain(text))]
+    """Every row of digits that stands somewhere after the first word IMO."""
+    m = re.search(r"(?<![A-Z0-9])IMO(?![A-Z])(.*)", plain(text), re.S)
+    return runs(m[1]) if m else []
+
+
+def inside(tag: str, text: str) -> list:
+    return re.findall(rf"<{tag}(?:\s[^>]*)?(?<!/)>(.*?)</{tag}>", text, re.S)
 
 
 # ---- time
@@ -144,11 +156,11 @@ def read_us(text: str):
         uid, kind = re.search(r"<uid>([0-9]+)</uid>", b), only(r"<sdnType>([^<]*)</sdnType>", b)
         if not uid or kind not in US_TYPES:
             return None
-        ids = [(only(r"<idType>([^<]*)</idType>", x), only(r"<idNumber>([^<]*)</idNumber>", x)) for x in re.findall(r"<id>(.*?)</id>", b, re.S)]
+        ids = [(inside("idType", x), v) for x in inside("id", b) for v in inside("idNumber", x)]
         if kind == "Vessel":
-            numbers = [n for t, v in ids for n in (printed_imo(v) or ([bare(plain(v))] if t == SHIP_ID and re.fullmatch(r"[0-9]+", plain(v)) else []))]
+            numbers = [n for t, v in ids for n in (printed_imo(v) or ([bare(plain(v))] if SHIP_ID in t and re.fullmatch(r"[0-9]+", plain(v)) else []))]
             put(book, "ship", numbers, uid[1])
-            without += not any(numbers)
+            without += not any(6 <= len(n) <= 8 for n in numbers)
         elif kind != "Aircraft":
             for _t, v in ids:
                 numbers = printed_imo(v) if "MO" in v.upper() or "&" in v or not v.isascii() else []
@@ -169,11 +181,9 @@ def read_uk(text: str):
         uid, kind = only(r"<UniqueID>([^<]+)</UniqueID>", b), only(r"<IndividualEntityShip>([^<]*)</IndividualEntityShip>", b)
         if not uid or kind not in UK_TYPES:
             return None
-        numbers = []
-        for v in re.findall(r"<IMONumber>([^<]*)</IMONumber>", b):
-            numbers += printed_imo(v) or ([bare(plain(v))] if re.fullmatch(r"[0-9]+", plain(v)) else [])
+        numbers = [n for v in inside("IMONumber", b) for n in runs(plain(v))]
         put(book, "ship", numbers, plain(uid))
-        without += kind == "Ship" and not any(numbers)
+        without += kind == "Ship" and not any(6 <= len(n) <= 8 for n in numbers)
     return date, book, without
 
 
@@ -378,10 +388,10 @@ class ShipSanctionsCheck(gl.Contract):
         return r
 
     def _freeze(self, d: dict, r: dict, hits: list) -> None:
-        """Freeze the deal, or note new hits in a freeze. seen: for each number and list, the date of the newest list that had it."""
+        """Freeze the deal, or note new hits in a freeze. seen: for each kind of number, number and list, the date of the newest list that had it."""
         f = d["freeze"] or {"check": r["id"], "at": r["at"], "seen": {}, "clear": None}
         for h in hits:
-            f["seen"][h["role"] + "|" + h["list"]] = r["dates"][h["list"]]
+            f["seen"]["|".join((KINDS[h["role"]], h["number"], h["list"]))] = r["dates"][h["list"]]
         f["clear"] = None
         d["freeze"], d["state"] = f, "FROZEN"
 
@@ -486,7 +496,8 @@ class ShipSanctionsCheck(gl.Contract):
             self._freeze(d, r, r["hits"])
         elif d["state"] == "FROZEN":
             f = d["freeze"]
-            counts = all(r["dates"][k.split("|")[1]] > date for k, date in f["seen"].items())
+            now_in = [KINDS[role] + "|" + number for role, number in d["numbers"].items()]
+            counts = all(r["dates"][k.rsplit("|", 1)[1]] > date for k, date in f["seen"].items() if k.rsplit("|", 1)[0] in now_in)
             if counts and not f["clear"]:
                 f["clear"] = {"check": r["id"], "at": r["at"]}
             elif counts and seconds_of(r["at"]) - seconds_of(f["clear"]["at"]) >= WAIT:
@@ -603,18 +614,14 @@ class ShipSanctionsCheck(gl.Contract):
             self._save(d)
             return {"deal": deal, "state": d["state"], "changed": True, "end_date": value}
         r = self._look(d, "CHANGE " + what, self._wanted(d) + [["NEW", KINDS[what], value]])
-        new = [h for h in r["hits"] if h["role"] == "NEW"]
+        new, present = [h for h in r["hits"] if h["role"] == "NEW"], [h for h in r["hits"] if h["role"] != "NEW"]
         frozen = d["state"] == "FROZEN"
-        present = [h for h in r["hits"] if h["role"] != "NEW" and not (frozen and h["role"] == what)]
         if not new and r["why"] and (frozen or not present):
             refuse("NOT_READ: the new number was not on the list that could be read, but the other list could not be read. Nothing was stored. Ask again.")
         changed = not new and (frozen or not present)
-        if not changed:
-            present = [h for h in r["hits"] if h["role"] != "NEW"]
         if changed:
             d["numbers"][what] = value
             if frozen:
-                d["freeze"]["seen"] = {k: v for k, v in d["freeze"]["seen"].items() if not k.startswith(what + "|")}
                 d["freeze"]["clear"] = None
         if present:
             self._freeze(d, r, present)
@@ -634,14 +641,18 @@ class ShipSanctionsCheck(gl.Contract):
 
     @gl.public.write
     def close(self, deal: int) -> dict:
-        """After the end date, by anyone. A frozen deal gives everything that is not paid back to the charterer. Otherwise only stages that are not done
-        go back; a stage that is DONE can still be paid."""
+        """After the end date, by anyone. A deal that has been frozen for 14 days gives everything that is not paid back to the charterer. Otherwise only
+        stages that are not done go back; a stage that is DONE can still be paid, for one more year."""
         d = self._deal(deal)
         self._in(d, "ACTIVE", "FROZEN")
         late = self._seconds() - self._end(d["end_date"])
         if late < 0:
             refuse(f"the end date is {d['end_date']}; the deal can be closed after that day (universal time)")
+        if late >= LAST:
+            return self._return(d, self._unpaid(d), "not paid one year after the end date")
         if d["state"] == "FROZEN":
+            if self._seconds() - seconds_of(d["freeze"]["at"]) < GRACE:
+                refuse("a freeze gets at least 14 days before the money goes back")
             return self._return(d, self._unpaid(d), "still frozen after the end date")
         if late < AFTER_END and any(s["state"] in ("CLAIMED", "DISPUTED") for s in d["stages"]):
             refuse("a claimed stage must be decided first; 30 days after the end date it counts as not done")
@@ -697,6 +708,6 @@ class ShipSanctionsCheck(gl.Contract):
             "clear": "both lists are whole and current, and none of the three numbers is on either. It does not say that the ship is allowed.",
             "hit": "a number is on a list that is whole and current, even if the other list could not be read",
             "current": "the date of the list is not before the day of the last publication in the government's own index, not before a list that this contract has seen, and at most one day after today",
-            "numbers": "exactly the same IMO number; the word IMO, what stands between it and the number, and leading zeros do not count. A ship number is looked for among the ships. A company number is looked for among the companies and persons of the US list; the UK list prints no company numbers.",
+            "numbers": "exactly the same IMO number; the word IMO, what stands around the number, and leading zeros do not count. A ship number is looked for among the ships. A company number is looked for among the companies and persons of the US list; the UK list prints no company numbers.",
             "not_covered": "ships that are listed without a number, companies that belong to a listed party without being listed, other lists, and whether these companies really own or manage the ship",
-            "why_not": WHY_NOT, "seconds": {"between_two_clear_checks": WAIT, "clear_check_before_lock": FRESH, "charterer_silent": SILENCE, "undecided_after_end": AFTER_END}}
+            "why_not": WHY_NOT, "seconds": {"between_two_clear_checks": WAIT, "clear_check_before_lock": FRESH, "charterer_silent": SILENCE, "undecided_after_end": AFTER_END, "freeze_before_close": GRACE, "unpaid_after_end": LAST}}

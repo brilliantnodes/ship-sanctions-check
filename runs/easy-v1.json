@@ -105,6 +105,1809 @@
     "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
     "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle"
    }
+  },
+  {
+   "contract": "real",
+   "by": "owner",
+   "call": "accept",
+   "args": [
+    1,
+    "9074729",
+    "1234565",
+    "5551231"
+   ],
+   "value": "0",
+   "want": {
+    "state": "OFFERED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xcd0e40c419f38fb158c51092bd2f71b38dc302673678f4ddb2f0b96e6143849f",
+   "at": "2026-12-31 12:27:52",
+   "seconds": 110,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "state": "OFFERED"
+   },
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "idle",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "idle",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "agree"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "owner",
+   "call": "accept",
+   "args": [
+    1,
+    "9074729",
+    "1234565",
+    "5551231"
+   ],
+   "value": "0",
+   "want": {
+    "state": "OFFERED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xde7e893c1d1ef56ad60f08e234841fa6825ad3b9b98ca60a797e03a0b77e16b3",
+   "at": "2026-12-31 12:27:53",
+   "seconds": 111,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "state": "OFFERED"
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "idle",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "referee",
+   "call": "accept_referee",
+   "args": [
+    1
+   ],
+   "value": "0",
+   "want": {
+    "state": "ACCEPTED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xf87b90dc8e482b80dbba8fd6d98fb508a78a7715cf04e9423e7433b3c50d3587",
+   "at": "2026-12-31 12:28:10",
+   "seconds": 18,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "state": "ACCEPTED"
+   },
+   "votes": {
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "referee",
+   "call": "accept_referee",
+   "args": [
+    1
+   ],
+   "value": "0",
+   "want": {
+    "state": "ACCEPTED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xcfe916ecd46f06ad24638527649955a996de1947b2d90f2473c997de5789a7f7",
+   "at": "2026-12-31 12:28:11",
+   "seconds": 19,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "state": "ACCEPTED"
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "owner",
+   "call": "check",
+   "args": [
+    1
+   ],
+   "value": "0",
+   "want": {
+    "result": "CLEAR"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x2cdbf67fa38e2cb76f8d889bfb1ff5cd4685d9c937dd89d2083d856569a73101",
+   "at": "2026-12-31 12:29:17",
+   "seconds": 66,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 1,
+    "dates": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deal": 1,
+    "hits": [],
+    "result": "CLEAR",
+    "state": "ACCEPTED"
+   },
+   "votes": {
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "idle",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "owner",
+   "call": "check",
+   "args": [
+    1
+   ],
+   "value": "0",
+   "want": {
+    "result": "CLEAR",
+    "state": "ACCEPTED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xe3b1a6348c254bc4a5ebd62155c7083e24ff6139e4a2ee8ac0f86c222650562b",
+   "at": "2026-12-31 12:29:17",
+   "seconds": 66,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 1,
+    "dates": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deal": 1,
+    "hits": [],
+    "result": "CLEAR",
+    "state": "ACCEPTED"
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "charterer",
+   "call": "lock",
+   "args": [
+    1
+   ],
+   "value": "5000000000000000000",
+   "want": {
+    "ok": true,
+    "state": "ACTIVE"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x05f2a31aff776429cacc7b7f504e9a6531c87c9fd775a56156ebcf9096c2b67b",
+   "at": "2026-12-31 12:30:05",
+   "seconds": 48,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "held": "5000000000000000000",
+    "ok": true,
+    "state": "ACTIVE"
+   },
+   "votes": {
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "idle",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "idle",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "charterer",
+   "call": "lock",
+   "args": [
+    1
+   ],
+   "value": "5000000000000000000",
+   "want": {
+    "ok": true
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x9461e8f3b92a4a6f50f2b44b20ddd43be39eb3bc853e98bd67f570cd6f4c4360",
+   "at": "2026-12-31 12:30:07",
+   "seconds": 50,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "held": "5000000000000000000",
+    "ok": true,
+    "state": "ACTIVE"
+   },
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "idle",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "owner",
+   "call": "claim",
+   "args": [
+    1,
+    1
+   ],
+   "value": "0",
+   "want": {
+    "stage_state": "CLAIMED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x5e4b3140072bd86eea1f7fb238ba478c23c72247476d766a25bdd54b13c785fd",
+   "at": "2026-12-31 12:30:12",
+   "seconds": 7,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "stage": 1,
+    "stage_state": "CLAIMED"
+   },
+   "votes": {
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "idle",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "owner",
+   "call": "claim",
+   "args": [
+    1,
+    1
+   ],
+   "value": "0",
+   "want": {
+    "stage_state": "CLAIMED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x29159f14a2690eefa0f95abc98efaf10e675844ffa9320f2d52ae9f4fb90bc86",
+   "at": "2026-12-31 12:32:06",
+   "seconds": 119,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "stage": 1,
+    "stage_state": "CLAIMED"
+   },
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "idle",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "charterer",
+   "call": "answer",
+   "args": [
+    1,
+    1,
+    true
+   ],
+   "value": "0",
+   "want": {
+    "stage_state": "DONE"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x01df7e6a214ce256eae513edfccf79662eb13f75954092ea3b2a0fea6f99b3f5",
+   "at": "2026-12-31 12:32:14",
+   "seconds": 122,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "stage": 1,
+    "stage_state": "DONE"
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "idle"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "charterer",
+   "call": "answer",
+   "args": [
+    1,
+    1,
+    true
+   ],
+   "value": "0",
+   "want": {
+    "stage_state": "DONE"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xbdc9463140bb9e485ebe72706aae2d662b038bdb5c3bda563a658ad1fdc70aa2",
+   "at": "2026-12-31 12:32:22",
+   "seconds": 16,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "stage": 1,
+    "stage_state": "DONE"
+   },
+   "votes": {
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "idle",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "referee",
+   "call": "test_lists",
+   "args": [
+    {
+     "add": [
+      [
+       "Vessel",
+       "IMO 9074729"
+      ]
+     ],
+     "date": "2026-12-31"
+    },
+    {}
+   ],
+   "value": "0",
+   "want": {},
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x3077a9711dfb8925b32314050244d0f76226f445bc4335e7a0675077ce0b1c89",
+   "at": "2026-12-31 12:34:27",
+   "seconds": 125,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "UK": {},
+    "US": {
+     "add": [
+      [
+       "Vessel",
+       "IMO 9074729"
+      ]
+     ],
+     "date": "2026-12-31"
+    }
+   },
+   "votes": {
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "idle",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "idle"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "referee",
+   "call": "pay",
+   "args": [
+    1,
+    1
+   ],
+   "value": "0",
+   "want": {
+    "result": "CLEAR",
+    "stage_state": "PAID",
+    "state": "ACTIVE"
+   },
+   "ok": false,
+   "failed_outside": false,
+   "tx": "0x719f1d6599c076603a898fe6ae439512fc2d46d94fdf8a90a46af244a23f11a6",
+   "at": "2026-12-31 12:34:31",
+   "seconds": 137,
+   "status": "UNDETERMINED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 2,
+    "dates": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deal": 1,
+    "hits": [],
+    "result": "CLEAR",
+    "stage": 1,
+    "stage_state": "PAID",
+    "state": "ACTIVE"
+   },
+   "votes": {
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "disagree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "disagree",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "disagree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "owner",
+   "call": "claim",
+   "args": [
+    1,
+    2
+   ],
+   "value": "0",
+   "want": {
+    "stage_state": "CLAIMED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x9da43e94d99506cc1884bac1c4db9d2a634b8e7363465e09218868220181587e",
+   "at": "2026-12-31 12:34:45",
+   "seconds": 13,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "stage": 2,
+    "stage_state": "CLAIMED"
+   },
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "charterer",
+   "call": "answer",
+   "args": [
+    1,
+    2,
+    true
+   ],
+   "value": "0",
+   "want": {
+    "stage_state": "DONE"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x93baa87ae2ec63799ac3b9b2eca27bc649359d7264b1b43043afa324150eee3a",
+   "at": "2026-12-31 12:35:41",
+   "seconds": 56,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "stage": 2,
+    "stage_state": "DONE"
+   },
+   "votes": {
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "idle",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "idle",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "owner",
+   "call": "pay",
+   "args": [
+    1,
+    1
+   ],
+   "value": "0",
+   "want": {
+    "result": "HIT",
+    "state": "FROZEN",
+    "stage_state": "DONE"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x21a646a76bfe84a7dc8e633a9c6797cb63bd93e6123660b603b6bae6cbff4f96",
+   "at": "2026-12-31 12:35:41",
+   "seconds": 74,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 2,
+    "dates": {
+     "UK": "2026-12-30",
+     "US": "2026-12-31"
+    },
+    "deal": 1,
+    "hits": [
+     {
+      "entry": "99000001",
+      "list": "US",
+      "number": "9074729",
+      "role": "SHIP"
+     }
+    ],
+    "result": "HIT",
+    "stage": 1,
+    "stage_state": "DONE",
+    "state": "FROZEN"
+   },
+   "votes": {
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "idle",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "agree"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "owner",
+   "call": "pay",
+   "args": [
+    1,
+    1
+   ],
+   "value": "0",
+   "want": "FROZEN",
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x18708e329c90704c1c0fd10a2c35174d1552bd30d93388f95644d57929036ff8",
+   "at": "2026-12-31 12:35:59",
+   "seconds": 18,
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "this deal is FROZEN; this can only be done while it is ACTIVE",
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "idle",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "owner",
+   "call": "propose",
+   "args": [
+    1,
+    "SHIP",
+    "9176187"
+   ],
+   "value": "0",
+   "want": {
+    "deal": 1
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xe597b5bdbfb585dc47fad4be0c64212f2ea658b0c97ec4805d17bbffadfa38f0",
+   "at": "2026-12-31 12:36:06",
+   "seconds": 7,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "proposal": {
+     "at": "2026-12-31T12:36:01Z",
+     "by": "owner",
+     "value": "9176187",
+     "what": "SHIP"
+    }
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "referee",
+   "call": "pay",
+   "args": [
+    1,
+    2
+   ],
+   "value": "0",
+   "want": {
+    "result": "CLEAR",
+    "stage_state": "PAID",
+    "state": "CLOSED"
+   },
+   "ok": false,
+   "failed_outside": true,
+   "tx": "0x51792b2eda4262008ce9c2e63135821202ad446bd56d8a85f4d0a0d8ffa4f757",
+   "at": "2026-12-31 12:36:12",
+   "seconds": 31,
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "NOT_READ: UK list: FETCH, the file could not be loaded just now. Nothing was stored. Ask again.",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "idle"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "referee",
+   "call": "pay",
+   "args": [
+    1,
+    2
+   ],
+   "value": "0",
+   "want": {
+    "result": "CLEAR",
+    "stage_state": "PAID",
+    "state": "CLOSED"
+   },
+   "ok": false,
+   "failed_outside": true,
+   "tx": null,
+   "at": "2026-12-31 12:37:01",
+   "seconds": 4,
+   "status": "SEND_ERROR",
+   "result": "Transaction failed: eth_sendRawTransaction returned invalid JSON: Expecting value: line 1 column 1 (char 0). Response content: <!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if",
+   "votes": {}
+  },
+  {
+   "contract": "trial",
+   "by": "charterer",
+   "call": "agree",
+   "args": [
+    1,
+    "SHIP",
+    "9176187"
+   ],
+   "value": "0",
+   "want": {
+    "changed": true,
+    "state": "FROZEN"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x0ecece84c2caeb4d64baee678abe1dd60a7215cf63a657560e8db1e98daf88e7",
+   "at": "2026-12-31 12:37:24",
+   "seconds": 78,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "changed": true,
+    "check": 3,
+    "dates": {
+     "UK": "2026-12-30",
+     "US": "2026-12-31"
+    },
+    "deal": 1,
+    "hits": [
+     {
+      "entry": "99000001",
+      "list": "US",
+      "number": "9074729",
+      "role": "SHIP"
+     }
+    ],
+    "numbers": {
+     "MANAGER": "5551231",
+     "OWNER": "1234565",
+     "SHIP": "9176187"
+    },
+    "result": "HIT",
+    "state": "FROZEN"
+   },
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "idle",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "referee",
+   "call": "pay",
+   "args": [
+    1,
+    2
+   ],
+   "value": "0",
+   "want": {
+    "result": "CLEAR",
+    "stage_state": "PAID",
+    "state": "CLOSED"
+   },
+   "ok": false,
+   "failed_outside": true,
+   "tx": "0x9643dd2a436f65db49592be411947ee6ea9eff1e883725b20ddf48ebededab5c",
+   "at": "2026-12-31 12:38:12",
+   "seconds": 25,
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "NOT_READ: UK list: FETCH, the file could not be loaded just now. Nothing was stored. Ask again.",
+   "votes": {
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "idle",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "idle"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "owner",
+   "call": "check",
+   "args": [
+    1
+   ],
+   "value": "0",
+   "want": {
+    "result": "CLEAR",
+    "counts_towards_reopening": true,
+    "state": "FROZEN"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x91bff688e4811cead31474ed0b7830af9d7e3f9d830ba38cefd8cf12381d1af9",
+   "at": "2026-12-31 12:38:15",
+   "seconds": 51,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 4,
+    "counts_towards_reopening": true,
+    "dates": {
+     "UK": "2026-12-30",
+     "US": "2026-12-31"
+    },
+    "deal": 1,
+    "hits": [],
+    "result": "CLEAR",
+    "state": "FROZEN"
+   },
+   "votes": {
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "idle"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "owner",
+   "call": "withdraw",
+   "args": [],
+   "value": "0",
+   "want": {
+    "amount": "5000000000000000000"
+   },
+   "ok": false,
+   "failed_outside": false,
+   "tx": "0xf60c56a4b4c2f39aab9ca63c050018ca3229a7a9896687e6bfc2fbcf5a6fec27",
+   "at": "2026-12-31 12:38:20",
+   "seconds": 8,
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "nothing is credited to this account",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "owner",
+   "call": "test_clock",
+   "args": [
+    86400
+   ],
+   "value": "0",
+   "want": {},
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x7e7707a98477bad49e243cdae57c4c6976046b7341233570cfb80912cfed8204",
+   "at": "2026-12-31 12:39:02",
+   "seconds": 48,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "now": "2027-01-01T12:38:17Z"
+   },
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "idle",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "idle",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "charterer",
+   "call": "offer",
+   "args": [
+    "0x71F604eE0c9Da24Eb3Dd40657A95C66ea327f549",
+    "0x8c484a078A0d2Ec0b8f4224223D274c443c7d009",
+    "7303803",
+    "1234565",
+    "5551231",
+    [
+     [
+      "loading",
+      1000000000000000000
+     ],
+     [
+      "delivery",
+      1000000000000000000
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": {
+    "state": "OFFERED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xfaca771af50397bfab57d49a483d203babb0ec33e70c84d71868b370af809709",
+   "at": "2026-12-31 12:39:02",
+   "seconds": 43,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 2,
+    "state": "OFFERED",
+    "total": "2000000000000000000"
+   },
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "idle"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "owner",
+   "call": "accept",
+   "args": [
+    2,
+    "7303803",
+    "1234565",
+    "5551231"
+   ],
+   "value": "0",
+   "want": {
+    "state": "OFFERED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xbb08a1d32cb4d97804a266a5df7daecfc6bce40042165346ddabf16168a1400e",
+   "at": "2026-12-31 12:39:27",
+   "seconds": 25,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 2,
+    "state": "OFFERED"
+   },
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "idle",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "idle",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "owner",
+   "call": "check",
+   "args": [
+    1
+   ],
+   "value": "0",
+   "want": {
+    "result": "CLEAR",
+    "state": "ACTIVE"
+   },
+   "ok": false,
+   "failed_outside": true,
+   "tx": "0x6aab7a304fc7afe65f569bc614a7ea7e9297b1682ec275c223abc38c67bc0af1",
+   "at": "2026-12-31 12:39:36",
+   "seconds": 33,
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "NOT_READ: UK list: FETCH, the file could not be loaded just now. Nothing was stored. Ask again.",
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "idle"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "referee",
+   "call": "accept_referee",
+   "args": [
+    2
+   ],
+   "value": "0",
+   "want": {
+    "state": "ACCEPTED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xd6c3efb29693022b8b3bb58196e7f1fc0370039c149680b2e84a797bdaa06c02",
+   "at": "2026-12-31 12:39:52",
+   "seconds": 25,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 2,
+    "state": "ACCEPTED"
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "idle",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "idle",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "owner",
+   "call": "check",
+   "args": [
+    1
+   ],
+   "value": "0",
+   "want": {
+    "result": "CLEAR",
+    "state": "ACTIVE"
+   },
+   "ok": false,
+   "failed_outside": false,
+   "tx": "0x76991023cb80163063abba1eff628d2037c833a5a2551bb56cf1f384208d8fed",
+   "at": "2026-12-31 12:41:04",
+   "seconds": 43,
+   "status": "UNDETERMINED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 5,
+    "counts_towards_reopening": true,
+    "dates": {
+     "UK": "2026-12-30",
+     "US": "2026-12-31"
+    },
+    "deal": 1,
+    "hits": [],
+    "result": "CLEAR",
+    "state": "ACTIVE"
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "idle",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "disagree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "idle",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "disagree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "disagree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "owner",
+   "call": "check",
+   "args": [
+    2
+   ],
+   "value": "0",
+   "want": {
+    "result": "HIT",
+    "state": "REFUSED"
+   },
+   "ok": false,
+   "failed_outside": false,
+   "tx": "0xa62c363015816c86c353894ad23c5b564859be6f69f18756e35f8e9099114c4e",
+   "at": "2026-12-31 12:41:05",
+   "seconds": 73,
+   "status": "UNDETERMINED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 2,
+    "dates": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deal": 2,
+    "hits": [
+     {
+      "entry": "23730",
+      "list": "US",
+      "number": "7303803",
+      "role": "SHIP"
+     },
+     {
+      "entry": "DPR0097",
+      "list": "UK",
+      "number": "7303803",
+      "role": "SHIP"
+     }
+    ],
+    "result": "HIT",
+    "state": "REFUSED"
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "disagree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "disagree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "disagree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "charterer",
+   "call": "offer",
+   "args": [
+    "0x71F604eE0c9Da24Eb3Dd40657A95C66ea327f549",
+    "0x8c484a078A0d2Ec0b8f4224223D274c443c7d009",
+    "9274434",
+    "1234565",
+    "5551231",
+    [
+     [
+      "loading",
+      1000000000000000000
+     ],
+     [
+      "delivery",
+      1000000000000000000
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": {
+    "state": "OFFERED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x53f123b4280c9cc459348c0ee03ea9fa5eac8585f2cfa910875cca48be111706",
+   "at": "2026-12-31 12:42:01",
+   "seconds": 56,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 3,
+    "state": "OFFERED",
+    "total": "2000000000000000000"
+   },
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "idle",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "agree"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "owner",
+   "call": "pay",
+   "args": [
+    1,
+    1
+   ],
+   "value": "0",
+   "want": {
+    "result": "CLEAR",
+    "stage_state": "PAID"
+   },
+   "ok": false,
+   "failed_outside": false,
+   "tx": "0x5fd888b47509c709aebf1593ff8db7c273eaff232531bd504d3b6ddbea5d6757",
+   "at": "2026-12-31 12:42:01",
+   "seconds": 57,
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "this deal is FROZEN; this can only be done while it is ACTIVE",
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "idle",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "idle",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "owner",
+   "call": "accept",
+   "args": [
+    3,
+    "9274434",
+    "1234565",
+    "5551231"
+   ],
+   "value": "0",
+   "want": {
+    "state": "OFFERED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xf407dc9b1638e9201779a64aaca923d284e5eb01973d2a052eda530b15d321ca",
+   "at": "2026-12-31 12:42:08",
+   "seconds": 8,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 3,
+    "state": "OFFERED"
+   },
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "idle",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "owner",
+   "call": "test_clock",
+   "args": [
+    1728000
+   ],
+   "value": "0",
+   "want": {},
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x88526c6962d10d596ff0228b81e524ee30f6c0ea5d28a1e6e07f8e775926f3a0",
+   "at": "2026-12-31 12:42:08",
+   "seconds": 7,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "now": "2027-01-21T12:42:03Z"
+   },
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "agree",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "idle"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "referee",
+   "call": "accept_referee",
+   "args": [
+    3
+   ],
+   "value": "0",
+   "want": {
+    "state": "ACCEPTED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x6cb42b70a14ca1d663567db226757bbbc7fb9d9831a6a2f5b70015958141b85c",
+   "at": "2026-12-31 12:43:06",
+   "seconds": 58,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 3,
+    "state": "ACCEPTED"
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "idle",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "idle"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "referee",
+   "call": "close",
+   "args": [
+    1
+   ],
+   "value": "0",
+   "want": {
+    "state": "CLOSED",
+    "returned": "3000000000000000000"
+   },
+   "ok": false,
+   "failed_outside": false,
+   "tx": "0x1213de3f6061cd6304e4b07de132883a3b2029ce7275b4ea550295b8b3618034",
+   "at": "2026-12-31 12:43:06",
+   "seconds": 58,
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "a freeze gets at least 30 days before the money goes back",
+   "votes": {
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "idle",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "agree"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "charterer",
+   "call": "withdraw",
+   "args": [],
+   "value": "0",
+   "want": {
+    "amount": "3000000000000000000"
+   },
+   "ok": false,
+   "failed_outside": false,
+   "tx": "0x238a59157a68f09f1593825245a1ebd38320211193a126d22539d4f6c07621bc",
+   "at": "2026-12-31 12:44:49",
+   "seconds": 102,
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "nothing is credited to this account",
+   "votes": {
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "idle",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "owner",
+   "call": "check",
+   "args": [
+    3
+   ],
+   "value": "0",
+   "want": {
+    "result": "HIT",
+    "state": "REFUSED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xc70318de23f676345eac395387444769b7596c7d520f9728148c6f94627618ed",
+   "at": "2026-12-31 12:48:24",
+   "seconds": 318,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 2,
+    "dates": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deal": 3,
+    "hits": [
+     {
+      "entry": "52343",
+      "list": "US",
+      "number": "9274434",
+      "role": "SHIP"
+     },
+     {
+      "entry": "RUS2330",
+      "list": "UK",
+      "number": "9274434",
+      "role": "SHIP"
+     }
+    ],
+    "result": "HIT",
+    "state": "REFUSED"
+   },
+   "votes": {
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "idle",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "charterer",
+   "call": "offer",
+   "args": [
+    "0x71F604eE0c9Da24Eb3Dd40657A95C66ea327f549",
+    "0x8c484a078A0d2Ec0b8f4224223D274c443c7d009",
+    "9074729",
+    "5342883",
+    "5551231",
+    [
+     [
+      "loading",
+      1000000000000000000
+     ],
+     [
+      "delivery",
+      1000000000000000000
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": {
+    "state": "OFFERED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x056e81623c232bed3d09ae80387f78b9d44a8c82d4c6a5abb71890c6da2329ba",
+   "at": "2026-12-31 12:49:54",
+   "seconds": 90,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 4,
+    "state": "OFFERED",
+    "total": "2000000000000000000"
+   },
+   "votes": {
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "owner",
+   "call": "withdraw",
+   "args": [],
+   "value": "0",
+   "want": {
+    "amount": "2000000000000000000"
+   },
+   "ok": false,
+   "failed_outside": false,
+   "tx": "0x4c2674ff28a2b8d0bd3db861d761346d76ee56380b6360c89fa90983cb7a01c1",
+   "at": "2026-12-31 12:49:54",
+   "seconds": 306,
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "nothing is credited to this account",
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "idle",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "owner",
+   "call": "accept",
+   "args": [
+    4,
+    "9074729",
+    "5342883",
+    "5551231"
+   ],
+   "value": "0",
+   "want": {
+    "state": "OFFERED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x8f90bbfdbc22c559c3132999b3f4fdc342f372eda88bddbe350a2e62e7995bdf",
+   "at": "2026-12-31 12:50:13",
+   "seconds": 19,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 4,
+    "state": "OFFERED"
+   },
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "idle",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "referee",
+   "call": "accept_referee",
+   "args": [
+    4
+   ],
+   "value": "0",
+   "want": {
+    "state": "ACCEPTED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x6fcf5fa9952205f516278f28feec642f29ed6bcdc945bc70c02534d9a289795e",
+   "at": "2026-12-31 12:50:44",
+   "seconds": 31,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 4,
+    "state": "ACCEPTED"
+   },
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "idle",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "idle",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "owner",
+   "call": "check",
+   "args": [
+    4
+   ],
+   "value": "0",
+   "want": {
+    "result": "HIT",
+    "state": "REFUSED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x087d40ad996cbdef5d1835875cbea50277929d6c26a7a2f57093c1ca463adc06",
+   "at": "2026-12-31 12:51:14",
+   "seconds": 29,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 3,
+    "dates": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deal": 4,
+    "hits": [
+     {
+      "entry": "17067",
+      "list": "US",
+      "number": "5342883",
+      "role": "OWNER"
+     }
+    ],
+    "result": "HIT",
+    "state": "REFUSED"
+   },
+   "votes": {
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "idle",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "charterer",
+   "call": "offer",
+   "args": [
+    "0x71F604eE0c9Da24Eb3Dd40657A95C66ea327f549",
+    "0x8c484a078A0d2Ec0b8f4224223D274c443c7d009",
+    "9074729",
+    "1234565",
+    "5342883",
+    [
+     [
+      "loading",
+      1000000000000000000
+     ],
+     [
+      "delivery",
+      1000000000000000000
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": {
+    "state": "OFFERED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x2fc5b6c2ce7fce09bf157661a8b3f5267b426740e3ecdba63cd07cca501b445c",
+   "at": "2026-12-31 12:52:40",
+   "seconds": 86,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 5,
+    "state": "OFFERED",
+    "total": "2000000000000000000"
+   },
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "idle",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "idle",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "owner",
+   "call": "accept",
+   "args": [
+    5,
+    "9074729",
+    "1234565",
+    "5342883"
+   ],
+   "value": "0",
+   "want": {
+    "state": "OFFERED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xc7f32108fe5c953f01f9cf15a5d92b8f588e07c2e9a7e3652379add99e4f0fdc",
+   "at": "2026-12-31 12:53:48",
+   "seconds": 68,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 5,
+    "state": "OFFERED"
+   },
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "referee",
+   "call": "accept_referee",
+   "args": [
+    5
+   ],
+   "value": "0",
+   "want": {
+    "state": "ACCEPTED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x9285e77b681cc9055deeb0a39772b88d58621699fa60d3f9f358dc05f53668a7",
+   "at": "2026-12-31 12:54:00",
+   "seconds": 12,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 5,
+    "state": "ACCEPTED"
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "idle",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "owner",
+   "call": "check",
+   "args": [
+    5
+   ],
+   "value": "0",
+   "want": {
+    "result": "HIT",
+    "state": "REFUSED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xa22c3ed6a47c77380a590b3f67208e26ea5c3eed7a77aa6498cf060666400195",
+   "at": "2026-12-31 12:56:08",
+   "seconds": 128,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 4,
+    "dates": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deal": 5,
+    "hits": [
+     {
+      "entry": "17067",
+      "list": "US",
+      "number": "5342883",
+      "role": "MANAGER"
+     }
+    ],
+    "result": "HIT",
+    "state": "REFUSED"
+   },
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "idle",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "idle"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "charterer",
+   "call": "lock",
+   "args": [
+    5
+   ],
+   "value": "2000000000000000000",
+   "want": {
+    "ok": false,
+    "credited_back": "2000000000000000000"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x98d6ab6f0d9cc910e00ae2eb00ce74db50c1eab0f8265c0b262eb1cc36cf4f4a",
+   "at": "2026-12-31 12:56:44",
+   "seconds": 36,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "credited_back": "2000000000000000000",
+    "deal": 5,
+    "ok": false,
+    "why": "this deal is REFUSED; money is locked while it is ACCEPTED"
+   },
+   "votes": {
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "idle",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   }
+  },
+  {
+   "contract": "real",
+   "by": "charterer",
+   "call": "withdraw",
+   "args": [],
+   "value": "0",
+   "want": {
+    "amount": "2000000000000000000"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x276eecf729d5c3d20cd905847aee0faa5f0beabd8fb3854e6ec29efd75c1feae",
+   "at": "2026-12-31 12:57:06",
+   "seconds": 22,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "amount": "2000000000000000000"
+   },
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "idle",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree"
+   }
   }
- ]
+ ],
+ "rehearsal_totals": {
+  "adds_up": true,
+  "checks": 4,
+  "credited": "0",
+  "deals": 1,
+  "held": "5000000000000000000",
+  "newest_lists": {
+   "UK": "2026-12-30",
+   "US": "2026-12-31"
+  },
+  "paid_in": "5000000000000000000",
+  "withdrawn": "0"
+ },
+ "totals": {
+  "adds_up": true,
+  "checks": 4,
+  "credited": "0",
+  "deals": 5,
+  "held": "5000000000000000000",
+  "newest_lists": {
+   "UK": "2026-12-30",
+   "US": "2026-12-18"
+  },
+  "paid_in": "7000000000000000000",
+  "withdrawn": "2000000000000000000"
+ }
 }

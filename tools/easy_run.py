@@ -18,7 +18,7 @@ from studio import ACCTS, _backoff, _fees, log, result, wait  # noqa: E402
 
 GEN = 10 ** 18
 CLEAN = ("9074729", "1234567", "5551238")        # a ship and two companies that are on neither list; the companies are invented, see right_digit
-ON_BOTH, ON_UK, LISTED_FIRM, UK_FIRM = "7303803", "9274434", "0101799", "0427410"
+ON_BOTH, ON_UK, LISTED_FIRM, UK_FIRM = "7303803", "7808401", "0101799", "0427410"
 DAY = lambda n: (datetime.now(timezone.utc) + timedelta(days=n)).strftime("%Y-%m-%d")
 
 

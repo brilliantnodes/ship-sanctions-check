@@ -2,7 +2,7 @@
 
 **The problem.** A charterer hires a ship and pays in parts: at signing, at loading, at delivery. A ship that was clean at signing can be put on a sanctions list in the middle of the voyage. Ships change their names and flags, but their official number, the IMO number, stays the same for life. Somebody has to look it up again before every payment.
 
-**The solution.** This GenLayer Intelligent Contract holds the money of the whole voyage. Before each payment, every validator loads two whole official sanctions lists for itself, the one of the US Treasury and the one of the United Kingdom, and code looks for three numbers: the ship, its owner and its manager. Checking and paying are one step. One number on one list freezes everything that is not paid yet.
+**The solution.** This GenLayer Intelligent Contract holds the money of the whole voyage. Validators load two whole official sanctions lists, the one of the US Treasury and the one of the United Kingdom, and the contract keeps every ship and company number on them for one day. Before each payment every validator asks both governments if these are still their latest lists, and code looks for three numbers: the ship, its owner and its manager. Checking and paying are one step. One number on one list freezes everything that is not paid yet.
 
 No model is asked and no names are compared. The exact rules, enough to write the program again, are in [spec/rules.md](spec/rules.md).
 
@@ -12,35 +12,42 @@ No model is asked and no names are compared. The exact rules, enough to write th
 
 1. **offer**: the charterer writes the deal: three numbers, 2 to 6 stages with amounts, an end date, the owner's account and a referee.
 2. **accept**, **accept_referee**: the owner types the same three numbers again; the referee accepts.
-3. **check**: anyone. A listed number ends the deal before any money moves.
-4. **lock**: the charterer pays in exactly the total, at most 24 hours after a clear check.
-5. **claim**, **answer**, **decide**: the owner says a stage is done and the charterer says yes or no. The referee decides if they disagree or if the charterer is silent for 7 days. The referee has no say about the lists.
-6. **pay**: anyone. Both lists are read again in the same step:
+3. **read_list**: anyone, once for "US" and once for "UK". Every validator loads the whole file. One reading serves all deals for less than 24 hours, and only until the government publishes again.
+4. **check**: anyone. A listed number ends the deal before any money moves.
+5. **lock**: the charterer pays in exactly the total, at most 24 hours after a clear check.
+6. **claim**, **answer**, **decide**: the owner says a stage is done and the charterer says yes or no. The referee decides if they disagree or if the charterer is silent for 7 days. The referee has no say about the lists.
+7. **pay**: anyone. In the same step every validator asks both governments if the lists are still the latest, and the three numbers are looked for again:
 
 | What the lists show | What happens |
 |---|---|
-| Both were read, none of the three numbers is there | The stage is paid |
-| A number is on a list that was read | Nothing is paid and the deal is frozen |
-| One list could not be read, no number on the other | Nothing is paid, nothing is stored. Ask again |
+| Both lists count, none of the three numbers is there | The stage is paid |
+| A number is on a list that counts | Nothing is paid and the deal is frozen |
+| One list does not count, no number on the other | Nothing is paid, nothing is stored. The answer says why, for example that the list must be read again |
 
-7. **A freeze** ends after two clear checks at least 24 hours apart, on newer lists than the ones that had the number. Both sides can agree on another ship or another manager (**propose**, **agree**), which must be clear on both lists. The owner's number can not be changed during a freeze.
-8. **close**, **give_back**, **withdraw**: after the end date, stages that are not done go back to the charterer. A deal that is still frozen gives everything unpaid back, at the earliest 30 days after the freeze began. One year after the end date everything unpaid goes back, so no money is held for good.
+8. **A freeze** ends after two clear checks at least 24 hours apart, on newer lists than the ones that had the number. Both sides can agree on another ship or another manager (**propose**, **agree**), which must be clear on both lists. After such a change two clear checks 24 hours apart must follow, and then the listed number that was replaced no longer matters. The owner's number can not be changed during a freeze.
+9. **close**, **give_back**, **withdraw**: after the end date, stages that are not done go back to the charterer. A stage that was claimed and not decided holds this up for at most 30 days. A deal that is still frozen gives everything unpaid back, at the earliest 30 days after the freeze began. One year after the end date everything unpaid goes back, so no money is held for good.
 
 ## When does a list count?
 
-Only if it is whole and current. Whole: the right first and last lines, the number of entries that the list itself gives, and a least count of entries and of numbers. Current: its date is not before the last publication in the government's own index, and not before a list that this contract has seen. The US list prints dates month first, the UK list day first; each has its own reader.
+Only if it is whole and still the latest.
+
+- **Whole**, when it is read: the right first and last lines, the number of entries that the list itself gives, a least count of entries and numbers, and a number for at least 19 of 20 listed ships. Its date is not before the government's last publication and not before the list that the contract has. The US list prints dates month first, the UK list day first; each has its own reader.
+- **Still the latest**, at every check and payment: it was read less than 24 hours ago, and the government's own page gives the same time of the last publication as then.
 
 ## What it does not do
 
 - **Clear is a narrow word.** These three numbers are not on these two lists. It does not mean that the ship is allowed.
-- Some ships are listed without a number (15 on the US list, 1 on the UK list in December 2026). They can not be found. Every stored check says how many there were.
-- The UK list prints no company numbers. **Owner and manager are looked for on the US list only.**
+- Some ships are listed without a number (11 on the US list, 1 on the UK list in December 2026), and most listed companies are listed without an IMO number. They can not be found.
+- **The UK list has no field for company numbers.** They stand in other texts, next to the letters IMO (16 listed companies in December 2026). The contract reads them there. A number that the list prints without the letters IMO is not found.
+- All numbers of 6 or more digits in such a text count. One UK entry also names 22 ships that a listed company runs. If an owner's or manager's number has the same digits as one of these, the answer is "listed" although it is another party. This errs on the safe side.
 - Companies that belong to a listed party without being listed, and other lists (European Union, United Nations), are not covered.
 - It can not prove who really owns or manages the ship, or that a replacement ship is real. Both sides type the numbers and agree.
-- Only the readings somebody asks for exist. A number that was listed and removed between two readings is not seen.
+- Only the checks somebody asks for exist. A number that was listed and removed between two checks is not seen.
 - Real law can demand that frozen money stays blocked and does not go back. Giving it back is a rule of this test contract.
-- If a government changes its index or page without a new list file, the list counts as old and nothing is paid until the next publication.
-- Dates are compared by day: two lists of the same day can not be told apart.
+- "The latest" means what the government's own page says. A new file that is on the server before the page shows it (about two minutes for the UK file of 30 December 2026) is not known yet.
+- If a government changes its page without a new list file, or changes the form of the file, the contract does not take the list and nothing is paid until a list can be read again.
+- **The UK server refuses many large downloads in a short time.** read_list then answers `FETCH` and nothing is stored: ask again some minutes later. Checks and payments do not load the large files.
+- If both sides are silent or the referee does not answer, the money goes back to the charterer in the end.
 
 ## Not the same as Cyber Sanctions Check
 
@@ -51,10 +58,14 @@ Our contract [Cyber Sanctions Check](https://github.com/brilliantnodes/cyber-san
 `python -m pytest -q tests` (genlayer-test 0.29.2, no network).
 
 - `test_engine.py`, `test_contract.py`: the lists, the numbers, the dates, and every call of a deal.
-- `test_earlier_faults.py`: the kinds of fault for which earlier contracts of ours were sent back.
+- `test_earlier_faults.py`: the kinds of fault that earlier contracts of ours had.
 - `test_second.py`: a second program, `second.py`, was first written from the rules alone by a helper that had not seen the contract. Random readings and random voyages must give the same answers, states and amounts in both.
 - `test_rehearsal.py`: the rehearsal build.
 
-**Rehearsal build.** Nobody can put a real ship on a sanctions list for a demonstration. `tools/rehearsal.py` makes a copy with two test switches: invented entries are added to the real lists after they were loaded, and the clock can be moved forward. All other rules stay the same.
+**Rehearsal build.** Nobody can put a real ship on a sanctions list for a demonstration. `tools/rehearsal.py` makes a copy with two test switches: the first adds invented entries to the real lists after they were loaded, and can give a list another date or day of publication, cut it in half or make it missing; the second moves the clock forward. All other rules stay the same.
 
-LIVE_RUNS
+## Live attacks
+
+An independent helper attacks each version on Studio before it is filed. Plans, reports and every transaction are in [attack/](attack) and [runs/](runs).
+
+- **Attack 1** (668 transactions, first version): failed. A manager whose number stands only in the UK list was cleared and paid, because the rules said that the UK list has no company numbers. It has 16. The rules, the contract and the way the lists are read were changed.

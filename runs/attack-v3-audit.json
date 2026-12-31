@@ -47,5 +47,26 @@
   "not_in_record": [],
   "not_on_studio": [],
   "unread": 0
+ },
+ "extra": {
+  "same": 60,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "freeze": {
+  "same": 118,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "twice": {
+  "same": 24,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
  }
 }

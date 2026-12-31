@@ -260,7 +260,7 @@ C charterer, O owner, F referee, S a stranger, G to J more strangers. "GEN" is 1
 | X08 | 1. C agree[4, "END_DATE", "2027-02-01"] *(the end date has passed, or the deal is closed)* | 1. refused (CLOSED) |
 | X09 | 1. O give_back[2]<br>2. O give_back[3]<br>3. O withdraw[]<br>4. C withdraw[] | 1. state CLOSED; returned 6 GEN<br>2. state CLOSED; returned 3 GEN<br>3. amount 3 GEN<br>4. amount 12 GEN |
 
-Added at 23:2x UTC, before it was sent: attack 2's fourth payment (E04) was missing in this plan, although the brief asks for all findings of the earlier attacks again.
+Added at 23:20 UTC, before it was sent: attack 2's fourth payment (E04) was missing in this plan, although the brief asks for all findings of the earlier attacks again.
 
 ### Lane twice: Added during the run: attack 2's E04 again. The US publishes twice on one day and the server still gives the first file when the page already shows the second. Section 10 and the README state what follows. (rehearsal build)
 

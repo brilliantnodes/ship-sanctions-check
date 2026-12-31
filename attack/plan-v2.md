@@ -193,3 +193,11 @@ C charterer, O owner, F referee, S a stranger. "GEN" is 10^18.
 | T23 | 1. S close[1] | 1. state CLOSED; returned 2 GEN |
 | T24 | 1. S close[3]<br>2. S close[6]<br>3. O withdraw[]<br>4. C withdraw[] | 1. state CLOSED; returned 3 GEN<br>2. state CLOSED; returned 3 GEN<br>3. amount 1 GEN<br>4. amount 27 GEN |
 
+
+## Added after P1, before the first live lane
+
+P1 = `0x7d24d41712fc1d8d782e2456b33f227806a0908f68bfe9361cb715e2326c6396` (3 of 3 votes agree, whole result in `runs/attack-v2-lists-P1.json`), numbers taken by `attack/picks_v2.py` into `runs/attack-v2-picks.json`.
+
+- No real number fits PARTY_SHIP: all 22 ships that entry DPR0181 names are listed themselves on the US list, and the one in the story of RUS3703 is listed on the UK list. So N10 and N11 can not be run with real lists. In their place **F08** (added, rehearsal build): an invented listed company whose entry names a ship after the letters IMO; the ship is typed as SHIP. The rules say clear, common sense says listed (S).
+- No real number is MISSED: N20 to N22 have nothing to try.
+- The random run O2 showed one place where the rules are silent (an open proposal of a deal that is closed by its last payment stays in the record). My model now does the same as the contract there; it moves no money.

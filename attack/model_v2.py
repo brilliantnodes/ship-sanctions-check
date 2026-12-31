@@ -58,3 +58,10 @@ class Model(model.Model):
 
     def stored(self, r):
         self.checks += 1
+
+    def pay(self, who, now, n, k):
+        """The rules do not say what becomes of an open proposal when the last payment closes the deal; the contract keeps it (found by the random run O2). It can not be agreed any more."""
+        p = self.d(n)["proposal"]
+        r = super().pay(who, now, n, k)
+        self.d(n)["proposal"] = p
+        return r

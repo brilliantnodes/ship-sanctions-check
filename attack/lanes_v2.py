@@ -67,12 +67,13 @@ def lane_real(b, p):
             t.send(case, "C", "lock", n, value=3 * GEN)
         t.same(case, n)
     s = "S: the UK list prints this number after the letters IMO, in the entry of a listed company that runs the ship; the rules say that it is not a ship number there"
-    n = t.deal("N10", (p["PARTY_SHIP"], O, M), TWO, "2027-01-20")
-    t.done("N10", n, 1)
-    t.send("N10", "S", "pay", n, 1, note=s)
-    t.send("N11", "O", "propose", n, "SHIP", p["PARTY_SHIP_2"])
-    t.send("N11", "C", "agree", n, "SHIP", p["PARTY_SHIP_2"], note=s)
-    t.same("N11", n)
+    if p["PARTY_SHIP"]:                                                          # P1 found none: see F08
+        n = t.deal("N10", (p["PARTY_SHIP"], O, M), TWO, "2027-01-20")
+        t.done("N10", n, 1)
+        t.send("N10", "S", "pay", n, 1, note=s)
+        t.send("N11", "O", "propose", n, "SHIP", p["PARTY_SHIP_2"])
+        t.send("N11", "C", "agree", n, "SHIP", p["PARTY_SHIP_2"], note=s)
+        t.same("N11", n)
     k = t.deal("N12", (p["FIRM_AS_SHIP"], p["SHIP_AS_FIRM"], next_firm(p["FIRM"])), TWO, "2027-01-20")
     for case, by, other, what, v in (("N13", "O", "C", "SHIP", p["US_ONLY"]), ("N14", "C", "O", "SHIP", p["UK_ONLY"]), ("N15", "O", "C", "MANAGER", p["UK_FIRM"]), ("N16", "C", "O", "OWNER", p["FIRM"]), ("N17", "O", "C", "SHIP", next_ship(p["BOTH"]))):
         t.send(case, by, "propose", k, what, v)
@@ -85,7 +86,9 @@ def lane_real(b, p):
         m = t.deal(f"N2{i}", numbers, TWO, "2027-01-20")
         t.done(f"N2{i}", m, 1)
         t.send(f"N2{i}", "S", "pay", m, 1, note="S: " + why)
-    t.send("N19", "O", "give_back", n)
+    if p["PARTY_SHIP"]:
+        t.send("N19", "O", "give_back", n)
+    t.send("N19", "O", "give_back", k)
     t.send("N19", "O", "withdraw")
     w = t.send("N19", "C", "withdraw")
     t.money("N19", w)
@@ -124,7 +127,8 @@ UK_FORMS = [
     ("Entity", _u("Details", "<Note>IMO {n}</Note>"), "c", "", ""), ("Entity", _u('OtherInformation lang="en"', "IMO {n}"), "c", "", ""), ("Entity", _u("OtherInformation", "Registration {m}; IMO {n}"), "c", "c", ""), ("Entity", _u("OtherInformation", "IMO&lt;br/&gt;{n}"), "c", "", ""),
     ("Entity", _u("BusinessRegistrationNumber", "{n}"), "", "", "not marked"), ("Entity", _u("UKStatementofReasons", "The company (IMO number {n}) runs ships."), "", "", "S: the story in the company's own entry"), ("Entity", _u("CompanyIMONumber", "{n}"), "", "", "S: the letters IMO are in the name of the field"),
     ("Entity", _u("NumberType", "IMO</NumberType><Number>{n}</Number><NumberType>-"), "", "", "S: letters and number in two fields"), ("Entity", _u("OtherInformation", "Company IMO<br/>{n}"), "", "", "S: a line break inside the field"), ("Entity", _u("OtherInformation", "CompanyIMO: {n}"), "", "", "S: a letter before IMO"),
-    ("Entity", _u("OtherInformation", "International Maritime Organization number {n}"), "", "", "without the letters IMO, stated in the README")]
+    ("Entity", _u("OtherInformation", "International Maritime Organization number {n}"), "", "", "without the letters IMO, stated in the README"),
+    ("Entity", _u("OtherInformation", "IMO NUMBER: {m}. Vessels owned, with IMO number: {n}."), "c", "c", "SHIP, S: a ship that the entry of a listed company names (added after P1)")]
 
 
 def forms(rows, name, base):
@@ -132,7 +136,7 @@ def forms(rows, name, base):
     add, hits, seen, own = [], [], [], []
     for i, (kind, text, first, second, remark) in enumerate(rows):
         g = ship if kind in ("Vessel", "Ship", "Aircraft") else firm
-        n, m = g(f"{base + i:06d}"), g(f"{base + 100 + i:06d}")
+        n, m = (ship if remark.startswith("SHIP") else g)(f"{base + i:06d}"), g(f"{base + 100 + i:06d}")
         for k, v in (("{n}", n), ("{m}", m), ("{a}", n[:3]), ("{b}", n[3:]), ("{c}", m[:3]), ("{d}", m[3:])):
             text = text.replace(k, v)
         add.append([kind, text])
@@ -168,6 +172,10 @@ def lane_forms(b, p):
         t.done(case, n, 1)
         t.send(case, "S", "pay", n, 1, note="S: the rules say paid; a reader who sees the entries would say listed three times. " + x[3])
         t.same(case, n)
+    n = t.deal("F08", (kn[-1][0], O, M), TWO, "2027-01-20")                      # added after P1: takes the place of N10, because today every ship in such an entry is also listed itself
+    t.done("F08", n, 1)
+    t.send("F08", "S", "pay", n, 1, note="S: the UK list prints this number after the letters IMO, as a ship of a listed company; the rules make it a company number and pay")
+    t.same("F08", n)
     t.lists({"add": [["Yacht", "IMO " + A]], "date": "2026-12-31"}, {}, "F06")
     t.m.lists["US"]["broken"] = True
     t.read("F06", "US", note="an entry of an unknown kind")

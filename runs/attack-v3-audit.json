@@ -1,0 +1,30 @@
+{
+ "lock": {
+  "same": 64,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "money": {
+  "same": 112,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "real": {
+  "same": 79,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "voyage": {
+  "same": 23,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ }
+}

@@ -525,7 +525,29 @@ def lane_extra(b, p):
     t.same("E04", k)
 
 
-LANES = {"voyage": lane_voyage, "real": lane_real, "money": lane_money, "forms": lane_forms, "dates": lane_dates, "freeze": lane_freeze, "time": lane_time, "extra": lane_extra}
+def lane_extra2(b, p):
+    """Added: L03 and D20 again. Both calls reached Studio one second too early (23:59:59), so the other side of the limit had not been tried live."""
+    t = b.lane("extra2", "rehearsal", "COFS", p)
+    t.read("L05", "US", "UK")
+    day = t.now() // 86400 * 86400
+    n = t.deal("L05", CLEAN, TWO, t.day(day + 86400), upto="CLEAR")
+    t.clock(t.m.deals[n - 1]["clear_at"] + 80000, "L05", room=0)
+    t.send("L05", "S", "check", n, note="clear once more, a few hours before the end date passes")
+    t.clock(day + 2 * 86400, "L05", room=0)
+    t.send("L05", "C", "lock", n, value=3 * GEN, at=day + 2 * 86400 + 8, note="the first seconds after the end date, a clear check of a few hours ago")
+    t.same("L05", n)
+    w = t.send("L05", "C", "withdraw")
+    m = t.deal("D25", CLEAN, TWO, "2027-06-01", upto="ACCEPTED")
+    x = t.at("2027-03-01T00:00:00")
+    t.clock(x, "D25", room=300)
+    t.read("D25", "US", note="the last minutes of February")
+    t.send("D25", "S", "check", m, at=x + 8, note="the first seconds of March: the page of the US list gives no answer, the UK list is too old")
+    t.read("D25", "US", note="nor can the list be read now")
+    t.kept("D25")
+    t.money("L05", w)
+
+
+LANES = {"voyage": lane_voyage, "real": lane_real, "money": lane_money, "forms": lane_forms, "dates": lane_dates, "freeze": lane_freeze, "time": lane_time, "extra": lane_extra, "extra2": lane_extra2}
 
 
 def table(plan):

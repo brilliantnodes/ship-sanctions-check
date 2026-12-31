@@ -1811,6 +1811,402 @@
    "contract_time": "2027-01-01T15:37:43Z",
    "repeat": 2,
    "verdict": "OUTSIDE"
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 3,
+    "dates": {
+     "UK": "2026-12-31",
+     "US": "2026-12-20"
+    },
+    "deal": 1,
+    "hits": [
+     {
+      "entry": "99000001",
+      "list": "US",
+      "number": "5551231",
+      "role": "MANAGER"
+     }
+    ],
+    "result": "HIT",
+    "state": "FROZEN"
+   },
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "idle",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "idle"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x825ac8ac2480af5c99623384865d66ccc83a1aca987abd0b7e0dc2473b3d54a7",
+   "at": "2026-12-31T15:51:50Z",
+   "seconds": 159,
+   "case": "Z06",
+   "by": "O",
+   "call": "check",
+   "args": [
+    1
+   ],
+   "value": "0",
+   "want": {
+    "state": "FROZEN",
+    "result": "CLEAR",
+    "hits": [],
+    "dates": {
+     "US": "2026-12-19",
+     "UK": "2026-12-31"
+    },
+    "counts_towards_reopening": true
+   },
+   "want_why": "",
+   "note": "",
+   "contract_time": "2027-01-01T15:50:51Z",
+   "repeat": 3,
+   "verdict": "RECORDED",
+   "difference": "result: want CLEAR, got HIT",
+   "verdict_of_the_runner": "WRONG: result: want CLEAR, got HIT",
+   "remark": "error of the attacker's runner: the list in force was the one of Z08 (company 5551231 on the US list of 2026-12-20), so HIT and FROZEN are what the rules demand"
+  },
+  {
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result": {
+    "UK": {
+     "date": "2026-12-31",
+     "published": "2026-12-31"
+    },
+    "US": {
+     "add": [
+      [
+       "Entity",
+       "IMO 5551231"
+      ]
+     ],
+     "date": "2026-12-20",
+     "published": "2026-12-20"
+    }
+   },
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "idle",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "idle",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0xdca94579b68036df0cc3f4f1c8b70d497161206f5da71da1482c476e2787de3a",
+   "at": "2026-12-31T15:40:46Z",
+   "seconds": 29,
+   "case": "Z08",
+   "by": "S",
+   "call": "test_lists",
+   "args": [
+    {
+     "date": "2026-12-20",
+     "published": "2026-12-20",
+     "add": [
+      [
+       "Entity",
+       "IMO 5551231"
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-31",
+     "published": "2026-12-31"
+    }
+   ],
+   "value": "0",
+   "want": {},
+   "want_why": "",
+   "note": "",
+   "contract_time": "2027-01-01T15:39:47Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": "",
+   "remark": "corrected by hand after audit.py: sent at 15:40:46 by the runner before its restart, first recorded as the clock step of Z07, which was never sent"
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 4,
+    "dates": {
+     "UK": "2026-12-31",
+     "US": "2026-12-20"
+    },
+    "deal": 1,
+    "hits": [
+     {
+      "entry": "99000001",
+      "list": "US",
+      "number": "5551231",
+      "role": "MANAGER"
+     }
+    ],
+    "result": "HIT",
+    "state": "FROZEN"
+   },
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "idle",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "idle"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    }
+   ],
+   "tx": "0xdec6c25da7277aed63dd9e02644bf27dfb3da06df7d3c6107772db48c7fb8084",
+   "at": "2026-12-31T15:57:13Z",
+   "seconds": 41,
+   "case": "Z07",
+   "by": "O",
+   "call": "check",
+   "args": [
+    1
+   ],
+   "value": "0",
+   "want": {
+    "state": "ACTIVE",
+    "result": "CLEAR",
+    "hits": [],
+    "dates": {
+     "US": "2026-12-19",
+     "UK": "2026-12-31"
+    },
+    "counts_towards_reopening": true
+   },
+   "want_why": "",
+   "note": "a few seconds less than 24 hours",
+   "contract_time": "2027-01-02T15:51:57Z",
+   "repeat": 0,
+   "verdict": "RECORDED",
+   "difference": "state: want ACTIVE, got FROZEN",
+   "verdict_of_the_runner": "WRONG: state: want ACTIVE, got FROZEN",
+   "remark": "error of the attacker's runner: the list in force was the one of Z08 (company 5551231 on the US list of 2026-12-20), so HIT and FROZEN are what the rules demand"
+  },
+  {
+   "case": "Z07",
+   "call": "VIEW get_deal, totals",
+   "args": [
+    1
+   ],
+   "verdict": "RECORDED",
+   "difference": "state: want ACTIVE, got FROZEN; seen: want {}, got {'company|5551231|US': '2026-12-20', 'ship|9074729|US': '2026-12-18'}",
+   "result": {
+    "deal": {
+     "charterer": "0x2b34dd92507d956f6ff740db0d86939beffd5bec",
+     "clear_at": "2026-12-31T13:32:45Z",
+     "closed_how": "",
+     "end_date": "2027-03-01",
+     "freeze": {
+      "at": "2026-12-31T13:50:56Z",
+      "check": 2,
+      "clear": null,
+      "seen": {
+       "company|5551231|US": "2026-12-20",
+       "ship|9074729|US": "2026-12-18"
+      }
+     },
+     "id": 1,
+     "last_check": 4,
+     "locked_at": "2026-12-31T13:35:42Z",
+     "numbers": {
+      "MANAGER": "5551231",
+      "OWNER": "1234565",
+      "SHIP": "9074729"
+     },
+     "offered_at": "2026-12-31T13:19:23Z",
+     "owner": "0xaa34a373430000f9b3aa6521c25129d34503f350",
+     "owner_accepted": "2026-12-31T13:25:37Z",
+     "past_freezes": 0,
+     "proposal": null,
+     "referee": "0x932baacb23d990cd910b58e839506b53d7470b4c",
+     "referee_accepted": "2026-12-31T13:28:08Z",
+     "stages": [
+      {
+       "amount": "1000000000000000000",
+       "claimed_at": "2026-12-31T13:37:44Z",
+       "decided_by": "charterer",
+       "ended_at": "",
+       "name": "a",
+       "state": "DONE"
+      },
+      {
+       "amount": "2000000000000000000",
+       "claimed_at": "",
+       "decided_by": "",
+       "ended_at": "",
+       "name": "b",
+       "state": "WAITING"
+      }
+     ],
+     "state": "FROZEN",
+     "total": "3000000000000000000"
+    },
+    "totals": {
+     "adds_up": true,
+     "checks": 4,
+     "credited": "0",
+     "deals": 1,
+     "held": "3000000000000000000",
+     "newest_lists": {
+      "UK": "2026-12-31",
+      "US": "2026-12-20"
+     },
+     "paid_in": "3000000000000000000",
+     "withdrawn": "0"
+    }
+   },
+   "at": "2026-12-31T15:57:59Z",
+   "tx": null,
+   "status": "VIEW",
+   "verdict_of_the_runner": "WRONG: state: want ACTIVE, got FROZEN; seen: want {}, got {'company|5551231|US': '2026-12-20', 'ship|9074729|US': '2026-12-18'}",
+   "remark": "error of the attacker's runner: the list in force was the one of Z08 (company 5551231 on the US list of 2026-12-20), so HIT and FROZEN are what the rules demand"
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "UK": {
+     "date": "2026-12-31",
+     "published": "2026-12-31"
+    },
+    "US": {
+     "add": [
+      [
+       "Entity",
+       "IMO 5551231"
+      ]
+     ],
+     "date": "2026-12-20",
+     "published": "2026-12-20"
+    }
+   },
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0x1b3faf93a84b3eb80547c8c1c0c980e5aa22b75af80f882d7f7a904512da71b5",
+   "at": "2026-12-31T15:57:59Z",
+   "seconds": 47,
+   "case": "Z08",
+   "by": "S",
+   "call": "test_lists",
+   "args": [
+    {
+     "date": "2026-12-20",
+     "published": "2026-12-20",
+     "add": [
+      [
+       "Entity",
+       "IMO 5551231"
+      ]
+     ]
+    },
+    {
+     "date": "2026-12-31",
+     "published": "2026-12-31"
+    }
+   ],
+   "value": "0",
+   "want": {},
+   "want_why": "",
+   "note": "",
+   "contract_time": "2027-01-02T15:52:43Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
   }
  ]
 }

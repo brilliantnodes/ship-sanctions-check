@@ -231,6 +231,35 @@ def lane_freeze(b, p):
     t.same("Z11", n)
 
 
+def lane_freeze2(b, p):
+    """Added: Z05 to Z11 again with a new contract. In lane freeze the UK file did not load for Z03 to Z06, and then my runner lost the step order."""
+    t = b.lane("freeze2", "rehearsal", "COFS", p)
+    n = t.deal("Z15", CLEAN, [["a", GEN], ["b", 2 * GEN]], "2027-03-01")
+    t.done("Z15", n, 1)
+    t.lists(US(add=[["Vessel", "IMO " + A]]), {}, "Z15", [V(A)])
+    t.send("Z15", "O", "pay", n, 1)
+    uk = {"date": "2026-12-31", "published": "2026-12-31"}
+    t.lists(US(), uk, "Z15")
+    t.send("Z15", "O", "check", n, note="only the other list is newer")
+    t.same("Z15", n)
+    new = lambda d: US(date=d, published=d)
+    t.lists(new("2026-12-19"), uk, "Z16")
+    t.send("Z16", "O", "check", n)
+    if t.first(n):
+        t.clock(t.first(n) + 86400, "Z17")
+        t.send("Z17", "O", "check", n, at=(t.first(n) or 0) + 86400 - 12, note="a few seconds less than 24 hours")
+        t.same("Z17", n)
+    t.lists(dict(new("2026-12-20"), add=[["Entity", "IMO " + M]]), uk, "Z18", [F(M)])
+    t.send("Z18", "S", "check", n, note="another number is listed between the two clear checks")
+    t.lists(new("2026-12-21"), uk, "Z19")
+    t.send("Z19", "O", "check", n)
+    t.same("Z19", n)
+    t.clock((t.first(n) or t.now()) + 86400, "Z20")
+    t.send("Z20", "O", "check", n, at=(t.first(n) or t.now()) + 86400 + 1, note="exactly 24 hours, to a few seconds")
+    t.send("Z21", "S", "pay", n, 1)
+    t.same("Z21", n)
+
+
 def lane_swap(b, p):
     """Replacements in a freeze. The owner is also the manager."""
     t = b.lane("swap", "rehearsal", "COFS", p)
@@ -543,7 +572,7 @@ def lane_offers(b, p):
     t.same("Y07", 1)
 
 
-LANES = {"voyage": lane_voyage, "ukfirm": lane_ukfirm, "reala": lane_reala, "reala2": lane_reala2, "realb": lane_realb, "forms": lane_forms, "dates": lane_dates, "freeze": lane_freeze, "swap": lane_swap, "swap2": lane_swap2, "change": lane_change, "time": lane_time, "lock": lane_lock, "lock2": lane_lock2, "money": lane_money, "stray": lane_stray, "race": lane_race, "roles": lane_roles, "offers": lane_offers}
+LANES = {"voyage": lane_voyage, "ukfirm": lane_ukfirm, "reala": lane_reala, "reala2": lane_reala2, "realb": lane_realb, "forms": lane_forms, "dates": lane_dates, "freeze": lane_freeze, "freeze2": lane_freeze2, "swap": lane_swap, "swap2": lane_swap2, "change": lane_change, "time": lane_time, "lock": lane_lock, "lock2": lane_lock2, "money": lane_money, "stray": lane_stray, "race": lane_race, "roles": lane_roles, "offers": lane_offers}
 
 
 def table(plan):

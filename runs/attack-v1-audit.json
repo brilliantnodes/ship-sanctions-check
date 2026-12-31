@@ -1,0 +1,174 @@
+{
+ "freeze": {
+  "same": 31,
+  "other_call": [],
+  "not_in_record": [
+   [
+    "0xcbe3ac1ca61e9d667329a3aa7150b9415cc4e6ca789a30eac51fd6c03ccad108",
+    "2026-12-31T15:58:56.238838+00:00",
+    "FINALIZED",
+    "check",
+    "[1]"
+   ]
+  ],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "change": {
+  "same": 27,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "dates": {
+  "same": 35,
+  "other_call": [],
+  "not_in_record": [
+   [
+    "0x6d5a45b1255817a0f8d5b8eeb7ff0e36428a7a620384431cf6cb104bba3c6787",
+    "2026-12-31T15:40:40.795478+00:00",
+    "FINALIZED",
+    "check",
+    "[1]"
+   ]
+  ],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "forms": {
+  "same": 36,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "lock": {
+  "same": 17,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "lock2": {
+  "same": 15,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "money": {
+  "same": 38,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "offers": {
+  "same": 46,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "probe": {
+  "same": 1,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "race": {
+  "same": 16,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "reala": {
+  "same": 22,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "reala2": {
+  "same": 12,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "realb": {
+  "same": 21,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "roles": {
+  "same": 88,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "stray": {
+  "same": 7,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "swap": {
+  "same": 28,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "swap2": {
+  "same": 18,
+  "other_call": [],
+  "not_in_record": [
+   [
+    "0x86509c1df557b25add9bebb88e1711f72c901781f50263d4187aaaf729b379ad",
+    "2026-12-31T16:13:13.844428+00:00",
+    "COMMITTING",
+    "check",
+    "[1]"
+   ]
+  ],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "time": {
+  "same": 32,
+  "other_call": [],
+  "not_in_record": [
+   [
+    "0xb01380cfa61fb4308f8fc11d5ecf66c2672e62f3c5b2b11bf8ab747f111b83ba",
+    "2026-12-31T15:41:33.883083+00:00",
+    "FINALIZED",
+    "check",
+    "[4]"
+   ]
+  ],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "ukfirm": {
+  "same": 17,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "voyage": {
+  "same": 16,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ }
+}

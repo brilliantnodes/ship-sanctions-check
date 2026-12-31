@@ -480,7 +480,7 @@ class Live:
             if method not in ("eth_sendRawTransaction", "sim_fundAccount"):
                 for i in range(8):
                     with me.gate:
-                        w = me.last + 2.1 - time.time()
+                        w = me.last + 2.8 - time.time()
                         if w > 0:
                             time.sleep(w)
                         me.last = time.time()
@@ -568,7 +568,7 @@ class Live:
             self.s.load_account(f"ssc-attack-{self.tag}-{name}", f"{name}:{r}")
         return d
 
-    def sent_before(self, lane, who, a):
+    def sent_before(self, lane, who, a, fn, args):
         """After an interruption: a transaction of this account that is on Studio but not in the record is taken as the answer of the next call, it is not sent again."""
         if not os.environ.get("RESUME") or who in lane.asked:
             return None
@@ -577,7 +577,13 @@ class Live:
         r = c.provider.make_request(method="sim_getTransactionsForAddress", params=[a.address])["result"]
         known = {x.get("tx") for x in lane.log}
         r = sorted((t for t in r if str(t.get("from_address")).lower() == a.address.lower() and str(t.get("to_address")).lower() == lane.addr.lower() and t["hash"] not in known and t.get("type") == 2), key=lambda t: t["created_at"])
-        return (r[0]["hash"], secs(r[0]["created_at"])) if r else None
+        if not r:
+            return None
+        from audit import call_of, norm
+        was = call_of(r[0])
+        if (was["method"], json.dumps(was["args"], sort_keys=True)) != (fn, json.dumps(norm(args), sort_keys=True)):
+            raise Dead(f"{r[0]['hash']} on Studio is {was['method']}, not {fn}")      # never take another call's transaction for this one
+        return r[0]["hash"], secs(r[0]["created_at"])
 
     def save(self, lane):
         with OUT_LOCK:
@@ -633,7 +639,7 @@ class Live:
             c, a = self.s.ACCTS[f"{lane.name}:{who}"]
             f = self.fees(lane, who, "" if fees == "plain" else fn)
             nonce, sent = c.get_current_nonce(address=a.address), time.time()
-            tx, was = self.sent_before(lane, who, a) or (None, 0)
+            tx, was = self.sent_before(lane, who, a, fn, args) or (None, 0)
             sent = was or sent
             try:
                 tx = tx or self.s._backoff(lambda: c.write_contract(address=lane.addr, function_name=fn, args=args, value=value, fees=f, consensus_max_rotations=0), fn)
@@ -651,6 +657,8 @@ class Live:
                 res["result"] = str(res["result"])
             if res["execution"] != "SUCCESS" and not isinstance(res["result"], str):
                 res["result"] = json.dumps(res["result"], default=str)
+        except Dead:
+            raise
         except Exception as e:
             res, sent = {"status": "SEND_ERROR", "execution": None, "result": str(e)[:300], "votes": {}}, t0
         finally:

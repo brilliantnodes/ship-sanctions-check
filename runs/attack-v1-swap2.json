@@ -1,0 +1,673 @@
+{
+ "lane": "swap2",
+ "build": "rehearsal",
+ "address": "0x6371e97a503E443fc36E5B143D37A23d13020281",
+ "deploy_tx": "0x6d115b4870137989a1e065757b6df2c068524da76bf95cf2f5b00691f0e10f94",
+ "accounts": {
+  "C": "0xcc7399922b468b0e7fecc03635967a354878a921",
+  "O": "0x18f9ea5393b6bae0eef521a22af0ef361fc8c5c0",
+  "F": "0x5b614c257134deb7d797e4605fdb71fcb3abfbad",
+  "S": "0x5d5eeee7397005584e7bc5c40f66c267cfcf4932"
+ },
+ "steps": [
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "state": "OFFERED",
+    "total": "3000000000000000000"
+   },
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "idle",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x6237f827e085addeeb3989eb2dab3ee455106da791f4c6f349c2371d605a8e5f",
+   "at": "2026-12-31T15:22:26Z",
+   "seconds": 40,
+   "case": "B17",
+   "by": "C",
+   "call": "offer",
+   "args": [
+    "0x18f9ea5393b6bae0eef521a22af0ef361fc8c5c0",
+    "0x5b614c257134deb7d797e4605fdb71fcb3abfbad",
+    "9074729",
+    "1234565",
+    "1234565",
+    [
+     [
+      "a",
+      1000000000000000000
+     ],
+     [
+      "b",
+      2000000000000000000
+     ]
+    ],
+    "2027-03-01"
+   ],
+   "value": "0",
+   "want": {
+    "deal": 1,
+    "state": "OFFERED",
+    "total": "3000000000000000000"
+   },
+   "want_why": "",
+   "note": "",
+   "contract_time": "2026-12-31T15:22:28Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "state": "OFFERED"
+   },
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "idle",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x1145afbfbc3375e6a768b2d8eb985d9db902383319c4ae241140cde65a1d8e15",
+   "at": "2026-12-31T15:23:09Z",
+   "seconds": 50,
+   "case": "B17",
+   "by": "O",
+   "call": "accept",
+   "args": [
+    1,
+    "9074729",
+    "1234565",
+    "1234565"
+   ],
+   "value": "0",
+   "want": {
+    "state": "OFFERED"
+   },
+   "want_why": "",
+   "note": "",
+   "contract_time": "2026-12-31T15:23:11Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "state": "ACCEPTED"
+   },
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "idle"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x6fd6127c471d546813729bda2eb162fceb9a5c925146c4455bdaa1667a243152",
+   "at": "2026-12-31T15:23:57Z",
+   "seconds": 42,
+   "case": "B17",
+   "by": "F",
+   "call": "accept_referee",
+   "args": [
+    1
+   ],
+   "value": "0",
+   "want": {
+    "state": "ACCEPTED"
+   },
+   "want_why": "",
+   "note": "",
+   "contract_time": "2026-12-31T15:23:59Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 1,
+    "dates": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deal": 1,
+    "hits": [],
+    "result": "CLEAR",
+    "state": "ACCEPTED"
+   },
+   "votes": {
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "idle",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "idle",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x6a82484cdaee97d976286d2c220c91ec761bd7f0cef0778f711edb08eebd63d2",
+   "at": "2026-12-31T15:27:14Z",
+   "seconds": 85,
+   "case": "B17",
+   "by": "O",
+   "call": "check",
+   "args": [
+    1
+   ],
+   "value": "0",
+   "want": {
+    "state": "ACCEPTED",
+    "result": "CLEAR",
+    "hits": [],
+    "dates": {
+     "US": "2026-12-18",
+     "UK": "2026-12-30"
+    }
+   },
+   "want_why": "",
+   "note": "",
+   "contract_time": "2026-12-31T15:27:16Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "held": "3000000000000000000",
+    "ok": true,
+    "state": "ACTIVE"
+   },
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "idle",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "idle",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x1b2259319d8811a52c4781f9db0b2b94f4fd970310fc4cbbebe9f557c9fc7441",
+   "at": "2026-12-31T15:28:39Z",
+   "seconds": 117,
+   "case": "B17",
+   "by": "C",
+   "call": "lock",
+   "args": [
+    1
+   ],
+   "value": "3000000000000000000",
+   "want": {
+    "ok": true,
+    "state": "ACTIVE",
+    "held": "3000000000000000000"
+   },
+   "want_why": "",
+   "note": "",
+   "contract_time": "2026-12-31T15:28:41Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "stage": 1,
+    "stage_state": "CLAIMED"
+   },
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "idle",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0xe4830e3579ebcdc42c83c40c1ee789b904315110ad31ab838a6e4c8ea694e555",
+   "at": "2026-12-31T15:30:36Z",
+   "seconds": 30,
+   "case": "B17",
+   "by": "O",
+   "call": "claim",
+   "args": [
+    1,
+    1
+   ],
+   "value": "0",
+   "want": {
+    "stage_state": "CLAIMED"
+   },
+   "want_why": "",
+   "note": "",
+   "contract_time": "2026-12-31T15:30:38Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "stage": 1,
+    "stage_state": "DONE"
+   },
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x7a5067BeE67D30EaC8fc9e7933e2775787fA0D7b": "idle",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0xfd9ce448d5574041a74bb69caf2062c049c1dbb67a7b37c2eb42db748f9b01a0",
+   "at": "2026-12-31T15:31:05Z",
+   "seconds": 71,
+   "case": "B17",
+   "by": "C",
+   "call": "answer",
+   "args": [
+    1,
+    1,
+    true
+   ],
+   "value": "0",
+   "want": {
+    "stage_state": "DONE"
+   },
+   "want_why": "",
+   "note": "",
+   "contract_time": "2026-12-31T15:31:07Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "UK": {
+     "add": [
+      [
+       "Ship",
+       "9074729"
+      ]
+     ],
+     "half": true
+    },
+    "US": {}
+   },
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x834c699dF353fad634D7abdc1e817dA79d1BB27e": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "idle",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x49f1bec4737841db037a8d314f9d3c1cb5c9f3ced32b503bcc62c4043f32d8a0",
+   "at": "2026-12-31T15:32:18Z",
+   "seconds": 54,
+   "case": "D22",
+   "by": "S",
+   "call": "test_lists",
+   "args": [
+    {},
+    {
+     "half": true,
+     "add": [
+      [
+       "Ship",
+       "9074729"
+      ]
+     ]
+    }
+   ],
+   "value": "0",
+   "want": {},
+   "want_why": "",
+   "note": "",
+   "contract_time": "2026-12-31T15:32:20Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "NOT_READ: UK list: FETCH, the file could not be loaded just now. Nothing was stored. Ask again.",
+   "votes": {
+    "0x1b8D2019634B35380E71846962FA585FF1c5cf38": "agree",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "idle",
+    "0xcA4B95329cC94bE3D392D59DB782D7889869d8F7": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0xd6bd9d4e46ece95aee62690b5057b2665df46e6bd1cc9ef369e3448797e32bc7",
+   "at": "2026-12-31T15:33:11Z",
+   "seconds": 226,
+   "case": "D22",
+   "by": "O",
+   "call": "pay",
+   "args": [
+    1,
+    1
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "NOT_READ UK:LAYOUT",
+   "note": "",
+   "contract_time": "2026-12-31T15:33:13Z",
+   "repeat": 0,
+   "verdict": "OUTSIDE"
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "NOT_READ: UK list: FETCH, the file could not be loaded just now. Nothing was stored. Ask again.",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "idle",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle",
+    "0xf52F55873D1e4F0E4A7e66Fad2dF3c67E5599977": "agree"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x49ca189967207c863f906934897928169d03c53a4fef444ff13a2f68762b64bc",
+   "at": "2026-12-31T15:38:05Z",
+   "seconds": 37,
+   "case": "D22",
+   "by": "O",
+   "call": "pay",
+   "args": [
+    1,
+    1
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "NOT_READ UK:LAYOUT",
+   "note": "",
+   "contract_time": "2026-12-31T15:38:07Z",
+   "repeat": 1,
+   "verdict": "OUTSIDE"
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "NOT_READ: UK list: FETCH, the file could not be loaded just now. Nothing was stored. Ask again.",
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "idle",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "idle",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    }
+   ],
+   "tx": "0xcc72636939ba5f99b8e6b919499a3d961d08a4e707394ffef654cade684bfb44",
+   "at": "2026-12-31T15:40:18Z",
+   "seconds": 75,
+   "case": "D22",
+   "by": "O",
+   "call": "pay",
+   "args": [
+    1,
+    1
+   ],
+   "value": "0",
+   "want": "refused",
+   "want_why": "NOT_READ UK:LAYOUT",
+   "note": "",
+   "contract_time": "2026-12-31T15:40:20Z",
+   "repeat": 2,
+   "verdict": "OUTSIDE"
+  }
+ ]
+}

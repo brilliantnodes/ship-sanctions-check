@@ -1671,6 +1671,302 @@
    "repeat": 0,
    "verdict": "OK",
    "difference": ""
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "ERROR",
+   "result": "NOT_READ: the new number was not on the list that could be read, but the other list could not be read. Nothing was stored. Ask again.",
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "idle",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "idle"
+   },
+   "others": [
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "agree",
+     "execution": "ERROR",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x6aaba6fbf6f992973c27cff7ed38f3de316858aa423708236d1fae21152f35f7",
+   "at": "2026-12-31T15:10:30Z",
+   "seconds": 98,
+   "case": "B06",
+   "by": "C",
+   "call": "agree",
+   "args": [
+    1,
+    "SHIP",
+    "9321483"
+   ],
+   "value": "0",
+   "want": {
+    "state": "FROZEN",
+    "result": "HIT",
+    "hits": [
+     [
+      "SHIP",
+      "9074729",
+      "US",
+      "99000001"
+     ]
+    ],
+    "dates": {
+     "US": "2026-12-18",
+     "UK": "2026-12-30"
+    },
+    "changed": true
+   },
+   "want_why": "",
+   "note": "",
+   "contract_time": "2026-12-31T15:10:32Z",
+   "repeat": 0,
+   "verdict": "OUTSIDE",
+   "difference": "refused, but the rules allow it: NOT_READ: the new number was not on the list that could be read, but the other list could not be read. Nothing was stored. Ask again."
+  },
+  {
+   "case": "B06",
+   "call": "VIEW get_deal, totals",
+   "args": [
+    1
+   ],
+   "verdict": "OK",
+   "difference": "",
+   "result": {
+    "deal": {
+     "charterer": "0x1def6065fd7da397a713f43a6fb3be4e35e1aabe",
+     "clear_at": "2026-12-31T13:44:48Z",
+     "closed_how": "",
+     "end_date": "2027-03-01",
+     "freeze": {
+      "at": "2026-12-31T14:02:27Z",
+      "check": 2,
+      "clear": null,
+      "seen": {
+       "ship|9074729|US": "2026-12-18"
+      }
+     },
+     "id": 1,
+     "last_check": 3,
+     "locked_at": "2026-12-31T13:53:35Z",
+     "numbers": {
+      "MANAGER": "1234565",
+      "OWNER": "1234565",
+      "SHIP": "9074729"
+     },
+     "offered_at": "2026-12-31T13:19:34Z",
+     "owner": "0x0fe3638953f830a11db204e5a6fef016c11e8b71",
+     "owner_accepted": "2026-12-31T13:22:28Z",
+     "past_freezes": 0,
+     "proposal": {
+      "at": "2026-12-31T14:17:56Z",
+      "by": "owner",
+      "value": "9321483",
+      "what": "SHIP"
+     },
+     "referee": "0x21a1a54230c034192e8b58348b8f744f26fb9382",
+     "referee_accepted": "2026-12-31T13:27:28Z",
+     "stages": [
+      {
+       "amount": "1000000000000000000",
+       "claimed_at": "",
+       "decided_by": "",
+       "ended_at": "",
+       "name": "a",
+       "state": "WAITING"
+      },
+      {
+       "amount": "2000000000000000000",
+       "claimed_at": "",
+       "decided_by": "",
+       "ended_at": "",
+       "name": "b",
+       "state": "WAITING"
+      }
+     ],
+     "state": "FROZEN",
+     "total": "3000000000000000000"
+    },
+    "totals": {
+     "adds_up": true,
+     "checks": 3,
+     "credited": "0",
+     "deals": 1,
+     "held": "3000000000000000000",
+     "newest_lists": {
+      "UK": "2026-12-30",
+      "US": "2026-12-18"
+     },
+     "paid_in": "3000000000000000000",
+     "withdrawn": "0"
+    }
+   },
+   "at": "2026-12-31T15:12:21Z",
+   "tx": null,
+   "status": "VIEW"
+  },
+  {
+   "status": "UNDETERMINED",
+   "execution": "SUCCESS",
+   "result": {
+    "check": 4,
+    "dates": {
+     "UK": "2026-12-30",
+     "US": "2026-12-18"
+    },
+    "deal": 1,
+    "hits": [
+     {
+      "entry": "99000001",
+      "list": "US",
+      "number": "9074729",
+      "role": "SHIP"
+     }
+    ],
+    "result": "HIT",
+    "state": "FROZEN"
+   },
+   "votes": {
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "idle",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "disagree",
+    "0xdE74Ef16b3620898735a840a6FdE3af2e0f4e7d3": "disagree",
+    "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "disagree"
+   },
+   "others": [
+    {
+     "vote": "disagree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "disagree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "idle",
+     "execution": "ERROR",
+     "stderr": "Validator execution cancelled after quorum"
+    },
+    {
+     "vote": "disagree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    }
+   ],
+   "tx": "0x3d3dbbaef92a0c1c9d6375f275da993133a47473061def4595840f95bcbf0dec",
+   "at": "2026-12-31T15:17:14Z",
+   "seconds": 223,
+   "case": "B07",
+   "by": "O",
+   "call": "check",
+   "args": [
+    1
+   ],
+   "value": "0",
+   "want": {
+    "state": "FROZEN",
+    "result": "HIT",
+    "hits": [
+     [
+      "SHIP",
+      "9074729",
+      "US",
+      "99000001"
+     ]
+    ],
+    "dates": {
+     "US": "2026-12-18",
+     "UK": "2026-12-30"
+    }
+   },
+   "want_why": "",
+   "note": "the old ship is still listed, the new one is not",
+   "contract_time": "2026-12-31T15:17:16Z",
+   "repeat": 0,
+   "verdict": "UNDECIDED"
+  },
+  {
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "proposal": {
+     "at": "2026-12-31T15:20:55Z",
+     "by": "charterer",
+     "value": "9176187",
+     "what": "SHIP"
+    }
+   },
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree"
+   },
+   "others": [
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    },
+    {
+     "vote": "agree",
+     "execution": "SUCCESS",
+     "stderr": ""
+    }
+   ],
+   "tx": "0xabf1a0d1a0b163f7cf4f836ec4b036dad1d1edd768dcf525ac192ab9c8efb6f5",
+   "at": "2026-12-31T15:20:55Z",
+   "seconds": 32,
+   "case": "B08",
+   "by": "C",
+   "call": "propose",
+   "args": [
+    1,
+    "SHIP",
+    "9176187"
+   ],
+   "value": "0",
+   "want": {
+    "proposal.what": "SHIP",
+    "proposal.value": "9176187"
+   },
+   "want_why": "",
+   "note": "",
+   "contract_time": "2026-12-31T15:20:57Z",
+   "repeat": 0,
+   "verdict": "OK",
+   "difference": ""
   }
  ]
 }

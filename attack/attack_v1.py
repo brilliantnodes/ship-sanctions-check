@@ -20,26 +20,37 @@ GEN = 10 ** 18
 READS = ("check", "pay", "agree", "look_once")
 ALL_SEM, OUT_LOCK = threading.Semaphore(int(os.environ.get("WIDE", 6))), threading.Lock()
 SUMMARY = []
+RANK = {n: i for i, n in enumerate(sys.argv[2:])}                              # the lanes in the order of the command line
 
 
 class Slots:
-    """At most two readings of the lists at any moment, first come first served; a pair waits for both places together."""
-    def __init__(self, n):
-        self.free, self.line, self.c = n, [], threading.Condition()
+    """At most two readings of the lists at any moment; a pair waits for both places together.
+    Later in the run: readings begin at least GAP seconds apart, and nobody reads for HOLD seconds after a list could not be loaded, because the UK site then stops answering all validators for some minutes. The most important lane goes first."""
+    GAP, HOLD = int(os.environ.get("GAP", 0)), int(os.environ.get("HOLD", 0))
 
-    def take(self, k=1):
-        me = object()
+    def __init__(self, n):
+        self.free, self.line, self.c, self.next, self.seq = n, [], threading.Condition(), 0.0, 0
+
+    def take(self, k=1, rank=0):
         with self.c:
+            self.seq += 1
+            me = (rank, self.seq)
             self.line.append(me)
-            self.c.wait_for(lambda: self.line[0] is me and self.free >= k)
-            self.line.pop(0)
+            while not (min(self.line) == me and self.free >= k and time.time() >= self.next):
+                self.c.wait(5)
+            self.line.remove(me)
             self.free -= k
+            self.next = time.time() + self.GAP
             self.c.notify_all()
 
     def give(self):
         with self.c:
             self.free += 1
             self.c.notify_all()
+
+    def failed(self):
+        with self.c:
+            self.next = max(self.next, time.time() + self.HOLD)
 
 
 READ_SLOTS = Slots(2)
@@ -101,7 +112,7 @@ class Lane:
 
     def send(self, case, who, fn, *args, value=0, quiet=False, note="", raw=False, fees=None, at=None):
         """at: the contract's time at which the call shall be sent. raw: the call can not be judged by the model (money sent to a wrong place); it is only recorded."""
-        for repeat in range(3):
+        for repeat in range(int(os.environ.get("SENDS", 3))):
             if self.replay:
                 row = self.replay.pop(0)
                 if (row["case"], row["by"], row["call"], row["args"]) != (case, who, fn, json.loads(json.dumps(list(args)))):
@@ -131,7 +142,7 @@ class Lane:
             got, status = row["result"], row["status"]
             text = got if isinstance(got, str) else json.dumps(got, sort_keys=True, default=str)
             wants_fetch = "FETCH" in why or "INDEX" in why
-            outside = status not in ("ACCEPTED", "FINALIZED", "UNDETERMINED") or "enVM crashed" in text or (isinstance(got, str) and (": FETCH" in text or ": INDEX" in text) and not wants_fetch)
+            outside = status not in ("ACCEPTED", "FINALIZED", "UNDETERMINED") or "enVM crashed" in text or (isinstance(got, str) and (": FETCH" in text or ": INDEX" in text or "but the other list could not be read" in text and not why.startswith("NOT_READ")) and not wants_fetch)
             if status == "UNDETERMINED":
                 row["verdict"] = "UNDECIDED"
             elif outside:
@@ -146,13 +157,14 @@ class Lane:
                     self.m = after if exp != "refused" else before
             self.log.append(row)
             if self.replay:
-                if row["verdict"] != "OUTSIDE":
-                    return row
+                if row["verdict"] != "OUTSIDE" or self.replay and (self.replay[0]["call"], self.replay[0]["args"]) != (fn, json.loads(json.dumps(list(args)))):
+                    return row                                             # the record shows that the lane went on without a repeat
                 continue
             self.save()
             self.b.tell(self, row)
             if row["verdict"] != "OUTSIDE":
                 return row
+            READ_SLOTS.failed()
             self.b.sleep(45)
         return row
 
@@ -611,7 +623,7 @@ class Live:
             self.sleep(at - time.time() - 45)
         reads = self.reads(lane, who, fn, args) if held is None else held
         if reads and held is None:
-            READ_SLOTS.take()
+            READ_SLOTS.take(1, RANK.get(lane.name, 99))
         slot = [bool(reads)]
         ALL_SEM.acquire()
         if at:
@@ -652,7 +664,7 @@ class Live:
 
         k = [self.reads(lane, w, fn, args) for _a, w, fn, args, _v in calls]
         if sum(k):
-            READ_SLOTS.take(sum(k))                                       # both places are taken before the first call goes out
+            READ_SLOTS.take(sum(k), RANK.get(lane.name, 99))                                       # both places are taken before the first call goes out
 
         def one(i):
             _a, w, fn, args, v = calls[i]

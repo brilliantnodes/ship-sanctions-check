@@ -278,6 +278,28 @@ def lane_swap(b, p):
     t.same("B16", n)
 
 
+def lane_swap2(b, p):
+    """Added: the replacement in a freeze (B06, B07, B13) and the half UK list (D02) again with a new contract, because in lane swap and lane dates the UK file did not load in these cases."""
+    t = b.lane("swap2", "rehearsal", "COFS", p)
+    n = t.deal("B17", (A, O, O), [["a", GEN], ["b", 2 * GEN]], "2027-03-01")
+    t.done("B17", n, 1)
+    t.lists({}, {"half": True, "add": [["Ship", A]]}, "D22", [K(A)])
+    t.send("D22", "O", "pay", n, 1)
+    t.lists(US(add=[["Vessel", "IMO " + A]]), {}, "B18", [V(A)])
+    t.send("B18", "S", "pay", n, 1)
+    t.same("B18", n)
+    t.send("B19", "O", "propose", n, "SHIP", C)
+    t.send("B19", "C", "agree", n, "SHIP", C, note="the old ship is still listed")
+    t.same("B19", n)
+    t.send("B20", "O", "pay", n, 1, note="replaced, but still frozen")
+    t.send("B21", "O", "check", n, note="the old ship is still listed, the new one is not")
+    t.same("B21", n)
+    t.clock((t.first(n) or t.now()) + 86400, "B22")
+    t.send("B22", "O", "check", n, at=(t.first(n) or t.now()) + 86400 + 1)
+    t.send("B23", "O", "pay", n, 1)
+    t.same("B23", n)
+
+
 def lane_change(b, p):
     """Changes while the deal is active, and a freeze by both lists."""
     t = b.lane("change", "rehearsal", "COFS", p)
@@ -521,7 +543,7 @@ def lane_offers(b, p):
     t.same("Y07", 1)
 
 
-LANES = {"voyage": lane_voyage, "ukfirm": lane_ukfirm, "reala": lane_reala, "reala2": lane_reala2, "realb": lane_realb, "forms": lane_forms, "dates": lane_dates, "freeze": lane_freeze, "swap": lane_swap, "change": lane_change, "time": lane_time, "lock": lane_lock, "lock2": lane_lock2, "money": lane_money, "stray": lane_stray, "race": lane_race, "roles": lane_roles, "offers": lane_offers}
+LANES = {"voyage": lane_voyage, "ukfirm": lane_ukfirm, "reala": lane_reala, "reala2": lane_reala2, "realb": lane_realb, "forms": lane_forms, "dates": lane_dates, "freeze": lane_freeze, "swap": lane_swap, "swap2": lane_swap2, "change": lane_change, "time": lane_time, "lock": lane_lock, "lock2": lane_lock2, "money": lane_money, "stray": lane_stray, "race": lane_race, "roles": lane_roles, "offers": lane_offers}
 
 
 def table(plan):

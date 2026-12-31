@@ -1,4 +1,5 @@
-"""Takes the numbers for the cases from P1 by the rule of the plan (the largest that fits), and checks that no invented number stands on a real list. The books are those of my own reader."""
+"""BARE_FIRM: right company numbers that stand in BusinessRegistrationNumber of UK entries without the letters IMO (from /root/net/scan4.json); the first that is on no list.
+Takes the numbers for the cases from P1 by the rule of the plan (the largest that fits), and checks that no invented number stands on a real list. The books are those of my own reader."""
 import json
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ ships, firms = set(us) | set(uk), set(uf) | set(kf)
 dpr = sorted(z(n) for n, e in d["UK"]["ship"].items() if "DPR0181" in e)
 p = {"US_ONLY": one(n for n in us if n not in uk), "UK_ONLY": one(n for n in uk if n not in us), "BOTH": one(n for n in us if n in uk), "FIRM": one(n for n in uf if n not in kf), "ZERO_FIRM": one(n for n in uf if n not in kf and n[:2] == "00"),
      "SHIP_AS_FIRM": one(n for n in sorted(ships, reverse=True) if L.okf(n) and n not in firms), "FIRM_AS_SHIP": one(n for n in sorted(firms, reverse=True) if L.oks(n) and n not in ships), "UK_FIRMS": sorted(kf), "STORY_SHIP": "9333591", "DPR_ALL": dpr, "DPR_SHIPS": dpr[-8:],
-     "EIGHT": "6348960", "BARE_FIRM": "5344160", "WITHOUT": {a: d[a]["without"] for a in ("US", "UK")}, "BOOKS": books}
+     "EIGHT": "6348960", "BARE_FIRM": one(n for n in ("5344160", "4218020", "1020125", "1521418") if n not in firms), "WITHOUT": {a: d[a]["without"] for a in ("US", "UK")}, "BOOKS": books}
 print(json.dumps({k: v for k, v in p.items() if k != "BOOKS"}, indent=1))
 print("ships in DPR0181:", len(dpr), "of them listed themselves:", sum(1 for n in dpr if n in us or any(e != "DPR0181" for e in d["UK"]["ship"][n.lstrip("0")])))
 used = [("ship", n) for n in (L.A, L.B, L.C, L.D, L.E, L.F, L.X, L.next_ship(p["BOTH"]), L.next_ship(p["US_ONLY"]))] + [("company", n) for n in (L.O, L.M, L.O2, L.M2, L.M3, L.M4, L.M5, L.M6, L.ZF, L.next_firm(p["FIRM"]), p["EIGHT"], p["BARE_FIRM"])]

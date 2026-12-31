@@ -631,7 +631,58 @@ def even(t, case):
             t.b.tell(t, t.log[-1])
 
 
-LANES = {"voyage": lane_voyage, "real": lane_real, "year": lane_year, "money": lane_money, "forms": lane_forms, "dates": lane_dates, "lock": lane_lock, "freeze": lane_freeze, "time": lane_time}
+def lane_extra(b, p):
+    """Added during the run: a hit while the other list was never read, all of section 6 during a freeze, a payment and a change at the same moment, proposals that replace each other, the last second in which the end date can be moved."""
+    t = b.lane("extra", "rehearsal", "COFSG", p)
+    a, ah = us(("ship", E), date="2026-12-19")
+    t.lists(a, {}, "X00", ah)
+    t.read("X00", "US")
+    z = t.deal("X00", (E, O, M), TWO, LATER, upto="ACCEPTED")
+    t.send("X00", "S", "check", z, note="listed on the US list, the UK list was never read")
+    t.read("X01", "UK")
+    d = t.day(t.now() + 2 * 86400)
+    n = t.deal("X01", CLEAN, [["a", GEN], ["b", 2 * GEN], ["c", 3 * GEN]], d)
+    k = t.deal("X04", (B, O, M2), [["a", GEN], ["b", 2 * GEN], ["c", 3 * GEN]], LATER)
+    t.done("X04", k, 1)
+    today = t.day(t.now())
+    v, vh = uk(("ship", A), date=today)
+    t.lists(dict(a, date=today), v, "X01", ah + vh)
+    t.read("X01", "UK")
+    t.send("X01", "S", "check", n)
+    for w, fn, args in (("O", "claim", (n, 1)), ("C", "answer", (n, 1, False)), ("F", "decide", (n, 1, False)), ("O", "claim", (n, 1)), ("C", "answer", (n, 1, False)), ("C", "answer", (n, 1, True)), ("O", "claim", (n, 2)), ("F", "decide", (n, 2, True)), ("O", "pay", (n, 1))):
+        t.send("X02", w, fn, *args, note="during a freeze")
+    t.same("X02", n)
+    t.send("X04", "O", "propose", k, "SHIP", C)
+    t.both("X04", ("S", "pay", (k, 1), 0), ("C", "agree", (k, "SHIP", C), 0))
+    t.same("X04", k)
+    t.send("X05", "O", "propose", k, "MANAGER", M3)
+    t.send("X05", "C", "propose", k, "SHIP", D)
+    t.send("X05", "C", "agree", k, "MANAGER", M3, note="this proposal was replaced by the other side's")
+    t.send("X05", "C", "agree", k, "SHIP", D, note="its own proposal")
+    t.send("X05", "O", "agree", k, "SHIP", D)
+    t.same("X05", k)
+    t.send("X06", "O", "propose", k, "MANAGER", O, note="owner and manager become one company")
+    t.send("X06", "C", "agree", k, "MANAGER", O)
+    t.done("X06", k, 2)
+    t.send("X06", "S", "pay", k, 2)
+    t.same("X06", k)
+    m = t.deal("X07", (C, O, M), TWO, d)
+    t.send("X07", "O", "propose", n, "END_DATE", "2027-02-01")
+    t.send("X07", "O", "propose", m, "END_DATE", "2027-02-01")
+    x = t.at(d + "T00:00:00") + 86400
+    t.clock(x, "X07", room=200)
+    t.burst("X07", ("C", "agree", (n, "END_DATE", "2027-02-01"), 0, x - 4), ("G", "close", (m,), 0, x + 3), ("S", "close", (n,), 0, x + 6), note="the end date is moved in the last seconds of the old one; the other deal ends")
+    t.same("X07", n)
+    t.same("X07", m)
+    t.send("X08", "C", "agree", m, "END_DATE", "2027-02-01", note="the end date has passed, or the deal is closed")
+    t.send("X09", "O", "give_back", n)
+    t.send("X09", "O", "give_back", k)
+    t.send("X09", "O", "withdraw")
+    w = t.send("X09", "C", "withdraw")
+    t.money("X09", w)
+
+
+LANES = {"voyage": lane_voyage, "real": lane_real, "year": lane_year, "money": lane_money, "forms": lane_forms, "dates": lane_dates, "lock": lane_lock, "freeze": lane_freeze, "time": lane_time, "extra": lane_extra}
 
 
 def table(plan):

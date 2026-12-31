@@ -26,5 +26,26 @@
   "not_in_record": [],
   "not_on_studio": [],
   "unread": 0
+ },
+ "dates": {
+  "same": 78,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "forms": {
+  "same": 58,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
+ },
+ "time": {
+  "same": 56,
+  "other_call": [],
+  "not_in_record": [],
+  "not_on_studio": [],
+  "unread": 0
  }
 }

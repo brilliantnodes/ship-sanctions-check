@@ -2353,6 +2353,110 @@
     ],
     "status": 200
    }
+  },
+  {
+   "call": "look_at",
+   "args": [
+    "UK",
+    "5525955,5392205,0002302,4218020,1020125,1521418,8358309,0012021"
+   ],
+   "tx": "0xa6d0b13ce759035a11f6aa967e92de7f3609bfb2ad9c438f0b84111f9a984423",
+   "at": "2026-12-31T23:07:05.728873+00:00",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "votes": {
+    "0x4263b3b70A2508876977B7F6F6CAa4DD6DebC392": "agree",
+    "0x977c3dBccb04DAf74D16b1B2071d14867f4feaf4": "idle",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "idle"
+   },
+   "result": {
+    "rows": [
+     [
+      "GIM0055",
+      "Entity",
+      "BusinessRegistrationNumber",
+      "",
+      "0012021",
+      "0012021",
+      false
+     ],
+     [
+      "INU0296",
+      "Individual",
+      "PassportNumber",
+      "",
+      "0002302",
+      "x 0002302",
+      false
+     ],
+     [
+      "INU0339",
+      "Entity",
+      "BusinessRegistrationNumber",
+      "",
+      "4218020",
+      "04218020",
+      false
+     ],
+     [
+      "INU0339",
+      "Entity",
+      "BusinessRegistrationNumber",
+      "",
+      "4218020",
+      "4218020",
+      false
+     ],
+     [
+      "LIB0063",
+      "Individual",
+      "OtherInformation",
+      "",
+      "5525955",
+      "x : x ://x /x /x /x /x /5525955",
+      false
+     ],
+     [
+      "RUS0588",
+      "Individual",
+      "PassportNumber",
+      "",
+      "8358309",
+      "8358309",
+      false
+     ],
+     [
+      "RUS1670",
+      "Individual",
+      "PassportAdditionalInformation",
+      "",
+      "5392205",
+      "5392205 (x : 02 x 2004) 628491783 (x : 20 x 2011",
+      false
+     ],
+     [
+      "RUS2036",
+      "Entity",
+      "BusinessRegistrationNumber",
+      "",
+      "1020125",
+      "x NUMBER: 1020125",
+      false
+     ],
+     [
+      "RUS3466",
+      "Entity",
+      "BusinessRegistrationNumber",
+      "",
+      "1521418",
+      "1521418",
+      false
+     ]
+    ],
+    "status": 200
+   }
   }
  ],
  "address": "0x40815b7c43135D0553c37D04caee00f224b33F4D",

@@ -1,0 +1,665 @@
+{
+ "tx": "0x0c6c76b0c6db1d14784c40c654ebf8e81ebc85112045446354b8638971458018",
+ "status": "ACCEPTED",
+ "votes": {
+  "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+  "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+  "0xb4fD2D55cCC6a199BC06Bce7078b204280743C2f": "agree",
+  "0xcB857DFf5f22d933Dbd9671c2842F1a760fFC572": "agree",
+  "0xdf3948321cfAB09676b2202Ecf9990d909490a22": "agree"
+ },
+ "lists": {
+  "both_kinds": [],
+  "company_digits_as_ship": [
+   "0101799",
+   "0107121",
+   "0110647",
+   "0121567",
+   "0124442",
+   "0178209"
+  ],
+  "index": {
+   "2026/11": [
+    200,
+    [
+     "2026-11-23T12:32:46",
+     "2026-11-20T15:32:24",
+     "2026-11-19T09:31:54",
+     "2026-11-18T12:35:46",
+     "2026-11-13T11:32:59",
+     "2026-11-09T14:36:11",
+     "2026-11-06T14:33:11",
+     "2026-11-05T12:30:34",
+     "2026-11-04T12:33:06"
+    ]
+   ],
+   "2026/12": [
+    200,
+    [
+     "2026-12-18T11:32:24",
+     "2026-12-17T14:33:07",
+     "2026-12-16T09:06:08",
+     "2026-12-15T10:03:26",
+     "2026-12-10T10:01:51",
+     "2026-12-09T10:04:57",
+     "2026-12-08T09:01:50",
+     "2026-12-07T10:02:01",
+     "2026-12-02T09:33:12"
+    ]
+   ],
+   "2027/01": [
+    200,
+    []
+   ],
+   "2027/02": [
+    200,
+    []
+   ]
+  },
+  "n_both": 305,
+  "n_uk_only": 388,
+  "n_us_only": 1239,
+  "pick_both": [
+   "7303803",
+   "7389704",
+   "7408873",
+   "7612448",
+   "8106496",
+   "8122347"
+  ],
+  "pick_firms": [
+   "0000001",
+   "0101799",
+   "0107121",
+   "0108270",
+   "0108782",
+   "0108805"
+  ],
+  "pick_uk_only": [
+   "7808401",
+   "8027705",
+   "8312497",
+   "8518572",
+   "8518780",
+   "8700096"
+  ],
+  "pick_us_only": [
+   "1006960",
+   "1010648",
+   "1010703",
+   "1011159",
+   "1011202",
+   "1011331"
+  ],
+  "ship_digits_as_company": [
+   "6908096",
+   "7408873",
+   "8011055",
+   "8027705",
+   "8106496",
+   "8201870"
+  ],
+  "status": [
+   200,
+   200
+  ],
+  "uk_ascii": false,
+  "uk_bytes": 22201486,
+  "uk_companies_also_us": [
+   "1790183",
+   "5145892",
+   "5342883",
+   "5571322",
+   "5676084",
+   "5787684",
+   "5878561",
+   "5905801",
+   "5936312",
+   "5954061"
+  ],
+  "uk_companies_not_us": [
+   "0427410"
+  ],
+  "uk_company_number_tags": [
+   [
+    "Entity : OtherInformation",
+    15
+   ],
+   [
+    "Entity : BusinessRegistrationNumber",
+    1
+   ]
+  ],
+  "uk_company_numbers": 16,
+  "uk_company_samples": [
+   [
+    "DPR0129",
+    "Entity",
+    "OtherInformation",
+    "5342883",
+    "IMO NUMBER: 5342883. x "
+   ],
+   [
+    "DPR0130",
+    "Entity",
+    "OtherInformation",
+    "5571322",
+    "x 2017. IMO NUMBER: 5571322."
+   ],
+   [
+    "DPR0133",
+    "Entity",
+    "OtherInformation",
+    "5963351",
+    "x 2018. IMO NUMBER: 5963351."
+   ],
+   [
+    "DPR0137",
+    "Entity",
+    "OtherInformation",
+    "5787684",
+    "x 6. IMO NUMBER: 5787684."
+   ],
+   [
+    "DPR0144",
+    "Entity",
+    "OtherInformation",
+    "5936312",
+    "x IMO NUMBER: 5936312."
+   ],
+   [
+    "DPR0145",
+    "Entity",
+    "OtherInformation",
+    "5676084",
+    "x IMO NUMBER: 5676084."
+   ],
+   [
+    "DPR0158",
+    "Entity",
+    "OtherInformation",
+    "5985863",
+    "x IMO NUMBER: 5985863."
+   ],
+   [
+    "DPR0162",
+    "Entity",
+    "OtherInformation",
+    "5954061",
+    "x 2018. IMO NUMBER: 5954061."
+   ],
+   [
+    "DPR0163",
+    "Entity",
+    "OtherInformation",
+    "5145892",
+    "x VESSEL. IMO NUMBER: 5145892."
+   ],
+   [
+    "DPR0172",
+    "Entity",
+    "OtherInformation",
+    "5982254",
+    "x 2017. IMO NUMBER: 5982254."
+   ],
+   [
+    "DPR0178",
+    "Entity",
+    "OtherInformation",
+    "5988369",
+    "x IMO NUMBER: 5988369."
+   ],
+   [
+    "DPR0181",
+    "Entity",
+    "OtherInformation",
+    "1790183",
+    "x (IMO) NUMBER: 1790183."
+   ],
+   [
+    "DPR0185",
+    "Entity",
+    "OtherInformation",
+    "5878561",
+    " x IMO NUMBER: 5878561."
+   ],
+   [
+    "DPR0197",
+    "Entity",
+    "OtherInformation",
+    "5905801",
+    " x IMO NUMBER: 5905801."
+   ],
+   [
+    "DPR0198",
+    "Entity",
+    "OtherInformation",
+    "5987860",
+    "x IMO NUMBER: 5987860."
+   ],
+   [
+    "RUS3703",
+    "Entity",
+    "BusinessRegistrationNumber",
+    "0427410",
+    "0427410 (IMO COMPANY NUMBER)"
+   ]
+  ],
+  "uk_date": "2026-12-30",
+  "uk_fields": [
+   [
+    "Ship : IMO9999999",
+    665
+   ],
+   [
+    "Ship : 9999999",
+    35
+   ]
+  ],
+  "uk_imo_elsewhere": [
+   [
+    "Ship : UKStatementofReasons",
+    756
+   ],
+   [
+    "Entity : OtherInformation",
+    16
+   ],
+   [
+    "Ship : OtherInformation",
+    2
+   ],
+   [
+    "Entity : BusinessRegistrationNumber",
+    1
+   ],
+   [
+    "Entity : UKStatementofReasons",
+    1
+   ]
+  ],
+  "uk_index": [
+   200,
+   "2026-12-30T10:29:03+00:00",
+   {}
+  ],
+  "uk_missed": [],
+  "uk_ship_bad_digit": [],
+  "uk_ship_odd": [],
+  "uk_ships": 693,
+  "uk_ships_without": [
+   [
+    "DPR0120",
+    [
+     "LastUpdated : 13/01/2022",
+     "DateDesignated : 30/03/2018",
+     "UniqueID : x 0120",
+     "RegimeName : x (x ) (x ) x 2019",
+     "OtherInformation : x 6 x 2371 (2017), x 6 x 2375 (2017) AND x 12 x 2321 (2016). x /x A SHIP-x SHIP x /x 2 x 16 x 2018"
+    ]
+   ]
+  ],
+  "uk_types": {
+   "Entity": 1701,
+   "Individual": 4083,
+   "Ship": 694
+  },
+  "uk_without": 1,
+  "us_ascii": true,
+  "us_bytes": 29717514,
+  "us_date": "2026-12-18",
+  "us_entries": 19635,
+  "us_firm_bad_digit": [
+   "26348960",
+   "543400",
+   "6245207",
+   "642068",
+   "6498685",
+   "681106",
+   "68110601",
+   "68110697",
+   "9207391"
+  ],
+  "us_firm_fields_with_imo": [
+   [
+    "Entity : Identification Number : IMO 9999999",
+    550
+   ],
+   [
+    "Entity : Company Number : IMO 9999999",
+    34
+   ],
+   [
+    "Entity : Vessel Registration Identification : IMO 9999999",
+    10
+   ],
+   [
+    "Entity : Website : x ",
+    2
+   ],
+   [
+    "Individual : Email Address : x 999@x ",
+    2
+   ],
+   [
+    "Entity : Company Number : IMO 999999",
+    1
+   ],
+   [
+    "Entity : Identification Number : IMO 999999",
+    1
+   ],
+   [
+    "Entity : Identification Number : IMO 99999999",
+    1
+   ],
+   [
+    "Entity : Registration Number : IMO 9999999",
+    1
+   ],
+   [
+    "Individual : C.U.R.P. : x 999999x 99",
+    1
+   ],
+   [
+    "Individual : R.F.C. : x 999999-9x 9",
+    1
+   ],
+   [
+    "Individual : Website : x ://x ",
+    1
+   ]
+  ],
+  "us_firm_odd": [
+   "1",
+   "101799",
+   "107121",
+   "108270",
+   "108782",
+   "108805",
+   "108938",
+   "109043",
+   "109689",
+   "110355",
+   "110647",
+   "112701",
+   "113465",
+   "113947",
+   "115648",
+   "118435",
+   "121567",
+   "123299",
+   "124442",
+   "12961"
+  ],
+  "us_firms": 604,
+  "us_idtypes_with_imo": [],
+  "us_imo_elsewhere": [],
+  "us_imo_elsewhere_samples": [],
+  "us_missed": [],
+  "us_ship_bad_digit": [],
+  "us_ship_odd": [
+   "15411"
+  ],
+  "us_ships": 1544,
+  "us_ships_without": [
+   [
+    "4238",
+    [],
+    []
+   ],
+   [
+    "23424",
+    [
+     "Vessel Registration Identification : 15411"
+    ],
+    [
+     "(x : x )"
+    ]
+   ],
+   [
+    "27200",
+    [
+     "MMSI : 375311000",
+     "Secondary sanctions risk: : x /x 31 x 589.201 AND/OR 589.209"
+    ],
+    [
+     "(x : x )"
+    ]
+   ],
+   [
+    "37479",
+    [
+     "MMSI : 273385420",
+     "Vessel Registration Identification : x 150443",
+     "Secondary sanctions risk: : x 11 x 14024."
+    ],
+    [
+     "(x : x )"
+    ]
+   ],
+   [
+    "37482",
+    [
+     "MMSI : 273337970",
+     "Vessel Registration Identification : x 130280",
+     "Secondary sanctions risk: : x 11 x 14024."
+    ],
+    [
+     "(x : x )"
+    ]
+   ],
+   [
+    "58353",
+    [
+     "Registration Number : x 04-00819",
+     "MMSI : 735058319"
+    ],
+    [
+     "(x : x ; x : x )"
+    ]
+   ],
+   [
+    "58354",
+    [
+     "MMSI : 735058087",
+     "Registration Number : x 04-00583",
+     "Vessel Year of Build : 1997"
+    ],
+    [
+     "(x : x ; x : x )"
+    ]
+   ],
+   [
+    "58356",
+    [
+     "Registration Number : x 04-00679",
+     "MMSI : 735058088",
+     "Vessel Year of Build : 2000"
+    ],
+    [
+     "(x : x )"
+    ]
+   ],
+   [
+    "58357",
+    [
+     "Registration Number : x 04-00777",
+     "MMSI : 735058089",
+     "Vessel Year of Build : 2005"
+    ],
+    [
+     "(x : x )"
+    ]
+   ],
+   [
+    "58358",
+    [
+     "MMSI : 735058725",
+     "Registration Number : x 04-00850",
+     "Vessel Year of Build : 2009"
+    ],
+    [
+     "(x : x )"
+    ]
+   ],
+   [
+    "58367",
+    [
+     "Registration Number : x 06-05063",
+     "MMSI : 735058723",
+     "Vessel Year of Build : 1985"
+    ],
+    [
+     "(x : x )"
+    ]
+   ],
+   [
+    "58370",
+    [
+     "Registration Number : x 04-00926",
+     "MMSI : 735059710",
+     "Vessel Year of Build : 2012"
+    ],
+    [
+     "(x : x )"
+    ]
+   ],
+   [
+    "58371",
+    [
+     "Registration Number : x 04-01049",
+     "MMSI : 735057861",
+     "Vessel Year of Build : 2000"
+    ],
+    [
+     "(x : x )"
+    ]
+   ]
+  ],
+  "us_types": {
+   "Aircraft": 343,
+   "Entity": 10133,
+   "Individual": 7603,
+   "Vessel": 1556
+  },
+  "us_vessel_fields_with_imo": [
+   [
+    "Vessel Registration Identification : IMO 9999999",
+    1539
+   ],
+   [
+    "Vessel Registration Identification : IMO  9999999",
+    2
+   ]
+  ],
+  "us_vessel_fields_without_imo": [
+   [
+    "MMSI : 999999999",
+    825
+   ],
+   [
+    "Secondary sanctions risk: : x 99 x 99999.",
+    444
+   ],
+   [
+    "Vessel Year of Build : 9999",
+    394
+   ],
+   [
+    "Secondary sanctions risk: : x 9 x 99999",
+    338
+   ],
+   [
+    "Additional Sanctions Information - : x ",
+    199
+   ],
+   [
+    "Secondary sanctions risk: : x /x 99 x 999.999 AND/OR 999.999",
+    193
+   ],
+   [
+    "Secondary sanctions risk: : x 9(x ) x 99999, x 99999",
+    113
+   ],
+   [
+    "Secondary sanctions risk: : x 999.999 AND 999.999",
+    105
+   ],
+   [
+    "Transactions Prohibited For Persons Owned or Controlled By U.S. Financial Institutions: : x 999.999",
+    105
+   ],
+   [
+    "Former Vessel Flag : x ",
+    103
+   ],
+   [
+    "Other Vessel Flag : x ",
+    19
+   ],
+   [
+    "Other Vessel Type : x ",
+    10
+   ],
+   [
+    "Registration Number : x 99-99999",
+    10
+   ],
+   [
+    "Other Vessel Flag : x AND x ",
+    2
+   ],
+   [
+    "Vessel Registration Identification : 9999999",
+    2
+   ],
+   [
+    "Vessel Registration Identification : x 999999",
+    2
+   ],
+   [
+    "Former Vessel Flag : x (x )",
+    1
+   ],
+   [
+    "Former Vessel Flag : x AND x ",
+    1
+   ],
+   [
+    "MMSI : 9999999",
+    1
+   ],
+   [
+    "MMSI : 9999999999",
+    1
+   ],
+   [
+    "Other Vessel Call Sign : 9x 999",
+    1
+   ],
+   [
+    "Other Vessel Call Sign : x 9",
+    1
+   ],
+   [
+    "PEESA Information: : x AND x ",
+    1
+   ],
+   [
+    "Vessel Registration Identification : 99999",
+    1
+   ]
+  ],
+  "us_without": 13,
+  "zero_firms": [
+   "0000001",
+   "0101799",
+   "0107121",
+   "0108270",
+   "0108782",
+   "0108805"
+  ],
+  "zero_ships": []
+ }
+}

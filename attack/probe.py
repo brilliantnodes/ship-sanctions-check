@@ -138,7 +138,7 @@ class Probe(gl.Contract):
     @gl.public.write
     def look_once(self) -> str:
         self.last = json.dumps(agreed(both), sort_keys=True)
-        return "stored"
+        return self.last
 
     @gl.public.view
     def result(self) -> str:
@@ -153,5 +153,24 @@ def build() -> str:
     return s[:s.index("\n") + 1] + "\nfrom genlayer import *\n\n" + engine + "\n\n" + plumbing + BODY
 
 
+def main():
+    """P1: deploy it, call it once, keep the result and take the numbers for the cases: always the smallest that fits."""
+    import json
+    import os
+    import sys
+    sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1] / "tools")]
+    import attack_v1
+    b = attack_v1.Live(os.environ.get("TAG", "v1"))
+    t = attack_v1.Lane(b, "probe", build(), "S")
+    row = t.send("P1", "S", "look_once", raw=True)
+    got = json.loads(row["result"])
+    runs = Path(__file__).resolve().parents[1] / "runs"
+    (runs / "attack-v1-lists.json").write_text(json.dumps({"tx": row["tx"], "status": row["status"], "votes": row["votes"], "lists": got}, indent=1))
+    one = lambda k: (got.get(k) or [""])[0]
+    picks = {"US_ONLY": one("pick_us_only"), "UK_ONLY": one("pick_uk_only"), "BOTH": one("pick_both"), "FIRM": one("pick_firms"), "SHIP_AS_FIRM": one("ship_digits_as_company"), "FIRM_AS_SHIP": one("company_digits_as_ship"), "ZERO_FIRM": one("zero_firms")}
+    (runs / "attack-v1-picks.json").write_text(json.dumps(picks, indent=1))
+    print(picks)
+
+
 if __name__ == "__main__":
-    print(build(), end="")
+    main()

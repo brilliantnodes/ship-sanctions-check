@@ -21,7 +21,7 @@ def firm(six):
 A, B, C, E = "9074729", "9176187", ship("932148"), ship("981100")
 O, M, M2, M3 = firm("123456"), firm("555123"), firm("600111"), firm("600222")
 # examples for the plan; the live run takes the numbers that the probe finds in the real lists: always the smallest number that fits
-EXAMPLE = {"US_ONLY": ship("910000"), "UK_ONLY": "9274434", "BOTH": "7303803", "FIRM": "5342883", "SHIP_AS_FIRM": "9100217", "FIRM_AS_SHIP": "9100279", "ZERO_FIRM": firm("054340")}
+EXAMPLE = {"US_ONLY": ship("910000"), "UK_ONLY": "9274434", "BOTH": "7303803", "FIRM": "5342883", "SHIP_AS_FIRM": "9100217", "FIRM_AS_SHIP": "9100279", "ZERO_FIRM": firm("054340"), "UK_FIRM": "0427410"}
 
 
 def next_ship(n):
@@ -97,6 +97,25 @@ def lane_realb(b, p):
     t.send("R17", "O", "withdraw")
     w = t.send("R17", "C", "withdraw")
     t.money("R17", w)
+
+
+def lane_ukfirm(b, p):
+    """Added after P1: the UK list does print company numbers, and one of them (0427410, "IMO company number") is not on the US list."""
+    t = b.lane("ukfirm", "real", "COFS", p)
+    two = [["a", GEN], ["b", 2 * GEN]]
+    s = "S: the rules say clear, because they say that the UK list prints no company numbers; the UK list prints this one"
+    n = t.deal("R20", (A, O, p["UK_FIRM"]), two, "2027-01-20")
+    t.done("R20", n, 1)
+    t.send("R20", "S", "pay", n, 1, note=s)
+    t.stored("R20")
+    t.same("R20", n)
+    m = t.deal("R21", (A, p["UK_FIRM"], M), two, "2027-01-20", upto="ACCEPTED")
+    t.send("R21", "S", "check", m, note=s)
+    t.stored("R21")
+    k = t.deal("R22", (A, "0000001", M), two, "2027-01-20", upto="ACCEPTED")
+    t.m.listed[("US", "company")] |= {"0000001"}
+    t.send("R22", "S", "check", k, note="S: the rules say hit, because a web address of a listed party has the letters IMO and a 1 in it; no listed company has this number")
+    t.stored("R22")
 
 
 OTHER_ID = "x</idNumber></id><id><uid>2</uid><idType>{t}</idType><idNumber>{v}"
@@ -488,7 +507,7 @@ def lane_offers(b, p):
     t.same("Y07", 1)
 
 
-LANES = {"voyage": lane_voyage, "reala": lane_reala, "realb": lane_realb, "forms": lane_forms, "dates": lane_dates, "freeze": lane_freeze, "swap": lane_swap, "change": lane_change, "time": lane_time, "lock": lane_lock, "money": lane_money, "stray": lane_stray, "race": lane_race, "roles": lane_roles, "offers": lane_offers}
+LANES = {"voyage": lane_voyage, "ukfirm": lane_ukfirm, "reala": lane_reala, "realb": lane_realb, "forms": lane_forms, "dates": lane_dates, "freeze": lane_freeze, "swap": lane_swap, "change": lane_change, "time": lane_time, "lock": lane_lock, "money": lane_money, "stray": lane_stray, "race": lane_race, "roles": lane_roles, "offers": lane_offers}
 
 
 def table(plan):

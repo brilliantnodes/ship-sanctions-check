@@ -4,7 +4,7 @@ Everything the contract stores or pays follows from this text. No model is asked
 
 ## 1. Official numbers
 
-A number is typed as text of exactly seven digits 0-9. Its last digit must be the check digit. 0000000 is refused.
+A number is typed as text of exactly seven digits 0-9. Its last digit must be the check digit. 0000000 is refused, and so is a ship number that begins with 0.
 
 - **Ship number:** multiply the first six digits by 7, 6, 5, 4, 3, 2 and add. The check digit is the last digit of the sum.
 - **Company number:** multiply the first six digits by 8, 6, 4, 2, 9, 7 and add. The check digit is (11 - (sum mod 11)) mod 10.
@@ -19,41 +19,49 @@ A deal has three numbers: SHIP (a ship number), OWNER and MANAGER (company numbe
 | Whole file ends with (white space after it does not count) | `</sdnList>` | `</Designations>` |
 | Date, once in the first 5,000 characters | `<Publish_Date>` month/day/year, 2+2+4 digits | `<DateGenerated>` day/month/year, 2+2+4 digits |
 | One entry | `<sdnEntry>` ... `</sdnEntry>` | `<Designation>` ... `</Designation>` |
-| Number of entries | at least 10,000, equal to the one `<Record_Count>` in the first 5,000 characters, and as many opened (also with attributes) as read | at least 3,000, and as many opened (also with attributes) as read |
+| Number of entries | at least 15,000, equal to the one `<Record_Count>` in the first 5,000 characters, and as many opened (also with attributes) as read | at least 5,000, and as many opened (also with attributes) as read; the file itself gives no number of entries |
 | Name of an entry | its first `<uid>`, digits only | its one `<UniqueID>` |
-| Numbers that can be read | at least 800 different ship numbers and 300 different company numbers | at least 350 different ship numbers and 5 different company numbers |
+| Numbers that can be read | at least 1,200 Vessel entries that give a ship number and 400 entries that give a company number | at least 500 Ship entries that give a ship number and 8 entries that give a company number |
 | Ships without a number | at most 1 in 20 Vessel entries | at most 1 in 20 Ship entries |
 | Kind of an entry | its one `<sdnType>`: Individual, Entity, Vessel or Aircraft | its one `<IndividualEntityShip>`: Individual, Entity or Ship |
 
 The date must be a real date. A file that breaks any line of this table has the reason LAYOUT. A file that does not come with status 200 has the reason FETCH.
 
-Tags are written exactly as shown. Only the tags inside an entry that hold the texts used below may also carry attributes; if one of these is missing, empty or not closed, it just gives no number.
+Tags are written exactly as shown. The tags of the fields inside an entry may also carry attributes. A field that is missing, empty or not closed just gives no number. The entries are counted in the file as it is. Then, before anything is read from an entry, three things inside it become a space: a note (`<!-- ... -->`); then the tags a, b, br, div, em, font, i, li, p, span, strong, u and ul in any capitals, opening and closing, which only shape a text; then every empty tag (`<x/>` or `<x></x>` with nothing between). `<![CDATA[` is plain text.
 
-**Plain form of a text.** XML signs such as `&amp;` are resolved once, then the text is taken in Unicode's compatibility form (NFKC), in capitals, without white space at the ends.
+**Plain form of a text.** Signs of XML and HTML such as `&amp;`, `&#73;` or `&nbsp;` are resolved once, by the rules of HTML 5, then the text is taken in Unicode's compatibility form (NFKC) and in capitals; every row of white space becomes one space, and there is none at the ends.
 
 **The numbers of a text** (in its plain form) are
 - every unbroken row of 6 or more digits 0-9, and
 - neighbouring rows that have 1 to 3 signs between them, none of them a letter A-Z, and exactly 7 digits together. `907 4729` and `9.074.729` give 9074729. In a longer chain every part of neighbouring rows with 7 digits counts: `2 907 4729` gives 9074729 too.
 
-**A text is marked** if its plain form has the letters IMO with no letter A-Z directly before them. `IMO 9074729`, `9074729 (IMO)` and `IMOnumber: 9074729` are marked. `MAXIMO 9074729` is not.
+Zeros at the front of a number are left out.
 
-**US list.** Each `<id>` of an entry gives, for every `<idNumber>` in it, one text: the idType as it is printed (nothing if there is none), a colon, and the idNumber.
-- Vessel entry: the numbers of the idNumber are ship numbers if the idType is exactly `Vessel Registration Identification`. All numbers of any other such text, and of `<remarks>`, are ship numbers if the text is marked.
-- Individual or Entity entry: the numbers of every marked text of this kind, and of every marked `<remarks>`, are company numbers.
+**A text is marked** if its plain form has the letters IMO with no letter A-Z directly before them. `I.M.O` is the same as IMO. The words VESSEL, SHIP, COMPANY, OWNER, MANAGER and OPERATOR, one or more of them, without a gap, may stand directly before IMO, if there is no letter A-Z directly before the first word. `IMO 9074729`, `9074729 (IMO)`, `IMOnumber: 9074729` and `VesselIMO 9074729` are marked. `MAXIMO 9074729` is not.
+
+**The texts of an entry that count**
+
+A *field* is a tag with its text and with no other tag inside.
+
+- **Both lists:** every field that is marked, and every field whose name has the letters IMO in any capitals (such as `IMONumber`), gives all its numbers.
+- **US list:** besides, each `<id>` of an entry gives, for every `<idNumber>` in it, one text: the idType (nothing if there is none), a colon, and the idNumber. (Another tag inside the idType or idNumber is a space here.) If it is marked, it gives all the numbers of this text. In a Vessel entry the idNumber also gives its numbers if the plain form of the idType is `VESSEL REGISTRATION IDENTIFICATION`.
+- **UK list:** the field `UKStatementofReasons` (a story) is left out in a Ship entry, because it can name other ships. In Individual and Entity entries it is a field like any other.
 - Aircraft entries are not used.
 
-**UK list.** The other texts of an entry are all its fields that have no field inside them, except `IMONumber` and `UKStatementofReasons` (a story, often with the numbers of other ships).
-- In every entry, the numbers of every `<IMONumber>` are ship numbers; in an Individual or Entity entry they are company numbers as well.
-- Ship entry: the numbers of its other texts, if marked, are ship numbers too.
-- Individual or Entity entry: the numbers of its other texts, if marked, are company numbers. The UK list has no field of its own for them; they stand in fields such as `OtherInformation` (`IMO NUMBER: 1234567.`) or `BusinessRegistrationNumber` (`1234567 (IMO COMPANY NUMBER)`).
+**Which kind of number is it?**
 
-All numbers of a marked text count, also if one of them is something else, such as another registration. This errs on the safe side.
+*Right* means: it could be typed as such a number by section 1, after zeros were put at the front up to 7 digits. A number that is right for neither kind is not used.
 
-**Same number** means: the same digits once zeros at the front are left out (a list number with fewer than 6 printed digits is not read at all, see above). Nothing else counts as the same: no part of a longer number, no other kind (a company number never fits a ship and the other way round).
+- **Vessel or Ship entry:** every number that is right as a ship number is a ship number. There are no company numbers.
+- **Individual or Entity entry:** every number that is right as a company number is a company number. One that is right only as a ship number is a ship number: a ship that this entry names. In `<IMONumber>` of the UK list a number that is right for both is both.
+
+All right numbers of a text that counts are used, also if one of them is something else, such as another registration or a sum of money. A ship that the entry of a listed company names is treated like a listed ship. Both err on the safe side.
+
+**Same number** means: the same digits once zeros at the front are left out (a list number with fewer than 6 digits in one row is not read at all, except as neighbouring rows with 7 digits together, see above). Nothing else counts as the same: no part of a longer unbroken row of digits, no other kind (a company number never fits a ship and the other way round).
 
 ## 3. Reading a list: read_list
 
-Anyone can ask the contract to read one list, `US` or `UK`. Every validator loads the whole file and the government's own page about the last publication:
+Anyone can ask the contract to read one list, `US` or `UK`. Every validator that votes loads the government's own page about the last publication first and the whole file after it:
 
 | | US | UK |
 |---|---|---|
@@ -63,19 +71,19 @@ This text is kept as it is printed. In every record its first ten signs must be 
 
 The call is refused, and nothing is stored, with the first of these reasons that is true:
 
-1. FETCH: the file does not come with status 200.
-2. LAYOUT: the file breaks a line of the table in section 2.
-3. INDEX: the last publication can not be read (not status 200, not the expected form, a record without a real day, three empty months; for the UK also another `base_path` or a `withdrawn_notice` that is not empty).
+1. INDEX: the last publication can not be read (not status 200, not the expected form, a record without a real day, three empty months; for the UK also another `base_path` or a `withdrawn_notice` that is not empty). The file is not loaded then.
+2. FETCH: the file does not come with status 200.
+3. LAYOUT: the file breaks a line of the table in section 2.
 4. OLD: the date of the list is before the day of the last publication (as it is written, without changing a time zone), or before the date of the same list that the contract has.
 5. FUTURE: the date of the list is more than one day after today.
 
-Otherwise the contract keeps the list, in place of the one it had: its date, the text of the last publication, the time of the reading, all ship and company numbers with the names of their entries, and how many Vessel or Ship entries had no number at all. One stored list serves all deals.
+Otherwise the contract keeps the list, in place of the one it had: its date, the text of the last publication, the time of the reading, all ship and company numbers with the names of their entries, and how many Vessel or Ship entries gave no ship number (also called ships without a number below). One stored list serves all deals.
 
 A majority of validators must get exactly the same result, letter by letter. The same is true for section 4.
 
 ## 4. The result of a check
 
-At every check, payment and change of a number, every validator reads the text of the last publication again, for both lists. A stored list **counts** only if none of these reasons is true, tried in this order:
+At every check, payment and change of a number, every validator that votes reads the text of the last publication again, for both lists. A stored list **counts** only if none of these reasons is true, tried in this order:
 
 1. MISSING: the contract has never read it.
 2. AGED: it was read 86,400 seconds ago or earlier.
@@ -100,7 +108,7 @@ States: OFFERED, ACCEPTED, ACTIVE, FROZEN; and the final ones CANCELLED, REFUSED
 2. **accept** (owner, types the same three numbers) and **accept_referee** (referee), once each, in any order, while OFFERED. After both: ACCEPTED.
 3. **decline** (any of the three) while OFFERED or ACCEPTED: CANCELLED.
 4. **check** (anyone) while ACCEPTED: HIT makes the deal REFUSED for good. CLEAR is noted with its time.
-5. **lock** (charterer, with money) while ACCEPTED: exactly the total, before the end of the end date, at most 86,400 seconds after the last CLEAR. State ACTIVE. Money that does not fit any of these is credited back to the sender and changes no deal.
+5. **lock** (charterer, with money) while ACCEPTED: exactly the total, before the end of the end date, at most 86,400 seconds after the last CLEAR, and none of the three numbers is on a list as the contract has it at that moment, whether that list still counts or not (nothing is loaded for this). State ACTIVE. If one of these is not true, the money is credited back to the sender and no deal changes.
 
 The end date ends with its last second: from 00:00:00 of the next day it "has passed".
 
@@ -143,7 +151,7 @@ END_DATE changes at once and the proposal is gone; a noted first clear check sta
 
 ## 9. The end
 
-- A deal is CLOSED as soon as every stage is PAID or RETURNED.
+- A deal is CLOSED as soon as every stage is PAID or RETURNED. An open proposal is gone then.
 - **give_back** (owner) while ACTIVE or FROZEN: every unpaid stage goes back to the charterer.
 - **close** (anyone) after the end date has passed:
   - FROZEN: every unpaid stage goes back to the charterer, also a DONE one, but not before 2,592,000 seconds (30 days) after the freeze began.
@@ -155,10 +163,18 @@ Money received = withdrawn + credited + held in deals, always.
 
 ## 10. What these rules leave open, on purpose
 
-- A ship or company that is listed without its IMO number, or whose number stands in a text that is not marked, is not found.
+- A ship or company that is listed without its IMO number, or whose number stands in a text that does not count (section 2), is not found.
+- Only the forms of section 2 are known. IMO in other letters or signs, a number in words, a number whose digits stand in other groups (`IMO 310 062` for 0310062), or a number in one field and the letters IMO in another are not found.
+- A ship number inside the entry of a listed company is found if it is right only as a ship number. About 1 in 10 is also right as a company number and is then taken for one; such a ship is found only through an entry of its own.
+- Other ships and companies can be named in the entry of a listed company or person, in a text that counts. They are treated as listed as well, also if the story there only says that they were attacked, and their owner is not paid. The answer names the entry, so people can look. The contract does not judge it.
+- A company number that a ship's entry prints, and a ship that only the story of a listed ship on the UK list names, are not found: they are not what the entry lists.
+- If the list prints a company's number wrongly (7 US entries in December 2026: 6 wrong check digits, one with 8 digits), the company's right number is CLEAR. About 1 in 10 of such numbers is right as a ship number by chance and is then taken for one.
+- A list is not proved to be complete. Least counts, the last line and, for the US list only, the number of entries are looked at. The UK file gives no number of entries, so some missing entries would not be noticed.
+- A number that comes on a list after the clear check is seen at the first check or payment after the government's page shows the new publication and the list was read again; money can be locked in between, unless the contract has read the new list already.
+- Anyone can ask for read_list as often as they like. The UK server refuses many downloads in a short time, so somebody could keep others from reading. Nothing is paid then, and in a freeze this helps the charterer.
 - If both sides agree on another ship or manager during a freeze, that number decides from then on. The contract can not know whether the replacement is real.
 - Only the checks that somebody asks for exist. A number that was listed and removed between two checks is not seen.
-- "The latest" means what the government's own page says. If a new file is on the server before the page or index shows it (about two minutes for the UK file of 30 December 2026), the stored list still counts until the page changes. If the page changes first and the server still gives an older file of the same day, that file is used until a later reading gets the new one; a reading is needed at least every 24 hours.
-- If a government changes its page or index without a new list file, dates its file a day earlier, or changes the form of its file, the contract does not take the list. Nothing is paid until a list can be read again, while the end date and the 30 days of a freeze go on.
+- "The latest" means what the government's own page says. If a new file is on the server before the page or index shows it (about two minutes for the UK file of 30 December 2026), the stored list still counts until the page changes. If the government publishes twice on one day and the server still gives the first file when the page already shows the second, the first file is used until a reading gets the second. A reading is needed at least every 24 hours.
+- If a government changes its page or index without a new list file, dates its file a day earlier, or changes the form of its file so that a line of the table in section 2 is broken, the contract does not take the list. The list it has still counts as long as section 4 allows, and then nothing is paid until a list can be read again, while the end date and the 30 days of a freeze go on. The same is true if more than 1 in 20 ships are listed without a number. A smaller change of form, such as a new field for numbers whose name and text do not have the letters IMO, is not noticed.
 - A list with fewer numbers than the least counts of section 2 is refused as LAYOUT, also if a government really removed so many.
 - Silence helps the charterer: a stage that nobody has decided 30 days after the end date goes back. A referee's No after the end date can not be followed by a new claim.

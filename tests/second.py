@@ -1,6 +1,8 @@
-"""A second program for the same rules. It was written from the text of spec/rules.md alone, by a separate helper that had not seen the contract.
-Its report on the text led to the last changes of the rules (the gap of 1 to 3 signs, remarks of ships, IMONumber of a company, a list that is exactly 24 hours old);
-those few lines were then changed here as well, by the author of the contract. tests/test_second.py compares the two."""
+"""A second program for the same rules. It was written from the text of spec/rules.md alone, by a separate helper that had not seen the contract. Its reports on the
+text led to several corrections of the rules. After its last report three short places were changed here by the author of the contract: which numbers are right
+(0000000 and ship numbers with a zero in front are not), field names with imo in any capitals, and a tag inside idType or idNumber.
+tests/test_second.py compares the two."""
+import html
 import json
 import re
 import unicodedata
@@ -13,9 +15,9 @@ UK_INDEX = "https://www.gov.uk/api/content/government/publications/the-uk-sancti
 UK_BASE = "/government/publications/the-uk-sanctions-list"
 
 # least counts, read at every call so that a test can lower them
-MIN_US, MIN_UK = 10000, 3000
-MIN_US_SHIPS, MIN_US_FIRMS = 800, 300
-MIN_UK_SHIPS, MIN_UK_FIRMS = 350, 5
+MIN_US, MIN_UK = 15000, 5000
+MIN_US_SHIPS, MIN_US_FIRMS = 1200, 400  # entries that give such a number
+MIN_UK_SHIPS, MIN_UK_FIRMS = 500, 8
 
 FIRST_STAGE = 1
 DAY = 86400
@@ -41,7 +43,7 @@ def right_number(kind, text):
         return False
     d = [int(c) for c in text]
     if kind == "ship":
-        return sum(a * b for a, b in zip(d, (7, 6, 5, 4, 3, 2))) % 10 == d[6]
+        return d[0] != 0 and sum(a * b for a, b in zip(d, (7, 6, 5, 4, 3, 2))) % 10 == d[6]
     total = sum(a * b for a, b in zip(d, (8, 6, 4, 2, 9, 7)))
     return (11 - total % 11) % 10 == d[6]
 
@@ -51,28 +53,32 @@ class _Layout(Exception):
     pass
 
 
-_SIGNS = {"amp": "&", "lt": "<", "gt": ">", "quot": '"', "apos": "'"}
-
-
-def _resolve(text):
-    def one(m):
-        s = m.group(1)
-        if s in _SIGNS:
-            return _SIGNS[s]
-        try:
-            return chr(int(s[2:], 16) if s[1] == "x" else int(s[1:]))
-        except (ValueError, OverflowError):
-            return m.group(0)
-    return re.sub(r"&(amp|lt|gt|quot|apos|#[0-9]+|#x[0-9A-Fa-f]+);", one, text)
-
-
 def _plain(text):
-    return unicodedata.normalize("NFKC", _resolve(text)).upper().strip()
+    return " ".join(unicodedata.normalize("NFKC", html.unescape(text)).upper().split()).replace("I.M.O", "IMO")
 
 
+_ATTR = r"""(?:\s(?:[^<>"']|"[^"]*"|'[^']*')*)?"""
 _ROW = re.compile(r"[0-9]+")
-_MARK = re.compile(r"(?<![A-Z])IMO")
-_FIELD = re.compile(r"<([A-Za-z_][\w:.\-]*)(?:\s[^>]*)?(?<!/)>((?:[^<]|<(?![A-Za-z_/]))*)</\1>")
+_MARK = re.compile(r"(?<![A-Z])(?:VESSEL|SHIP|COMPANY|OWNER|MANAGER|OPERATOR)*IMO")
+_EMPTY = re.compile(r"<([A-Za-z_][\w:.\-]*)%s(?:(?<=/)>|/>|></\1>)" % _ATTR)
+_FIELD = re.compile(r"<([A-Za-z_][\w:.\-]*)%s(?<!/)>((?:[^<]|<(?![A-Za-z_/]))*)</\1>" % _ATTR)
+_UID = re.compile(r"<uid%s>(.*?)</uid>" % _ATTR, re.S)
+_NOTE = re.compile(r"<!--.*?-->", re.S)
+_SHAPE = re.compile(r"</?(?:a|b|br|div|em|font|i|li|p|span|strong|u|ul)%s/?>" % _ATTR, re.I)
+
+
+def _read_entry(body):
+    """Notes, then tags that only shape a text, then empty tags are a space."""
+    return _EMPTY.sub(" ", _SHAPE.sub(" ", _NOTE.sub(" ", body)))
+
+
+def _loose(body, tag):
+    """Text of every <tag>...</tag>; a tag inside is a part of the text."""
+    return re.findall(r"<%s%s(?<!/)>(.*?)</%s>" % (tag, _ATTR, tag), body, re.S)
+
+
+def _named(tag):
+    return "IMO" in tag.upper()
 
 
 def numbers_of(text):
@@ -83,23 +89,76 @@ def numbers_of(text):
     for i, first in enumerate(rows):
         digits, last = first.group(), first
         for m in rows[i + 1:]:
-            gap = text[last.end():m.start()]
-            if len(digits) >= 7 or not 1 <= len(gap) <= 3 or re.search("[A-Z]", gap):
+            if len(digits) >= 7 or not re.fullmatch(r"[^A-Z]{1,3}", text[last.end():m.start()], re.S):
                 break
             digits, last = digits + m.group(), m
             if len(digits) == 7:
                 out.add(digits)
-    return {n.lstrip("0") for n in out} - {""}
+    return {n.lstrip("0") for n in out}
 
 
-def marked(text):
-    """The numbers of a text if it is marked, else none."""
-    return numbers_of(text) if _MARK.search(_plain(text)) else set()
+def is_marked(text):
+    return bool(_MARK.search(_plain(text)))
 
 
-def _loose(body, tag):
-    """Text of every <tag ...>...</tag>, attributes allowed; anything else is not seen."""
-    return re.findall(r"<%s(?:\s[^>]*)?(?<!/)>(.*?)</%s>" % (tag, tag), body, re.S)
+def _fields(body):
+    """[(name, text)] of every tag without another tag inside."""
+    return _FIELD.findall(body)
+
+
+def _kind(body, tag, kinds=None):
+    """The text of the one <tag> of an entry, attributes allowed."""
+    found = [t for name, t in _fields(body) if name == tag]
+    if len(found) != 1 or len(re.findall(r"<%s(?=[\s/>])" % tag, body)) != 1:
+        raise _Layout(tag)
+    if not found[0] or (kinds and found[0] not in kinds):
+        raise _Layout(tag)
+    return found[0]
+
+
+def _right(kind, number):
+    """Only the check digit, zeros put at the front."""
+    if len(number) > 7:
+        return False
+    d = [int(c) for c in number.zfill(7)]
+    if not any(d) or kind == "ship" and not d[0]:
+        return False
+    if kind == "ship":
+        return sum(a * b for a, b in zip(d, (7, 6, 5, 4, 3, 2))) % 10 == d[6]
+    return (11 - sum(a * b for a, b in zip(d, (8, 6, 4, 2, 9, 7))) % 11) % 10 == d[6]
+
+
+def _sort(numbers, imo_number):
+    """Numbers of an Individual or Entity entry -> ship numbers, company numbers."""
+    firms = {n for n in numbers if _right("company", n)}
+    return {n for n in numbers if _right("ship", n) and (imo_number or n not in firms)}, firms
+
+
+class _Numbers:
+    """What the entries of one list give."""
+
+    def __init__(self):
+        self.ship, self.company = {}, {}
+        self.vessels = self.with_ship = self.with_firm = 0
+
+    def add(self, name, vessel, plain, imo_number=frozenset()):
+        if vessel:
+            ships, firms = {n for n in plain | imo_number if _right("ship", n)}, set()
+            self.vessels += 1
+            self.with_ship += bool(ships)
+        else:
+            a, b = _sort(plain, False), _sort(imo_number, True)
+            ships, firms = a[0] | b[0], a[1] | b[1]
+            self.with_firm += bool(firms)
+        for where, found in ((self.ship, ships), (self.company, firms)):
+            for n in found:
+                where.setdefault(n, set()).add(name)
+
+    def done(self, day, least_ships, least_firms):
+        without = self.vessels - self.with_ship
+        if self.with_ship < least_ships or self.with_firm < least_firms or without * 20 > self.vessels:
+            raise _Layout("numbers")
+        return day, {"ship": self.ship, "company": self.company}, without
 
 
 def _entries(text, tag):
@@ -151,32 +210,28 @@ def _read_us(text):
     entries = _entries(text, "sdnEntry")
     if not _ROW.fullmatch(count) or int(count) != len(entries) or len(entries) < MIN_US:
         raise _Layout("count")
-    book, without = {"ship": {}, "company": {}}, 0
-    for e in entries:
-        name = re.search(r"<uid>(.*?)</uid>", e, re.S)
+    book = _Numbers()
+    for e in map(_read_entry, entries):
+        name = _UID.search(e)
         if not name or not _ROW.fullmatch(name.group(1)):
             raise _Layout("uid")
-        kind, mine = _one(e, "sdnType"), set()
-        if kind not in ("Individual", "Entity", "Vessel", "Aircraft"):
-            raise _Layout("kind")
+        kind = _kind(e, "sdnType", ("Individual", "Entity", "Vessel", "Aircraft"))
         if kind == "Aircraft":
             continue
+        mine = set()
+        for tag, t in _fields(e):
+            if _named(tag) or is_marked(t):
+                mine |= numbers_of(t)
         for i in _loose(e, "id"):
             for id_type in _loose(i, "idType") or [""]:
                 for t in _loose(i, "idNumber"):
-                    if kind == "Vessel" and _resolve(id_type) == "Vessel Registration Identification":
+                    id_type, t = (re.sub(r"</?[A-Za-z_][^<>]*>", " ", y) for y in (id_type, t))
+                    if is_marked(id_type + ":" + t):
+                        mine |= numbers_of(id_type + ":" + t)
+                    if kind == "Vessel" and _plain(id_type) == "VESSEL REGISTRATION IDENTIFICATION":
                         mine |= numbers_of(t)
-                    else:
-                        mine |= marked(id_type + ":" + t)
-        for t in _loose(e, "remarks"):
-            mine |= marked(t)
-        if kind == "Vessel" and not mine:
-            without += 1
-        for n in mine:
-            book["ship" if kind == "Vessel" else "company"].setdefault(n, set()).add(name.group(1))
-    if without > 0.05 * sum("<sdnType>Vessel</sdnType>" in e for e in entries) or len(book["ship"]) < MIN_US_SHIPS or len(book["company"]) < MIN_US_FIRMS:
-        raise _Layout("numbers")
-    return day, book, without
+        book.add(name.group(1), kind == "Vessel", mine)
+    return book.done(day, MIN_US_SHIPS, MIN_US_FIRMS)
 
 
 def _read_uk(text):
@@ -186,29 +241,20 @@ def _read_uk(text):
     entries = _entries(text, "Designation")
     if len(entries) < MIN_UK:
         raise _Layout("count")
-    book, without = {"ship": {}, "company": {}}, 0
-    for e in entries:
-        name, kind = _one(e, "UniqueID"), _one(e, "IndividualEntityShip")
-        if not name or kind not in ("Individual", "Entity", "Ship"):
-            raise _Layout("kind")
-        ships, others = set(), set()
-        for t in _loose(e, "IMONumber"):
-            ships |= numbers_of(t)
-        for tag, t in _FIELD.findall(e):
-            if tag not in ("IMONumber", "UKStatementofReasons"):
-                others |= marked(t)
-        firms = set()
-        if kind == "Ship":
-            ships |= others
-            without += not ships
-        else:
-            firms = others | ships
-        for where, found in (("ship", ships), ("company", firms)):
-            for n in found:
-                book[where].setdefault(n, set()).add(name)
-    if without > 0.05 * sum("<IndividualEntityShip>Ship</IndividualEntityShip>" in e for e in entries) or len(book["ship"]) < MIN_UK_SHIPS or len(book["company"]) < MIN_UK_FIRMS:
-        raise _Layout("numbers")
-    return day, book, without
+    book = _Numbers()
+    for e in map(_read_entry, entries):
+        name = _kind(e, "UniqueID")
+        kind = _kind(e, "IndividualEntityShip", ("Individual", "Entity", "Ship"))
+        plain, imo_number = set(), set()
+        for tag, t in _fields(e):
+            if tag == "IMONumber":
+                imo_number |= numbers_of(t)
+            elif tag == "UKStatementofReasons" and kind == "Ship":
+                continue
+            elif _named(tag) or is_marked(t):
+                plain |= numbers_of(t)
+        book.add(name, kind == "Ship", plain, imo_number)
+    return book.done(day, MIN_UK_SHIPS, MIN_UK_FIRMS)
 
 
 def _get(load, url):
@@ -230,8 +276,8 @@ def _json(load, url):
 
 
 def _stamp(value):
-    """A text of the last publication: begins with a real day."""
-    return value if isinstance(value, str) and _real_day(value[:10]) else None
+    """A text of the last publication: begins with a real day, at most 40 signs."""
+    return value if isinstance(value, str) and len(value) <= 40 and _real_day(value[:10]) else None
 
 
 def _index_us(load, today):
@@ -259,13 +305,15 @@ _LISTS = {"US": (US_FILE, _read_us, _index_us), "UK": (UK_FILE, _read_uk, _index
 
 def last_publication(load, name, now):
     """The text of the last publication, "" if it can not be read."""
-    text = _LISTS[name][2](load, _time(now).date())
-    return text if text and len(text) <= 40 else ""
+    return _LISTS[name][2](load, _time(now).date()) or ""
 
 
 def read_whole(load, name, now, before):
     today = _time(now).date()
     url, read, _ = _LISTS[name]
+    published = last_publication(load, name, now)
+    if not published:
+        return {"why": "INDEX"}
     text = _get(load, url)
     if text is None:
         return {"why": "FETCH"}
@@ -273,9 +321,6 @@ def read_whole(load, name, now, before):
         day, book, without = read(text)
     except _Layout:
         return {"why": "LAYOUT"}
-    published = last_publication(load, name, now)
-    if not published:
-        return {"why": "INDEX"}
     if day < _real_day(published[:10]) or (before and day < _real_day(before)):
         return {"why": "OLD"}
     if day > today + timedelta(days=1):
@@ -382,7 +427,7 @@ class Book:
     @staticmethod
     def _finish(d):
         if all(s["state"] in ("PAID", "RETURNED") for s in d.stages):
-            d.state, d.remembered, d.first_clear = "CLOSED", {}, None
+            d.state, d.remembered, d.first_clear, d.proposal = "CLOSED", {}, None, None
 
     # -- the deal
     def offer(self, who, now, owner, referee, ship, owner_company, manager_company, stages, end_date):
@@ -444,7 +489,9 @@ class Book:
             fits = (d is not None and d.state == "ACCEPTED" and _same(who) == d.charterer
                     and value == sum(s["amount"] for s in d.stages)
                     and _time(now).date() <= d.end and d.last_clear is not None
-                    and _time(now) - _time(d.last_clear) <= timedelta(seconds=DAY))
+                    and _time(now) - _time(d.last_clear) <= timedelta(seconds=DAY)
+                    and not any(n.lstrip("0") in one[ROLES[r]]
+                                for r, n in d.numbers.items() for one in self.lists.values()))
         except (TypeError, ValueError):
             fits = False
         if fits:

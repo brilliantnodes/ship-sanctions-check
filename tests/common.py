@@ -31,6 +31,8 @@ def firm_no(six):
 
 
 SHIP, SHIP2, OWNER, MANAGER, OWNER2, MANAGER2 = ship_no("907472"), ship_no("917618"), firm_no("204199"), firm_no("551234"), firm_no("600111"), firm_no("600222")
+# right for both kinds
+BOTH = next(n for n in (ship_no(str(k)) for k in range(907000, 908000)) if G.check_digit_ok(n, "company"))
 WEI = 10 ** 18
 
 
@@ -45,8 +47,8 @@ def filler(kind, k):
     return "IMO " + (ship_no if kind == "ship" else firm_no)(str(100000 + 7 * k))
 
 
-def us_list(*entries, date="12/30/2026", count=None, fill=10000, ships=800, firms=300):
-    body = "".join(entries) + (US_NUMBERED if (ships, firms) == (800, 300) else us_numbered(ships, firms))
+def us_list(*entries, date="12/30/2026", count=None, fill=15000, ships=1200, firms=400):
+    body = "".join(entries) + (US_NUMBERED if (ships, firms) == (1200, 400) else us_numbered(ships, firms))
     n = body.count("<sdnEntry>")
     body += "".join(us_entry(i, "Entity") for i in range(1, max(fill - n, 0) + 1))
     n = body.count("<sdnEntry>") if count is None else count
@@ -69,8 +71,8 @@ def uk_numbered(ships, firms):
     return "".join(uk_entry(f"SHP{k:04d}", [filler("ship", k)]) for k in range(ships)) + "".join(uk_entry(f"FRM{k:04d}", kind="Entity", other=[("OtherInformation", "IMO NUMBER: " + filler("company", k)[4:] + ".")]) for k in range(firms))
 
 
-def uk_list(*entries, date="30/12/2026", fill=3000, ships=350, firms=5):
-    body = "".join(entries) + (UK_NUMBERED if (ships, firms) == (350, 5) else uk_numbered(ships, firms))
+def uk_list(*entries, date="30/12/2026", fill=5000, ships=500, firms=8):
+    body = "".join(entries) + (UK_NUMBERED if (ships, firms) == (500, 8) else uk_numbered(ships, firms))
     body += "".join(uk_entry(f"FIL{i:04d}", kind="Entity") for i in range(1, fill - body.count("<Designation>") + 1))
     return f'<?xml version="1.0" encoding="utf-8"?>\n<Designations xmlns:xsd="http://www.w3.org/2001/XMLSchema">\n  <DateGenerated>{date}</DateGenerated>\n{body}</Designations>'
 
@@ -83,7 +85,7 @@ def uk_index(day="2026-12-30", **more):
     return json.dumps(dict({"base_path": "/government/publications/the-uk-sanctions-list", "public_updated_at": day + "T10:29:03+00:00", "withdrawn_notice": {}}, **more))
 
 
-US_NUMBERED, UK_NUMBERED = us_numbered(800, 300), uk_numbered(350, 5)
+US_NUMBERED, UK_NUMBERED = us_numbered(1200, 400), uk_numbered(500, 8)
 US0, UK0 = us_list(), uk_list()
 
 

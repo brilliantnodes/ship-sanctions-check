@@ -28,9 +28,10 @@ def test_every_way_of_writing_a_number(form):
 def test_only_the_same_number_of_the_same_kind():
     other = [SHIP + "0", "1" + SHIP, SHIP[:6], SHIP2]
     r = look(site(us=us_list(*(us_entry(900000 + i, ids=[(VRI, "IMO " + n), ("MMSI", SHIP)]) for i, n in enumerate(other)), us_entry(900100, "Entity", [("Tax ID No.", OWNER), ("Registration Number", "X IM0 " + OWNER)]),
-                             us_entry(900101, "Entity", [(IDN, "IMO " + SHIP)]), us_entry(900102, "Vessel", [(VRI, "IMO " + OWNER)]), us_entry(900103, "Aircraft", [(IDN, "IMO " + OWNER)]),
-                             us_entry(900104, "Individual", [("Tax ID", "OMI" + OWNER)]))))
+                             us_entry(900101, "Entity", [(IDN, "IMO " + BOTH)]), us_entry(900102, "Vessel", [(VRI, "IMO " + OWNER)]), us_entry(900103, "Aircraft", [(IDN, "IMO " + OWNER)]),
+                             us_entry(900104, "Individual", [("Tax ID", "OMI" + OWNER)]))), ship=SHIP)
     assert r["state"] == "CLEAR"
+    assert look(site(us=us_list(us_entry(900101, "Entity", [(IDN, "IMO " + BOTH)]))), ship=BOTH)["state"] == "CLEAR"                      # right for both kinds, in the entry of a company: a company number
     assert look(site(us=us_list(us_entry(900104, "Individual", [(IDN, "IMO " + MANAGER)]))))["hits"][0]["role"] == "MANAGER"
     assert look(site(uk=uk_list(uk_entry("RUS1", [SHIP]))))["state"] == "HIT" and look(site(us=us_list(us_entry(1, ids=[(VRI, SHIP)]))))["state"] == "HIT"       # printed without the word IMO
 
@@ -111,10 +112,10 @@ def test_digits_in_groups():
 
 def test_a_list_whose_number_field_has_a_new_name_is_never_clear():
     """All entries are there, but no number can be read: that is not a clear list."""
-    assert look(site(us=US0.replace("idNumber>", "number>")))["why"] == {"US": "LAYOUT"} and look(site(uk=uk_list(firms=4)))["why"] == {"UK": "LAYOUT"}
+    assert look(site(us=US0.replace("<idNumber>IMO ", "<number>").replace("idNumber>", "number>")))["why"] == {"US": "LAYOUT"} and look(site(uk=uk_list(firms=7)))["why"] == {"UK": "LAYOUT"}
     some = lambda k: uk_list(*(uk_entry(f"NON{i}") for i in range(k)))
-    assert look(site(uk=some(18)))["why"] == {} and look(site(uk=some(19)))["why"] == {"UK": "LAYOUT"}                          # more than 1 ship in 20 without a number (350 have one)
-    assert look(site(us=us_list(firms=299)))["why"] == {"US": "LAYOUT"} and look(site(us=us_list(ships=799)))["why"] == {"US": "LAYOUT"} and look(site(uk=uk_list(ships=349)))["why"] == {"UK": "LAYOUT"}
+    assert look(site(uk=some(26)))["why"] == {} and look(site(uk=some(27)))["why"] == {"UK": "LAYOUT"}                          # more than 1 ship in 20 without a number (500 have one)
+    assert look(site(us=us_list(firms=399)))["why"] == {"US": "LAYOUT"} and look(site(us=us_list(ships=1199)))["why"] == {"US": "LAYOUT"} and look(site(uk=uk_list(ships=499)))["why"] == {"UK": "LAYOUT"}
 
 
 def test_company_numbers_of_the_uk_list():
@@ -122,7 +123,7 @@ def test_company_numbers_of_the_uk_list():
     for tag, v in (("BusinessRegistrationNumber", "{n} (IMO COMPANY NUMBER)"), ("OtherInformation", "Listed in 2018. IMO NUMBER: {n}. Flag unknown."), ("OtherInformation", "(IMO) NUMBER: {n}."), ("IMONumber", "{n}")):
         r = look(site(uk=uk_list(uk_entry("RUS3703", kind="Entity", other=[(tag, v.format(n=MANAGER))]))))
         assert [(h["role"], h["list"], h["entry"]) for h in r["hits"]] == [("MANAGER", "UK", "RUS3703")], v
-    for kind, tag, v in (("Entity", "PhoneNumber", MANAGER), ("Entity", "UKStatementofReasons", "IMO " + MANAGER), ("Ship", "OtherInformation", "IMO " + MANAGER), ("Entity", "OtherInformation", "MAXIMO " + MANAGER)):
+    for kind, tag, v in (("Entity", "PhoneNumber", MANAGER), ("Ship", "OtherInformation", "IMO " + MANAGER), ("Entity", "OtherInformation", "MAXIMO " + MANAGER)):
         assert look(site(uk=uk_list(uk_entry("RUS3703", [SHIP2] if kind == "Ship" else [], kind, [(tag, v)]))))["state"] == "CLEAR", (kind, tag)
 
 
@@ -135,3 +136,30 @@ def test_forms_of_the_first_live_attack(form):
 def test_the_type_of_a_number_can_say_imo_and_a_web_address_is_no_number():
     assert look(site(us=us_list(us_entry(1, "Entity", [("IMO Company Number", OWNER)]))))["state"] == "HIT"
     assert look(site(us=us_list(us_entry(1, "Entity", [("Website", "www.imo-lines1.example")]), us_entry(2, "Individual", [("Tax ID", "AIMO" + OWNER)]))))["state"] == "CLEAR"
+
+
+@pytest.mark.parametrize("tag, v", [("UKStatementofReasons", "It runs ships. VesselIMO: {n}."), ("CompanyIMONumber", "{n}"), ("imoNumber", "{n}"), ("OtherInformation", "Company&#10;IMO<br/>\n   {n}"), ("OtherInformation", "SHIPOWNERIMO {n}"),
+                                    ("OtherInformation", "I.M.O. {n}"), ("OtherInformation", "IMO <b>{n}</b>"), ("OtherInformation", "{a}<!-- x -->{b} IMO"), ("OtherInformation", "IMO {a}&nbsp;{b}")])
+def test_forms_of_the_second_live_attack(tag, v):
+    f = lambda n: v.format(n=n, a=n[:3], b=n[3:])
+    for number, role in ((OWNER, "OWNER"), (SHIP, "SHIP")):                                                # a ship that the entry of a listed company names counts too
+        assert [h["role"] for h in look(site(uk=uk_list(uk_entry("RUS3703", kind="Entity", other=[(tag, f(number))]))))["hits"]] == [role]
+        us = us_entry("7", "Entity").replace("    <programList>", f"    <{tag}>{f(number)}</{tag}>\r\n    <programList>", 1)
+        assert [h["role"] for h in look(site(us=us_list(us)))["hits"]] == [role]
+    assert [h["role"] for h in look(site(us=us_list(us_entry(1, ids=[("Vessel  registration\nIDENTIFICATION", SHIP)]))))["hits"]] == ["SHIP"]
+
+
+def test_a_story_about_a_listed_ship_can_name_other_ships():
+    assert look(site(uk=uk_list(uk_entry("RUS1", [SHIP2], other=[("UKStatementofReasons", "It met the ship IMO " + SHIP)]))))["state"] == "CLEAR"
+
+
+def test_what_is_listed_with_a_wrong_check_digit():
+    bad = SHIP[:6] + str((int(SHIP[6]) + 1) % 10)
+    assert look(site(uk=uk_list(uk_entry("RUS1", [bad]))))["without_number"]["UK"] == 1 and not G.check_digit_ok("0" + SHIP[:6], "ship")
+
+
+def test_the_page_is_read_before_the_file():
+    """A publication between the two is then noticed at the next check."""
+    seen, s = [], site()
+    G.read_whole(lambda u: seen.append(u) or s[u], "UK", "2026-12-31T10:00:00Z", "")
+    assert seen == [G.UK_INDEX, G.UK_LIST]

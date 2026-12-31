@@ -45,7 +45,7 @@ def lower(monkeypatch):
 
 FORMS = ["IMO {n}", "IMO{n}", "{n}", " {n} ", "{n} ", "imo no. {n}", "IMO 9000001 / {n}", "IMO No. 2: {n}", "IMO {n}A", "IMO {n}0", "IMO 1{n}", "XIMO {n}", "IMOS {n}", "IMO" + " " * 30 + "{n}", "ＩＭＯ　{n}", "&#73;MO {n}", "&amp;#73;MO {n}",
          "IMO&nbsp;{n}", "ımo {n}", "ІМО {n}", "{n} IMO", "MMSI {n}", "unknown", "", "IMO", "IMO {a} {b}", "IMO: {n}; IMO: 9000001", "<![CDATA[{n}]]>", "<![CDATA[IMO {n}]]>", "IMO\n{n}", "X1IMO {n}", "IMO-{n}", "IMO {n}.0", "N/A {n}", "{a}  {b}", "IMO {a} - {b}", "IMO {a}    {b}",
-         "IMO 1 {a} {b}", "IMO {a}x{b}", "IMO {a}/{b}", "IMO {a}\u2013{b}", "2017. IMO NUMBER: {n}.", "{n} (IMO COMPANY NUMBER)", "MAXIMO {n}", "INN 77123456, IMO: {n}", "IMO {n}<br/>", "a<b IMO {n}", "0{n} IMO", "IMO 00{n}", "IMO 0000000", "IMO \u0669{n}"]
+         "IMO 1 {a} {b}", "IMO {a}x{b}", "IMO {a}/{b}", "IMO {a}\u2013{b}", "2017. IMO NUMBER: {n}.", "{n} (IMO COMPANY NUMBER)", "MAXIMO {n}", "INN 77123456, IMO: {n}", "IMO {n}<br/>", "a<b IMO {n}", "0{n} IMO", "IMO 00{n}", "IMO 0000000", "IMO \u0669{n}", "VesselIMO: {n}", "SHIPOWNERIMO {n}", "I.M.O. {n}", "MAXI.M.O {n}", "IMO <b>{n}</b>", "IMO <x>{n}</x>", "{a}<!-- IMO -->{b} IMO", "IMO {a}&nbsp;{b}", "COMPANY\n  IMO<br/>\t{n}", "IMO <x></x>{n}", "7,000,000 IMO"]
 
 
 def test_readings(monkeypatch):
@@ -53,14 +53,14 @@ def test_readings(monkeypatch):
     rnd, n = random.Random(int(os.environ.get("SEED", 1))), 0
     states = {}
     for i in range(ROUNDS * 25):
-        num = lambda: rnd.choice([SHIP, OWNER, MANAGER, SHIP2, "0" + SHIP, SHIP[:6], "0000000"])
+        num = lambda: rnd.choice([SHIP, BOTH, SHIP, OWNER, MANAGER, SHIP2, "0" + SHIP, SHIP[:6], "0000000"])
 
         def text():
             v = num()
             return rnd.choice(FORMS).format(n=v, a=v[:3], b=v[3:])
-        types = [VRI, VRI, IDN, "Company Number", "MMSI", VRI + " ", "", "IMO Company Number", "TIMOR ID"]
+        types = [VRI, VRI, IDN, "Company Number", "MMSI", VRI + " ", "", "IMO Company Number", "TIMOR ID", "VESSEL  Registration\nIdentification", "CompanyIMO"]
         us = [us_entry(900000 + k, rnd.choice(["Vessel", "Entity", "Individual", "Aircraft", "Vessel"]), [(rnd.choice(types), text()) for _ in range(rnd.randrange(3))]) for k in range(rnd.randrange(3))]
-        uk = [uk_entry(f"RUS{k}", [text() for _ in range(rnd.randrange(3))], rnd.choice(["Ship", "Ship", "Entity", "Individual"]), [(rnd.choice(["OtherInformation", "BusinessRegistrationNumber", "UKStatementofReasons", "PhoneNumber"]), text()) for _ in range(rnd.randrange(3))]) for k in range(rnd.randrange(3))]
+        uk = [uk_entry(f"RUS{k}", [text() for _ in range(rnd.randrange(3))], rnd.choice(["Ship", "Ship", "Entity", "Individual"]), [(rnd.choice(["OtherInformation", "BusinessRegistrationNumber", "UKStatementofReasons", "PhoneNumber", "CompanyIMONumber", "vesselImo"]), text()) for _ in range(rnd.randrange(3))]) for k in range(rnd.randrange(3))]
         if us and rnd.random() < .3:
             us[0] = us[0].replace("    <programList>", f"    <remarks>{text()}</remarks>\r\n    <programList>", 1)
         if rnd.random() < .3:                                                          # tags with attributes, empty or missing tags
@@ -84,7 +84,7 @@ def test_readings(monkeypatch):
             s[G.US_INDEX + "2026/12"] = (rnd.choice([200, 200, 404]), rnd.choice(["{}", "[{}]", "null", "x", '[{"datePublished":"2026-13-01T"}]', "[1]", '[{"datePublished":null}]']))
         if hurt == 4:
             s[G.UK_INDEX] = (200, rnd.choice(["{}", "[]", "x", uk_index(withdrawn_notice={"explanation": "gone"}), uk_index(base_path="/x"), uk_index("2026-02-30"), uk_index(withdrawn_notice=None)]))
-        wanted = [["SHIP", "ship", rnd.choice([SHIP, SHIP2])], ["OWNER", "company", OWNER], ["MANAGER", "company", rnd.choice([MANAGER, OWNER])]]
+        wanted = [["SHIP", "ship", rnd.choice([SHIP, SHIP2, BOTH])], ["OWNER", "company", OWNER], ["MANAGER", "company", rnd.choice([MANAGER, OWNER])]]
         now = rnd.choice(["2026-12-31T23:59:59Z", "2027-01-01T00:00:00Z", "2027-01-02T10:00:00Z", "2026-12-30T00:00:00Z"][:3 if good else 4])
         newest = {} if good else rnd.choice([{}, {}, {"US": "2026-12-30"}, {"UK": "2027-01-01"}])
         try:
@@ -101,7 +101,8 @@ def test_deals(direct_vm, direct_deploy, direct_owner, direct_alice, direct_bob,
     """The lists are given as small lists here (the least numbers of entries are lowered in both programs), so that many voyages can be tried."""
     total, seen = 0, {}
     lower(monkeypatch)
-    src = Path(CONTRACT).read_text().replace("US_LEAST = 10000 ", f"US_LEAST = {SMALL} ").replace("UK_LEAST = 3000 ", f"UK_LEAST = {SMALL} ").replace("= 800, 300, 350, 5 ", "= 2, 2, 2, 2 ")
+    src = Path(CONTRACT).read_text().replace("US_LEAST, UK_LEAST = 15000, 5000 ", f"US_LEAST, UK_LEAST = {SMALL}, {SMALL} ").replace("= 1200, 400, 500, 8 ", "= 2, 2, 2, 2 ")
+    assert "= 2, 2, 2, 2 " in src and "15000, 5000" not in src
     path = Path(f"/tmp/ssc_small_{os.getpid()}.py")
     path.write_text(src)
     parties = {"charterer": direct_owner, "owner": direct_alice, "referee": direct_bob, "stranger": direct_charlie}

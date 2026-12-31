@@ -4,9 +4,9 @@
 
 Brilliant Nodes, December 2026. Research only: not legal advice and not a full sanctions check. Test GEN only.
 
-A charterer locks the price of a voyage in 2 to 6 stages. Once a day somebody asks the contract to read the two lists: every validator loads the whole
+A charterer locks the price of a voyage in 2 to 6 stages. Once a day somebody asks the contract to read the two lists: every validator that votes loads the whole
 sanctions list of the US Treasury or of the United Kingdom itself, and the official ship and company numbers on it are stored. Before every payment
-each validator asks both governments whether these are still their latest lists, and code looks for three numbers in them: the ship's IMO number and
+each of them asks both governments whether these are still their latest lists, and code looks for three numbers in them: the ship's IMO number and
 the IMO company numbers of the owner and the manager. Checking and paying are one step. One number on one list freezes everything that is not paid
 yet. No model is asked and no name is compared. The exact rules are in spec/rules.md, the short ones in get_rules().
 """
@@ -24,9 +24,8 @@ US_LIST = US_HOST + "api/PublicationPreview/exports/SDN.XML"
 US_INDEX = US_HOST + "changes/history/"
 UK_LIST = "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
 UK_INDEX = "https://www.gov.uk/api/content/government/publications/the-uk-sanctions-list"
-US_LEAST = 10000            # a US list with fewer entries is not taken for the whole list (19,635 on 18 December 2026)
-UK_LEAST = 3000             # the same for the UK list (6,478 on 30 December 2026)
-US_SHIPS, US_FIRMS, UK_SHIPS, UK_FIRMS = 800, 300, 350, 5    # so many different ship and company numbers must be found at least (1,541, 594, 693 and 16 in December 2026)
+US_LEAST, UK_LEAST = 15000, 5000            # a list with fewer entries is not taken for the whole list (19,635 and 6,478 in December 2026)
+US_SHIPS, US_FIRMS, UK_SHIPS, UK_FIRMS = 1200, 400, 500, 8    # so many entries of ships and of companies must have a number at least (1,543, about 590, 693 and 16 in December 2026)
 DAY = 86400                 # a list that was read this long ago must be read again before it can decide anything
 WAIT = 86400                # seconds between the two clear checks that end a freeze
 FRESH = 86400               # how old the clear check may be when the money is locked
@@ -41,8 +40,8 @@ MAX_NAME = 60
 SHIP_WEIGHTS = (7, 6, 5, 4, 3, 2)
 COMPANY_WEIGHTS = (8, 6, 4, 2, 9, 7)
 KINDS = {"SHIP": "ship", "OWNER": "company", "MANAGER": "company"}
-SHIP_ID = "Vessel Registration Identification"
-REASONS = "UKStatementofReasons"      # a story, often with the numbers of other ships
+SHIP_ID = "VESSEL REGISTRATION IDENTIFICATION"
+REASONS = "UKStatementofReasons"      # a story; in the entry of a ship it can name other ships
 US_TYPES = ("Individual", "Entity", "Vessel", "Aircraft")
 UK_TYPES = ("Individual", "Entity", "Ship")
 WHY_NOT = {
@@ -60,15 +59,16 @@ WHY_NOT = {
 
 
 def check_digit_ok(number, kind: str) -> bool:
-    """Seven plain digits whose last one is the check digit of an IMO ship number, or of an IMO company number."""
-    if not isinstance(number, str) or not re.fullmatch(r"[0-9]{7}", number) or number == "0000000":
+    """Seven plain digits whose last one is the check digit of an IMO ship number, or of an IMO company number. No ship number begins with 0."""
+    if not isinstance(number, str) or not re.fullmatch(r"[0-9]{7}", number) or number == "0000000" or kind == "ship" and number[0] == "0":
         return False
     total = sum(int(d) * w for d, w in zip(number, SHIP_WEIGHTS if kind == "ship" else COMPANY_WEIGHTS))
     return int(number[6]) == (total % 10 if kind == "ship" else (11 - total % 11) % 10)
 
 
 def plain(text: str) -> str:
-    return unicodedata.normalize("NFKC", html.unescape(text)).upper().strip()
+    """Signs resolved, capitals, and every row of white space as one space."""
+    return " ".join(unicodedata.normalize("NFKC", html.unescape(text)).upper().split())
 
 
 def bare(digits: str) -> str:
@@ -92,20 +92,49 @@ def numbers_in(text: str) -> list:
 
 
 def says_imo(text: str) -> bool:
-    """The letters IMO with no letter directly before them, in a text in its plain form."""
-    return re.search(r"(?<![A-Z])IMO", text) is not None
+    """The letters IMO (or I.M.O) in a text in its plain form, with no letter directly before them except these words (VesselIMO)."""
+    return re.search(r"(?<![A-Z])(?:VESSEL|SHIP|COMPANY|OWNER|MANAGER|OPERATOR)*(?:IMO|I\.M\.O)", text) is not None
 
 
 def marked(text: str) -> list:
     """The numbers of a field, if the field says that it is about IMO numbers."""
-    if "MO" not in text.upper() and "&" not in text and text.isascii():
+    if "MO" not in text.upper() and "M.O" not in text.upper() and "&" not in text and text.isascii():
         return []
     t = plain(text)
     return numbers_in(t) if says_imo(t) else []
 
 
+def field_numbers(tag: str, text: str) -> list:
+    """The numbers of a field whose name has the letters imo, or whose text says so."""
+    return numbers_in(plain(text)) if "imo" in tag.lower() else marked(text)
+
+
 def inside(tag: str, text: str) -> list:
     return re.findall(rf"<{tag}(?:\s[^>]*)?(?<!/)>(.*?)</{tag}>", text, re.S)
+
+
+def right(numbers: list, kind: str) -> list:
+    """Those with the right check digit. A number whose zeros at the front are lost is still right."""
+    return [n for n in numbers if check_digit_ok(n.zfill(7), kind)]
+
+
+def of_entry(numbers: list, is_ship: bool) -> tuple:
+    """(ship numbers, company numbers) of one entry. The entry of a ship gives ship numbers only. In the entry of a company or a person a number that is right as a
+    company number is one, and a number that is right only as a ship number is a ship that the entry names."""
+    firms = [] if is_ship else right(numbers, "company")
+    return [n for n in right(numbers, "ship") if n not in firms], firms
+
+
+def whole_lines(entry: str) -> str:
+    """An entry in which every note (<!-- -->), every tag that only shapes a text (<b>) and every empty tag (<x/> or <x></x>) is a space, so that none of them cuts a text in two."""
+    if "<!--" in entry:
+        entry = re.sub(r"<!--.*?-->", " ", entry, flags=re.S)
+    entry = re.sub(r"</?(?:a|b|br|div|em|font|i|li|p|span|strong|u|ul)(?:\s[^<>]*)?/?>", " ", entry, flags=re.I)
+    return re.sub(r"<([A-Za-z_][\w:.-]*)(?:\s[^<>]*)?(?:/>|(?<!/)></\1>)", " ", entry)
+
+
+def no_tags(text: str) -> str:
+    return re.sub(r"</?[A-Za-z_][^<>]*>", " ", text)
 
 
 def fields(text: str) -> list:
@@ -181,19 +210,23 @@ def read_us(text: str):
     date, blocks = f"{day[3]}-{day[1]}-{day[2]}", re.findall(r"<sdnEntry>(.*?)</sdnEntry>", text, re.S)
     if day_of(date) < 0 or not len(blocks) == int(count) == text.count("<sdnEntry") >= US_LEAST:
         return None
-    book, without, ships = {"ship": {}, "company": {}}, 0, 0
-    for b in blocks:
+    book, without, ships, firms = {"ship": {}, "company": {}}, 0, 0, 0
+    for b in map(whole_lines, blocks):
         uid, kind = re.search(r"<uid>([^<]*)</uid>", b), only(r"<sdnType>([^<]*)</sdnType>", b)
         if not uid or not re.fullmatch(r"[0-9]+", uid[1]) or kind not in US_TYPES:
             return None
-        ids = [(" ".join(inside("idType", x)), v) for x in inside("id", b) for v in inside("idNumber", x)]
+        if kind == "Aircraft":
+            continue
+        numbers = [n for x in inside("id", b) for t in map(no_tags, inside("idType", x) or [""]) for v in map(no_tags, inside("idNumber", x))
+                   for n in (numbers_in(plain(v)) if kind == "Vessel" and plain(t) == SHIP_ID else marked(t + ":" + v))]
+        numbers += [n for tag, v in fields(b) for n in field_numbers(tag, v)]
+        found = of_entry(numbers, kind == "Vessel")
+        put(book, "ship", found[0], uid[1])
+        put(book, "company", found[1], uid[1])
+        firms += bool(found[1])
         if kind == "Vessel":
-            numbers = [n for t, v in ids for n in (numbers_in(plain(v)) if t == SHIP_ID else marked(t + ":" + v))] + [n for v in inside("remarks", b) for n in marked(v)]
-            put(book, "ship", numbers, uid[1])
-            without, ships = without + (not numbers), ships + 1
-        elif kind != "Aircraft":
-            put(book, "company", [n for v in [t + ":" + v for t, v in ids] + inside("remarks", b) for n in marked(v)], uid[1])
-    return (date, book, without) if without * 20 <= ships and len(book["ship"]) >= US_SHIPS and len(book["company"]) >= US_FIRMS else None
+            ships, without = ships + 1, without + (not found[0])
+    return (date, book, without) if without * 20 <= ships and ships - without >= US_SHIPS and firms >= US_FIRMS else None
 
 
 def read_uk(text: str):
@@ -204,20 +237,19 @@ def read_uk(text: str):
     date, blocks = f"{day[3]}-{day[2]}-{day[1]}", re.findall(r"<Designation>(.*?)</Designation>", text, re.S)
     if day_of(date) < 0 or not len(blocks) == len(re.findall(r"<Designation[\s>]", text)) >= UK_LEAST:
         return None
-    book, without, ships = {"ship": {}, "company": {}}, 0, 0
-    for b in blocks:
+    book, without, ships, firms = {"ship": {}, "company": {}}, 0, 0, 0
+    for b in map(whole_lines, blocks):
         uid, kind = only(r"<UniqueID>([^<]*)</UniqueID>", b), only(r"<IndividualEntityShip>([^<]*)</IndividualEntityShip>", b)
         if not uid or kind not in UK_TYPES:
             return None
-        texts = [v for tag, v in fields(b) if tag not in ("IMONumber", REASONS)]
-        own, more = [n for v in inside("IMONumber", b) for n in numbers_in(plain(v))], [n for v in texts for n in marked(v)]
+        found = of_entry([n for tag, v in fields(b) if kind != "Ship" or tag != REASONS for n in field_numbers(tag, v)], kind == "Ship")
+        own = right([n for tag, v in fields(b) if tag == "IMONumber" for n in numbers_in(plain(v))], "ship")                         # the field for ship numbers, in any entry
+        put(book, "ship", found[0] + own, plain(uid))
+        put(book, "company", found[1], plain(uid))
+        firms += bool(found[1])
         if kind == "Ship":
-            put(book, "ship", own + more, plain(uid))
-            without, ships = without + (not own + more), ships + 1
-        else:
-            put(book, "ship", own, plain(uid))
-            put(book, "company", own + more, plain(uid))
-    return (date, book, without) if without * 20 <= ships and len(book["ship"]) >= UK_SHIPS and len(book["company"]) >= UK_FIRMS else None
+            ships, without = ships + 1, without + (not found[0] + own)
+    return (date, book, without) if without * 20 <= ships and ships - without >= UK_SHIPS and firms >= UK_FIRMS else None
 
 
 def last_us(load, today: str) -> str:
@@ -258,13 +290,11 @@ def read_whole(load, name: str, now: str, before: str) -> dict:
     """Load one whole list. before: the date of the list that the contract has. The result is {"why": reason} or the list: its date, the time of the last
     publication, how many ships had no number, and the entries of every ship and company number."""
     address, reader, last = LISTS[name]
-    status, text = load(address)
+    published = last(load, now[:10])                                                       # first, so that a publication during the reading is noticed at the next check
+    status, text = load(address) if published else (0, "")
     got = reader(text) if status == 200 else None
     if not got:
-        return {"why": "FETCH" if status != 200 else "LAYOUT"}
-    published = last(load, now[:10])
-    if not published:
-        return {"why": "INDEX"}
+        return {"why": "INDEX" if not published else "FETCH" if status != 200 else "LAYOUT"}
     if got[0] < published[:10] or got[0] < before:
         return {"why": "OLD"}
     if day_of(got[0]) > day_of(now[:10]) + 1:
@@ -456,6 +486,14 @@ class ShipSanctionsCheck(gl.Contract):
         d["last_check"] = r["id"]
         return r
 
+    def _known_hit(self, d: dict) -> bool:
+        """Is a number on a stored list, whether this list still counts or not?"""
+        for k in LISTS:
+            b = json.loads(self.lists[k]) if k in self.lists else {"ship": {}, "company": {}}
+            if any(bare(number) in b[kind] for _role, kind, number in self._wanted(d)):
+                return True
+        return False
+
     def _freeze(self, d: dict, r: dict, hits: list) -> None:
         """Freeze the deal, or note new hits in a freeze. seen: for each kind of number, number and list, the date of the newest list that had it."""
         f = d["freeze"] or {"check": r["id"], "at": r["at"], "seen": {}, "clear": None}
@@ -540,7 +578,8 @@ class ShipSanctionsCheck(gl.Contract):
                else f"this deal is {d['state']}; money is locked while it is ACCEPTED" if d["state"] != "ACCEPTED"
                else "the end date has passed" if self._seconds() >= self._end(d["end_date"])
                else "ask for a check first: the last clear one must not be older than 24 hours" if not d["clear_at"] or self._seconds() - seconds_of(d["clear_at"]) > FRESH
-               else f"send exactly {d['total']}" if value != int(d["total"]) else "")
+               else f"send exactly {d['total']}" if value != int(d["total"])
+               else "one of the three numbers is on a list that the contract has read; ask for a check" if self._known_hit(d) else "")
         if why:
             self._credit(me, value)
             return {"ok": False, "deal": deal, "credited_back": str(value), "why": why}
@@ -589,6 +628,7 @@ class ShipSanctionsCheck(gl.Contract):
             self._unlock(d, s, "PAID", d["owner"])
             if not self._unpaid(d):
                 d["state"], d["closed_how"] = "CLOSED", "every stage has ended"
+                d["proposal"] = None
         self._save(d)
         return self._answer(d, r, stage=stage, stage_state=s["state"])
 
@@ -782,6 +822,6 @@ class ShipSanctionsCheck(gl.Contract):
             "clear": "both lists count, and none of the three numbers is on either. It does not say that the ship is allowed.",
             "hit": "a number is on a list that counts, whatever the other list does",
             "counts": "the contract has read the whole list less than 24 hours ago, and the government's own page still gives the same time of the last publication",
-            "numbers": "exactly the same IMO number; leading zeros do not count. Ship numbers are looked for in the number fields of the listed ships. Company numbers are looked for in the entries of companies and persons on both lists, in fields that have the letters IMO. The exact rules are in spec/rules.md.",
+            "numbers": "exactly the same IMO number; leading zeros do not count. They are looked for in the fields of the listed ships, companies and persons that are for IMO numbers or have the letters IMO. The exact rules are in spec/rules.md.",
             "not_covered": "ships and companies that are listed without a number, companies that belong to a listed party without being listed, other lists, and whether these companies really own or manage the ship",
             "why_not": WHY_NOT, "seconds": {"list_can_be_used": DAY, "between_two_clear_checks": WAIT, "clear_check_before_lock": FRESH, "charterer_silent": SILENCE, "undecided_after_end": AFTER_END, "freeze_before_close": GRACE, "unpaid_after_end": LAST}}

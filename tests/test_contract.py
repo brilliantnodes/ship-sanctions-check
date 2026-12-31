@@ -415,3 +415,26 @@ def test_money_never_stays_for_good(desk):
     refused(lambda: desk.as_("stranger", "close", n), "nothing can go back")
     desk.at("2028-01-05T00:00:00Z")
     assert desk.as_("stranger", "close", n) == {"deal": n, "state": "CLOSED", "returned": str(2 * WEI)}
+
+
+def test_money_is_not_locked_on_a_number_that_the_contract_knows_to_be_listed(desk):
+    """The second live attack: listed after the clear check, the list was read again, and the money was still taken."""
+    n = desk.accepted()
+    desk.web()
+    assert desk.as_("stranger", "check", n)["result"] == "CLEAR"
+    desk.web(uk=uk_list(uk_entry("RUS1", [SHIP])))
+    desk.read("UK")
+    r = desk.as_("charterer", "lock", n, value=10 * WEI)
+    assert r["ok"] is False and "list" in r["why"] and desk.c.credit_of(addr(desk.charterer)) == str(10 * WEI) and desk.c.get_deal(n)["state"] == "ACCEPTED"
+    desk.web()
+    assert desk.as_("stranger", "check", n)["result"] == "CLEAR" and desk.as_("charterer", "lock", n, value=10 * WEI)["ok"] is True
+
+
+def test_the_last_payment_ends_an_open_proposal(desk):
+    n = desk.active(stages=(("one", 1), ("two", 2)))
+    desk.as_("owner", "propose", n, "END_DATE", "2027-02-20")
+    for i in (1, 2):
+        desk.done(n, i)
+        desk.as_("stranger", "pay", n, i)
+    d = desk.c.get_deal(n)
+    assert (d["state"], d["proposal"]) == ("CLOSED", None)

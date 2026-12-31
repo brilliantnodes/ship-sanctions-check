@@ -19,22 +19,23 @@ A deal has three numbers: SHIP (a ship number), OWNER and MANAGER (company numbe
 | Whole file ends with (white space after it does not count) | `</sdnList>` | `</Designations>` |
 | Date, once in the first 5,000 characters | `<Publish_Date>` month/day/year, 2+2+4 digits | `<DateGenerated>` day/month/year, 2+2+4 digits |
 | One entry | `<sdnEntry>` ... `</sdnEntry>` | `<Designation>` ... `</Designation>` |
-| Number of entries | equal to the one `<Record_Count>` in the first 5,000 characters, and at least 10,000 | every opened entry is also closed, and at least 3,000 |
+| Number of entries | at least 10,000, equal to the one `<Record_Count>` in the first 5,000 characters, and as many opened (also with attributes) as read | at least 3,000, and as many opened (also with attributes) as read |
 | Name of an entry | its first `<uid>`, digits only | its one `<UniqueID>` |
+| Numbers that can be read | at least 800 different ship numbers and 300 different company numbers | at least 350 different ship numbers |
 | Kind of an entry | its one `<sdnType>`: Individual, Entity, Vessel or Aircraft | its one `<IndividualEntityShip>`: Individual, Entity or Ship |
 
 The date must be a real date. A file that breaks any line of this table has the reason LAYOUT. A file that does not come with status 200 has the reason FETCH.
 
-A tag is written exactly as shown, except `id`, `idType`, `idNumber` and `IMONumber`, which may also carry attributes. A list with other tags or missing ones inside an entry is not refused for that; the entry then simply has no number.
+Tags are written exactly as shown. Only `id`, `idType`, `idNumber` and `IMONumber` may also carry attributes; if one of these four is missing, empty or not closed, it just gives no number.
 
-**Numbers in the US list.** Every `<idNumber>` inside an `<id>` of an entry is used.
-- In a Vessel entry, the numbers printed after the word IMO are ship numbers. If the text does not have the word IMO, the idType is exactly `Vessel Registration Identification`, and the text is digits only (white space at the ends does not count), it is a ship number too.
-- In an Individual or Entity entry, the numbers printed after the word IMO are company numbers, whatever the idType says.
+**Reading a number field.** XML signs such as `&amp;` are resolved once, then the text is taken in Unicode's compatibility form (NFKC) and in capitals. Its numbers are every unbroken row of digits 0-9, and also, if there is more than one row, all its digits joined. `IMO 9000001 / 9000013` gives 9000001, 9000013 and 90000019000013. `IMO 900 0001` gives 900, 0001 and 9000001.
+
+**Numbers in the US list.** Every `<idNumber>` inside an `<id>` of an entry is looked at.
+- In a Vessel entry, a field with the letters IMO anywhere in it gives ship numbers. A field without them gives one only if an idType of the same `<id>` is exactly `Vessel Registration Identification` and the field is one row of digits (white space at the ends does not count).
+- In an Individual or Entity entry, a field with the letters IMO anywhere in it gives company numbers, whatever the idType says.
 - Aircraft entries are not used.
 
-**Numbers in the UK list.** In every entry, every row of digits in an `<IMONumber>` is a ship number. The UK list prints no company numbers, so the owner and the manager can only be found on the US list.
-
-**"Printed after the word IMO"** means: read the text with XML signs such as `&amp;` resolved once, in Unicode's compatibility form (NFKC), in capitals. The word IMO has no letter A-Z or digit directly before it and no letter A-Z directly after it. After the first such word, **every** unbroken row of digits 0-9 up to the end of the text is a number, whatever stands between, before or after the rows. `IMO 9000001 / 9000013` gives two numbers. `IMO No. 2: 9000013` gives 2 and 9000013.
+**Numbers in the UK list.** In every entry, every `<IMONumber>` gives ship numbers. The UK list prints no company numbers, so the owner and the manager can only be found on the US list.
 
 **Same number** means: the same digits once zeros at the front are left out. Nothing else counts as the same: no part of a longer number, no other kind (a company number never fits a ship and the other way round).
 
@@ -116,9 +117,17 @@ END_DATE changes at once and the proposal is gone; a noted first clear check sta
 - A deal is CLOSED as soon as every stage is PAID or RETURNED.
 - **give_back** (owner) while ACTIVE or FROZEN: every unpaid stage goes back to the charterer.
 - **close** (anyone) after the end date has passed:
-  - FROZEN: every unpaid stage goes back to the charterer, also a DONE one, but not before 1,209,600 seconds (14 days) after the freeze began.
+  - FROZEN: every unpaid stage goes back to the charterer, also a DONE one, but not before 2,592,000 seconds (30 days) after the freeze began.
   - ACTIVE: stages that are not DONE go back. It is refused while a stage is CLAIMED or DISPUTED, until 2,592,000 seconds after the end date has passed; from then on such a stage counts as not done. A DONE stage stays, the deal stays ACTIVE, and the stage can still be paid. If there is nothing to give back it is refused.
-  - 31,536,000 seconds (365 days) or more after the end date has passed, ACTIVE or FROZEN: everything unpaid goes back to the charterer. So money is never held for good, even if a list can never be read again.
+  - 31,536,000 seconds (365 days) or more after the end date has passed, ACTIVE or FROZEN, whatever the lines above say: everything unpaid goes back to the charterer. So money is never held for good, even if a list can never be read again.
 - **withdraw** (anyone with a credit): sends out the whole credit.
 
 Money received = withdrawn + credited + held in deals, always.
+
+## 10. What these rules leave open, on purpose
+
+- If both sides agree on another ship or manager during a freeze, that number decides from then on. The contract can not know whether the replacement is real.
+- Only the readings that somebody asks for exist. A number that was listed and removed between two readings is not seen.
+- Dates are compared by day. If a list is published twice on one day, the contract can not tell the first file from the second.
+- If a government changes its page or index without a new list file, or dates its file a day earlier, the list counts as OLD and nothing is paid until the next publication.
+- Silence helps the charterer: a stage that nobody has decided 30 days after the end date goes back. A referee's No after the end date can not be followed by a new claim.

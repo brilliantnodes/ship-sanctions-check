@@ -241,9 +241,9 @@ def test_still_frozen_at_the_end_gives_everything_back(desk):
     desk.web(us=HIT_OWNER)
     desk.as_("stranger", "pay", n, 2)
     refused(lambda: desk.as_("charterer", "close", n), "after that day")
-    desk.at("2027-01-14T09:59:59Z")
-    refused(lambda: desk.as_("charterer", "close", n), "14 days")
-    desk.at("2027-01-14T10:00:00Z")
+    desk.at("2027-01-30T09:59:59Z")
+    refused(lambda: desk.as_("charterer", "close", n), "30 days")
+    desk.at("2027-01-30T10:00:00Z")
     r = desk.as_("charterer", "close", n)
     assert (r["state"], r["returned"], desk.stages(n)) == ("CLOSED", str(8 * WEI), ["PAID", "RETURNED", "RETURNED"])
     for fn, a in (("pay", (2,)), ("check", ()), ("claim", (3,)), ("give_back", ()), ("close", ()), ("propose", ("SHIP", SHIP2))):

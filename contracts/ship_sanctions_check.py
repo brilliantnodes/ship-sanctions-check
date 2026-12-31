@@ -25,10 +25,11 @@ UK_LIST = "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.xml"
 UK_INDEX = "https://www.gov.uk/api/content/government/publications/the-uk-sanctions-list"
 US_LEAST = 10000            # a US list with fewer entries is not taken for the whole list (19,635 on 18 December 2026)
 UK_LEAST = 3000             # the same for the UK list (6,478 on 30 December 2026)
+US_SHIPS, US_FIRMS, UK_SHIPS = 800, 300, 350       # at least this many ships and companies must have a number that can be read (1,541, 594 and 693 in December 2026)
 WAIT = 86400                # seconds between the two clear checks that end a freeze
 FRESH = 86400               # how old the clear check may be when the money is locked
 SILENCE = 604800            # after this many seconds without an answer of the charterer the referee can decide
-GRACE = 1209600             # a frozen deal can be closed at the earliest this many seconds after the freeze began
+GRACE = 2592000             # a frozen deal can be closed at the earliest this many seconds after the freeze began
 LAST = 31536000             # this many seconds after the end date everything that is not paid goes back
 AFTER_END = 2592000         # a claim that nobody has decided this many seconds after the end date counts as not done
 MAX_DAYS = 730              # the end date is at most this many days away
@@ -69,14 +70,14 @@ def bare(digits: str) -> str:
 
 
 def runs(text: str) -> list:
-    """Every unbroken row of digits, without leading zeros."""
-    return [bare(d) for d in re.findall(r"[0-9]+", text)]
+    """Every unbroken row of digits, and all digits of the text joined (for 900 0001), without leading zeros."""
+    rows = re.findall(r"[0-9]+", text)
+    return [bare(d) for d in rows + (["".join(rows)] if len(rows) > 1 else [])]
 
 
-def printed_imo(text: str) -> list:
-    """Every row of digits that stands somewhere after the first word IMO."""
-    m = re.search(r"(?<![A-Z0-9])IMO(?![A-Z])(.*)", plain(text), re.S)
-    return runs(m[1]) if m else []
+def imo_numbers(text: str) -> list:
+    """The numbers of a text that has the letters IMO in it."""
+    return runs(plain(text)) if "IMO" in plain(text) else []
 
 
 def inside(tag: str, text: str) -> list:
@@ -158,14 +159,14 @@ def read_us(text: str):
             return None
         ids = [(inside("idType", x), v) for x in inside("id", b) for v in inside("idNumber", x)]
         if kind == "Vessel":
-            numbers = [n for t, v in ids for n in (printed_imo(v) or ([bare(plain(v))] if SHIP_ID in t and re.fullmatch(r"[0-9]+", plain(v)) else []))]
+            numbers = [n for t, v in ids for n in (imo_numbers(v) or ([bare(plain(v))] if SHIP_ID in t and re.fullmatch(r"[0-9]+", plain(v)) else []))]
             put(book, "ship", numbers, uid[1])
             without += not any(6 <= len(n) <= 8 for n in numbers)
         elif kind != "Aircraft":
             for _t, v in ids:
-                numbers = printed_imo(v) if "MO" in v.upper() or "&" in v or not v.isascii() else []
+                numbers = imo_numbers(v) if "MO" in v.upper() or "&" in v or not v.isascii() else []
                 put(book, "company", numbers, uid[1])
-    return date, book, without
+    return (date, book, without) if len(book["ship"]) >= US_SHIPS and len(book["company"]) >= US_FIRMS else None
 
 
 def read_uk(text: str):
@@ -178,13 +179,13 @@ def read_uk(text: str):
         return None
     book, without = {"ship": {}, "company": {}}, 0
     for b in blocks:
-        uid, kind = only(r"<UniqueID>([^<]+)</UniqueID>", b), only(r"<IndividualEntityShip>([^<]*)</IndividualEntityShip>", b)
+        uid, kind = only(r"<UniqueID>([^<]*)</UniqueID>", b), only(r"<IndividualEntityShip>([^<]*)</IndividualEntityShip>", b)
         if not uid or kind not in UK_TYPES:
             return None
         numbers = [n for v in inside("IMONumber", b) for n in runs(plain(v))]
         put(book, "ship", numbers, plain(uid))
         without += kind == "Ship" and not any(6 <= len(n) <= 8 for n in numbers)
-    return date, book, without
+    return (date, book, without) if len(book["ship"]) >= UK_SHIPS else None
 
 
 def last_us(load, today: str) -> str:
@@ -641,7 +642,7 @@ class ShipSanctionsCheck(gl.Contract):
 
     @gl.public.write
     def close(self, deal: int) -> dict:
-        """After the end date, by anyone. A deal that has been frozen for 14 days gives everything that is not paid back to the charterer. Otherwise only
+        """After the end date, by anyone. A deal that has been frozen for 30 days gives everything that is not paid back to the charterer. Otherwise only
         stages that are not done go back; a stage that is DONE can still be paid, for one more year."""
         d = self._deal(deal)
         self._in(d, "ACTIVE", "FROZEN")
@@ -652,7 +653,7 @@ class ShipSanctionsCheck(gl.Contract):
             return self._return(d, self._unpaid(d), "not paid one year after the end date")
         if d["state"] == "FROZEN":
             if self._seconds() - seconds_of(d["freeze"]["at"]) < GRACE:
-                refuse("a freeze gets at least 14 days before the money goes back")
+                refuse("a freeze gets at least 30 days before the money goes back")
             return self._return(d, self._unpaid(d), "still frozen after the end date")
         if late < AFTER_END and any(s["state"] in ("CLAIMED", "DISPUTED") for s in d["stages"]):
             refuse("a claimed stage must be decided first; 30 days after the end date it counts as not done")
@@ -708,6 +709,6 @@ class ShipSanctionsCheck(gl.Contract):
             "clear": "both lists are whole and current, and none of the three numbers is on either. It does not say that the ship is allowed.",
             "hit": "a number is on a list that is whole and current, even if the other list could not be read",
             "current": "the date of the list is not before the day of the last publication in the government's own index, not before a list that this contract has seen, and at most one day after today",
-            "numbers": "exactly the same IMO number; the word IMO, what stands around the number, and leading zeros do not count. A ship number is looked for among the ships. A company number is looked for among the companies and persons of the US list; the UK list prints no company numbers.",
+            "numbers": "exactly the same IMO number, wherever it stands in a number field that has the letters IMO; leading zeros do not count. A ship number is looked for among the ships. A company number is looked for among the companies and persons of the US list; the UK list prints no company numbers.",
             "not_covered": "ships that are listed without a number, companies that belong to a listed party without being listed, other lists, and whether these companies really own or manage the ship",
             "why_not": WHY_NOT, "seconds": {"between_two_clear_checks": WAIT, "clear_check_before_lock": FRESH, "charterer_silent": SILENCE, "undecided_after_end": AFTER_END, "freeze_before_close": GRACE, "unpaid_after_end": LAST}}

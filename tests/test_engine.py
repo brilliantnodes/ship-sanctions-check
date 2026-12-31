@@ -11,7 +11,7 @@ def test_check_digits():
         assert not G.check_digit_ok(bad, "ship"), bad
 
 
-WRITTEN = ["IMO {n}", "IMO  {n}", "IMO{n}", " IMO {n} ", "imo {n}", "IMO: {n}", "IMO No. {n}", "IMO&#160;{n}", "ＩＭＯ {n}", "I&#77;O {n}", "IMO-{n}"]
+WRITTEN = ["IMO {n}", "IMO  {n}", "IMO{n}", " IMO {n} ", "imo {n}", "IMO: {n}", "IMO No. {n}", "IMO&#160;{n}", "ＩＭＯ {n}", "I&#77;O {n}", "IMO-{n}", "IMO 9000001 / {n}", "IMO No. 2: {n}", "{n} (IMO)", "IMOnumber {n}", "IMO {n}A"]
 
 
 @pytest.mark.parametrize("form", WRITTEN)
@@ -27,9 +27,9 @@ def test_every_way_of_writing_a_number(form):
 
 def test_only_the_same_number_of_the_same_kind():
     other = [SHIP + "0", "1" + SHIP, SHIP[:6], SHIP2]
-    r = look(site(us=us_list(*(us_entry(900000 + i, ids=[(VRI, "IMO " + n), ("MMSI", SHIP)]) for i, n in enumerate(other)), us_entry(900100, "Entity", [("Tax ID No.", OWNER), ("Registration Number", "X IMOX " + OWNER)]),
+    r = look(site(us=us_list(*(us_entry(900000 + i, ids=[(VRI, "IMO " + n), ("MMSI", SHIP)]) for i, n in enumerate(other)), us_entry(900100, "Entity", [("Tax ID No.", OWNER), ("Registration Number", "X IM0 " + OWNER)]),
                              us_entry(900101, "Entity", [(IDN, "IMO " + SHIP)]), us_entry(900102, "Vessel", [(VRI, "IMO " + OWNER)]), us_entry(900103, "Aircraft", [(IDN, "IMO " + OWNER)]),
-                             us_entry(900104, "Individual", [("Tax ID", "AIMO" + OWNER)]))))
+                             us_entry(900104, "Individual", [("Tax ID", "OMI" + OWNER)]))))
     assert r["state"] == "CLEAR"
     assert look(site(us=us_list(us_entry(900104, "Individual", [(IDN, "IMO " + MANAGER)]))))["hits"][0]["role"] == "MANAGER"
     assert look(site(uk=uk_list(uk_entry("RUS1", [SHIP]))))["state"] == "HIT" and look(site(us=us_list(us_entry(1, ids=[(VRI, SHIP)]))))["state"] == "HIT"       # printed without the word IMO
@@ -102,3 +102,14 @@ def test_dates():
     import datetime as D
     for i in range(0, 40000, 7):
         assert G.day_of((D.date(1970, 1, 1) + D.timedelta(i)).isoformat()) == i
+
+
+def test_digits_in_groups():
+    v = f"IMO {SHIP[:3]} {SHIP[3:]}"
+    assert look(site(uk=uk_list(uk_entry("R1", [v]))))["state"] == "HIT" and look(site(us=us_list(us_entry(1, ids=[(VRI, v)]))))["state"] == "HIT"
+
+
+def test_a_list_whose_number_field_has_a_new_name_is_never_clear():
+    """All entries are there, but no number can be read: that is not a clear list."""
+    assert look(site(us=US0.replace("idNumber>", "number>")))["why"] == {"US": "LAYOUT"} and look(site(uk=UK0.replace("IMONumber>", "ShipNumber>")))["why"] == {"UK": "LAYOUT"}
+    assert look(site(us=us_list(firms=299)))["why"] == {"US": "LAYOUT"} and look(site(us=us_list(ships=799)))["why"] == {"US": "LAYOUT"} and look(site(uk=uk_list(ships=349)))["why"] == {"UK": "LAYOUT"}

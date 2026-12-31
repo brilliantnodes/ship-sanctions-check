@@ -505,6 +505,8 @@ def lane_extra(b, p):
     t.done("E04", k, 1)
     z = t.deal("E05", (C, "0000001", M), TWO, "2027-01-20", upto="ACCEPTED")
     t.send("E05", "S", "check", z, note="attack 1, R22: a web address made this number a hit")
+    for number in ("7640378", "9207391"):
+        t.send("E06", "C", "offer", t.a["O"], t.a["F"], A, number, M, TWO, "2027-01-20", note="printed with the letters IMO in a company's entry (UK DPR0181, US 51029), but not a right company number: it can not be typed")
     l, h = us(("ship", A), ("ship", X), date="2026-12-21")
     t.lists(l, {}, "E02", h)
     t.read("E02", "US")

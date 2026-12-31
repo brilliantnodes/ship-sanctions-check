@@ -1,0 +1,110 @@
+{
+ "tag": "v1",
+ "address": "0xceca45f4eb0F0A04b66B734Fc222bF7386125F79",
+ "deploy_tx": "0x12570b402238d42284666c6c9d1cc844a2a3c2bd057b272ee8cffb7d16160f08",
+ "rehearsal_address": "0xaF2Ef43F2D03474ad6427E7e9D0c79466e92245e",
+ "rehearsal_tx": "0x48ea34af35da528ad264692ce91e0006cd860f83d503cdec5ac81cc1a3ea5062",
+ "accounts": {
+  "real_charterer": "0x7B82646282eDBAbaaEB2a453Da1ef25c123edc86",
+  "real_owner": "0x71F604eE0c9Da24Eb3Dd40657A95C66ea327f549",
+  "real_referee": "0x8c484a078A0d2Ec0b8f4224223D274c443c7d009",
+  "trial_charterer": "0xD31f1619851e7D0cc81369aB5FDDeE4e71c16BB5",
+  "trial_owner": "0x20F6F536d4fC558389Fb0f4A9cf6befcB7F72b77",
+  "trial_referee": "0x9bb2bA525DFA67c09834702F766b5a456B09c94B"
+ },
+ "started": "2026-12-31 12:25:45",
+ "cases": [
+  {
+   "contract": "real",
+   "by": "charterer",
+   "call": "offer",
+   "args": [
+    "0x71F604eE0c9Da24Eb3Dd40657A95C66ea327f549",
+    "0x8c484a078A0d2Ec0b8f4224223D274c443c7d009",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "loading",
+      2000000000000000000
+     ],
+     [
+      "delivery",
+      3000000000000000000
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": {
+    "state": "OFFERED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0x81b2c9d42b42007f871695b6e8af51d365eef44f8efaa23637655e1c26ce0b0c",
+   "at": "2026-12-31 12:26:02",
+   "seconds": 17,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "state": "OFFERED",
+    "total": "5000000000000000000"
+   },
+   "votes": {
+    "0x27F1D2caD3290d943FD446Bf2fA2b59041745f90": "agree",
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "idle",
+    "0x45Ddd0ED4127E35771dB3f5418e0aD1432a315Fb": "idle",
+    "0xC5346509B58860E17aafcf358EC30f1c7B0179Fe": "agree",
+    "0xd0cEA52D25d8Aba0343587c83bf233Fe98F92bDA": "agree"
+   }
+  },
+  {
+   "contract": "trial",
+   "by": "charterer",
+   "call": "offer",
+   "args": [
+    "0x20F6F536d4fC558389Fb0f4A9cf6befcB7F72b77",
+    "0x9bb2bA525DFA67c09834702F766b5a456B09c94B",
+    "9074729",
+    "1234565",
+    "5551231",
+    [
+     [
+      "loading",
+      2000000000000000000
+     ],
+     [
+      "delivery",
+      3000000000000000000
+     ]
+    ],
+    "2027-01-20"
+   ],
+   "value": "0",
+   "want": {
+    "state": "OFFERED"
+   },
+   "ok": true,
+   "failed_outside": false,
+   "tx": "0xb268dd93eff32fd906b9be98547aa670ecded3cf54e5b03e49b84c802f9ab2dc",
+   "at": "2026-12-31 12:26:02",
+   "seconds": 17,
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "deal": 1,
+    "state": "OFFERED",
+    "total": "5000000000000000000"
+   },
+   "votes": {
+    "0x32998819e1B882BBA2057bB51bec5239D61E4894": "agree",
+    "0x3331dF9881f584668bbb3CD482beE6EDa8509a7d": "agree",
+    "0x7e16CAB745E6D4bA8c9aDD07f729E035161fF328": "agree",
+    "0xA5ed63D8EF456D123082C369D0Aa954FA66b7569": "agree",
+    "0xb814738579e915e0A74f29e3F95D7CD796adB6A1": "idle"
+   }
+  }
+ ]
+}
